@@ -1,30 +1,38 @@
 import { z } from 'zod';
 import { requireRole } from '../../libraries/access-policy.js';
 import { createRouter, fields, handle, parse } from '../../libraries/http.js';
+import { sendObject } from '../files/downloads.js';
+import { receiveFile } from '../files/uploads.js';
 import * as attempts from './attempts.service.js';
 import * as questions from './questions.service.js';
 
 const createBody = z.object({
-  type: z.enum(['single_choice', 'true_false']),
+  type: z.enum(['single_choice', 'true_false', 'multiple_choice', 'short_answer', 'matching']),
   prompt: fields.name(5000),
+  explanation: fields.text(5000).optional(),
   points: z.number().int('Điểm phải là số nguyên.').min(1, 'Điểm từ 1 đến 100.').max(100, 'Điểm từ 1 đến 100.'),
   isActive: z.boolean().optional(),
-  options: z.array(z.object({ content: fields.name(1000), isCorrect: z.boolean() })),
+  options: z.array(
+    z.object({
+      content: fields.name(1000),
+      isCorrect: z.boolean().optional(),
+      matchContent: fields.optionalText(1000).optional(),
+    }),
+  ),
 });
 const updateBody = createBody.partial();
 const orderBody = z.object({ questionIds: z.array(fields.id).max(1000) });
-const answersBody = z.object({
-  answers: z.array(z.object({ questionId: z.string().toLowerCase(), optionId: z.string().toLowerCase() })).max(1000),
-});
+// Dạng của từng câu trả lời phụ thuộc loại câu hỏi, kiểm tra lúc chấm.
+const answersBody = z.object({ answers: z.array(z.unknown()).max(1000) });
 const attemptsParams = z.object({ studentId: fields.id.optional() });
 
 export const quizzesRoutes = createRouter();
-const adminOnly = requireRole('admin');
+const staffOnly = requireRole('admin', 'teacher');
 const studentOnly = requireRole('student');
 
 quizzesRoutes.get(
   '/lessons/:id/questions',
-  adminOnly,
+  staffOnly,
   handle(async (req, res) => {
     res.json({ data: await questions.listQuestions(req.user, req.params.id) });
   }),
@@ -32,7 +40,7 @@ quizzesRoutes.get(
 
 quizzesRoutes.post(
   '/lessons/:id/questions',
-  adminOnly,
+  staffOnly,
   handle(async (req, res) => {
     const body = parse(createBody, req.body);
     res.status(201).json({ data: await questions.createQuestion(req.user, req.params.id, body) });
@@ -41,7 +49,7 @@ quizzesRoutes.post(
 
 quizzesRoutes.put(
   '/lessons/:id/questions/order',
-  adminOnly,
+  staffOnly,
   handle(async (req, res) => {
     const { questionIds } = parse(orderBody, req.body);
     res.json({ data: await questions.reorderQuestions(req.user, req.params.id, questionIds) });
@@ -50,18 +58,47 @@ quizzesRoutes.put(
 
 quizzesRoutes.patch(
   '/questions/:id',
-  adminOnly,
+  staffOnly,
   handle(async (req, res) => {
-    res.json({ data: await questions.updateQuestion(req.params.id, parse(updateBody, req.body)) });
+    res.json({ data: await questions.updateQuestion(req.user, req.params.id, parse(updateBody, req.body)) });
   }),
 );
 
 quizzesRoutes.delete(
   '/questions/:id',
-  adminOnly,
+  staffOnly,
   handle(async (req, res) => {
-    await questions.deleteQuestion(req.params.id);
+    await questions.deleteQuestion(req.user, req.params.id);
     res.status(204).end();
+  }),
+);
+
+quizzesRoutes.put(
+  '/questions/:id/image',
+  staffOnly,
+  handle(async (req, res) => {
+    const { id } = req.params;
+    await questions.assertCanManageQuestion(req.user, id);
+    const question = await receiveFile(req, { folder: 'questions', types: ['image'] }, (file) =>
+      questions.setQuestionImage(req.user, id, file.key),
+    );
+    res.json({ data: question });
+  }),
+);
+
+quizzesRoutes.delete(
+  '/questions/:id/image',
+  staffOnly,
+  handle(async (req, res) => {
+    await questions.setQuestionImage(req.user, req.params.id, null);
+    res.status(204).end();
+  }),
+);
+
+quizzesRoutes.get(
+  '/questions/:id/image',
+  handle(async (req, res) => {
+    await sendObject(req, res, { key: await questions.getQuestionImage(req.user, req.params.id) });
   }),
 );
 
@@ -94,5 +131,13 @@ quizzesRoutes.get(
   '/attempts/:id',
   handle(async (req, res) => {
     res.json({ data: await attempts.getAttempt(req.user, req.params.id) });
+  }),
+);
+
+quizzesRoutes.get(
+  '/attempts/:id/answers/:position/image',
+  handle(async (req, res) => {
+    const { id, position } = req.params;
+    await sendObject(req, res, { key: await attempts.getAttemptImage(req.user, id, position) });
   }),
 );

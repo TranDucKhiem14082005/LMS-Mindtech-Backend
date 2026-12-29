@@ -1,7 +1,10 @@
 import { getAccessibleLesson, getVisibleStudent } from '../../libraries/access-policy.js';
 import { AppError, forbidden, invalidField, notFound } from '../../libraries/errors.js';
 import { prisma } from '../../libraries/prisma.js';
+import { shuffle } from '../../libraries/shuffle.js';
 import { lockLessonForRead, markCompleted } from '../lessons/completion.repository.js';
+import { isRandomQuiz, issueDraft, takeDraft } from './drafts.repository.js';
+import { gradeAnswer, toAttemptAnswer, toSnapshot } from './question-types.js';
 import { withOptions } from './questions.service.js';
 
 const NEWEST_FIRST = [{ submittedAt: 'desc' }, { id: 'desc' }];
@@ -28,55 +31,54 @@ async function toAttemptDetail(attempt, db = prisma) {
     ...toAttempt(attempt),
     lessonId: attempt.lessonId,
     lessonCompleted: Boolean(progress?.completedAt),
-    answers: attempt.answers.map(({ questionSnapshot, selectedOptionId, isCorrect }) => ({
-      prompt: questionSnapshot.prompt,
-      options: questionSnapshot.options,
-      selectedOptionId,
-      correctOptionId: questionSnapshot.correctOptionId,
-      isCorrect,
-      points: questionSnapshot.points,
-    })),
+    answers: attempt.answers.map(toAttemptAnswer),
   };
 }
 
+const toOption = ({ id, content }) => ({ id, content });
+
+// Chỉ trả những gì học sinh được biết trước khi nộp: không có đáp án của câu trả lời ngắn, không lộ cặp ghép nối.
+const toQuizQuestion = ({ id, type, prompt, points, imageKey, options }) => ({
+  id,
+  type,
+  prompt,
+  points,
+  hasImage: Boolean(imageKey),
+  options: type === 'short_answer' ? [] : options.map(toOption),
+  matches:
+    type === 'matching' ? shuffle(options.map(({ matchId, matchContent }) => ({ id: matchId, content: matchContent }))) : [],
+});
+
+const issueQuestions = (user, lessonId) =>
+  prisma.$transaction(async (tx) => {
+    await lockLessonForRead(tx, lessonId);
+    const lesson = await getAccessibleLesson(user, lessonId, tx);
+    const questions = await activeQuestions(tx, lessonId);
+    return isRandomQuiz(lesson, questions) ? issueDraft(tx, lesson, user.id, questions) : questions;
+  });
+
 export async function getQuiz(user, lessonId) {
   const lesson = await getAccessibleLesson(user, lessonId);
-  const questions = await activeQuestions(prisma, lessonId);
+  const questions = lesson.quizQuestionCount
+    ? await issueQuestions(user, lessonId)
+    : await activeQuestions(prisma, lessonId);
   return {
     lessonId,
     lessonTitle: lesson.title,
-    questions: questions.map(({ id, type, prompt, points, options }) => ({
-      id,
-      type,
-      prompt,
-      points,
-      options: options.map((option) => ({ id: option.id, content: option.content })),
-    })),
+    questions: questions.map(toQuizQuestion),
   };
 }
 
 function grade(questions, answers) {
   if (!questions.length) throw incomplete('Bài học này chưa có câu hỏi ôn tập.');
-  const selected = new Map(answers.map(({ questionId, optionId }) => [questionId, optionId]));
-  if (selected.size !== answers.length || answers.length !== questions.length) {
-    throw incomplete('Hãy trả lời đủ tất cả câu hỏi, mỗi câu một đáp án.');
+  const answerOf = new Map(answers.map((answer) => [String(answer?.questionId).toLowerCase(), answer]));
+  if (answerOf.size !== answers.length || answers.length !== questions.length) {
+    throw incomplete('Hãy trả lời đủ tất cả câu hỏi, mỗi câu một lần.');
   }
   return questions.map((question, index) => {
-    const option = question.options.find(({ id }) => id === selected.get(question.id));
-    if (!option) throw incomplete('Câu hỏi đã thay đổi hoặc còn thiếu câu trả lời. Hãy tải lại trang và làm lại.');
-    return {
-      questionId: question.id,
-      position: index + 1,
-      selectedOptionId: option.id,
-      isCorrect: option.isCorrect,
-      questionSnapshot: {
-        type: question.type,
-        prompt: question.prompt,
-        points: question.points,
-        options: question.options.map(({ id, content }) => ({ id, content })),
-        correctOptionId: question.options.find(({ isCorrect }) => isCorrect).id,
-      },
-    };
+    const result = gradeAnswer(question, answerOf.get(question.id));
+    if (!result) throw incomplete('Câu hỏi đã thay đổi hoặc còn thiếu câu trả lời. Hãy tải lại trang và làm lại.');
+    return { questionId: question.id, position: index + 1, ...result, questionSnapshot: toSnapshot(question) };
   });
 }
 
@@ -85,7 +87,7 @@ const sumPoints = (answers) => answers.reduce((sum, { questionSnapshot }) => sum
 export function submitAttempt(user, lessonId, answers) {
   return prisma.$transaction(async (tx) => {
     await lockLessonForRead(tx, lessonId);
-    await getAccessibleLesson(user, lessonId, tx);
+    const lesson = await getAccessibleLesson(user, lessonId, tx);
     const progress = await tx.lessonProgress.findUnique({
       where: { lessonId_userId: { lessonId, userId: user.id } },
     });
@@ -93,7 +95,11 @@ export function submitAttempt(user, lessonId, answers) {
       throw new AppError(409, 'LESSON_NOT_VIEWED', 'Hãy xem bài học trước khi làm ôn tập.');
     }
 
-    const graded = grade(await activeQuestions(tx, lessonId), answers);
+    const active = await activeQuestions(tx, lessonId);
+    const draft = await takeDraft(tx, lessonId, user.id, active);
+    const questions = isRandomQuiz(lesson, active) ? draft : active;
+    if (!questions) throw incomplete('Đề ôn tập đã thay đổi. Hãy tải lại trang và làm lại.');
+    const graded = grade(questions, answers);
     const correct = graded.filter((answer) => answer.isCorrect);
     const submittedAt = new Date();
     const attempt = await tx.quizAttempt.create({
@@ -130,7 +136,7 @@ export async function resolveStudentId(user, courseId, studentId) {
   return (await getVisibleStudent(user, courseId, studentId)).id;
 }
 
-export async function getAttempt(user, id) {
+async function findAttempt(user, id) {
   const attempt = await prisma.quizAttempt.findUnique({
     where: { id },
     include: { answers: { orderBy: { position: 'asc' } } },
@@ -139,5 +145,12 @@ export async function getAttempt(user, id) {
   if (user.role === 'student' && attempt.userId !== user.id) throw forbidden();
   const lesson = await getAccessibleLesson(user, attempt.lessonId);
   await resolveStudentId(user, lesson.courseId, attempt.userId);
-  return toAttemptDetail(attempt);
+  return attempt;
+}
+
+export const getAttempt = async (user, id) => toAttemptDetail(await findAttempt(user, id));
+
+export async function getAttemptImage(user, id, position) {
+  const { answers } = await findAttempt(user, id);
+  return answers.find((answer) => String(answer.position) === position)?.questionSnapshot.imageKey;
 }

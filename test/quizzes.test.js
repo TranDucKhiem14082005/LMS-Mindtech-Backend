@@ -83,7 +83,7 @@ describe('làm bài', () => {
     const res = await student.api.get(`/lessons/${lesson.id}/quiz`);
     expect(res.body.data).toMatchObject({ lessonId: lesson.id, lessonTitle: lesson.title });
     expect(res.body.data.questions).toHaveLength(1);
-    expect(Object.keys(res.body.data.questions[0]).sort()).toEqual(['id', 'options', 'points', 'prompt', 'type']);
+    expect(Object.keys(res.body.data.questions[0]).sort()).toEqual(['hasImage', 'id', 'matches', 'options', 'points', 'prompt', 'type']);
     expect(JSON.stringify(res.body)).not.toMatch(/correct/i);
     expect((await view()).text).not.toMatch(/correct/i);
   });
@@ -96,7 +96,7 @@ describe('làm bài', () => {
     expect(first.body.data).toMatchObject({ score: 3, maxScore: 4, correctCount: 1, totalCount: 2, lessonId: lesson.id, lessonCompleted: true });
     expect(first.body.data.answers.map((answer) => [answer.isCorrect, answer.points])).toEqual([[true, 3], [false, 1]]);
     expect(first.body.data.answers[1]).toMatchObject({
-      selectedOptionId: questions[1].options[1].id, correctOptionId: questions[1].options[0].id,
+      selectedOptionIds: [questions[1].options[1].id], correctOptionIds: [questions[1].options[0].id],
     });
     const second = await submit(answersFor(questions));
     const history = await student.api.get(`/lessons/${lesson.id}/attempts`);
@@ -112,6 +112,7 @@ describe('làm bài', () => {
     const invalid = [
       [], [right(a)], [right(a), right(a)], [right(a), right(b), right(inactive)], [right(a), right(inactive)],
       [right(a), { questionId: b.id, optionId: a.options[0].id }], [right(a), { questionId: 'x', optionId: 'y' }],
+      [right(a), { questionId: b.id }], [right(a), null], [right(a), 'x'],
     ];
     for (const answers of invalid) {
       const res = await submit({ answers });
