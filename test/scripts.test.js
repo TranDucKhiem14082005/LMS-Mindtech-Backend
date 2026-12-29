@@ -71,7 +71,9 @@ describe('import-catalog', () => {
     const filled = await prisma.course.create({ data: { code: plain.code, name: 'Khóa cũ', description: 'Mô tả cũ', programId: own.id } });
 
     await importCatalog();
-    expect(await prisma.course.findUnique({ where: { id: kept.id } })).toEqual(kept);
+    expect(await prisma.course.findUnique({ where: { id: kept.id } })).toMatchObject({
+      name: 'Tên Admin đặt', programId: own.id, position: 7, level: null, gradeFrom: 11, gradeTo: 12, previousId: null,
+    });
     expect(await prisma.course.findUnique({ where: { id: filled.id } })).toMatchObject({
       name: 'Khóa cũ', description: 'Mô tả cũ', status: 'draft', isPublic: false, programId: own.id,
       level: plain.level ?? null, gradeFrom: plain.gradeFrom ?? null, gradeTo: plain.gradeTo ?? null,
@@ -91,6 +93,46 @@ describe('import-catalog', () => {
     const edited = await snapshot();
     await importCatalog();
     expect(await snapshot()).toEqual(edited);
+  });
+});
+
+describe('khung chương trình trong import-catalog', () => {
+  const read = async (name) => JSON.parse(await readFile(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
+
+  it('đủ 24 khóa, các nhóm buổi nối liền và khớp số buổi', async () => {
+    const [{ courses }, curricula] = await Promise.all([read('course-catalog'), read('course-curricula')]);
+    expect(new Set(curricula.map(({ code }) => code)).size).toBe(24);
+    for (const { code, sessionCount, curriculum } of curricula) {
+      expect(courses.some((course) => course.code === code)).toBe(true);
+      const last = curriculum.modules.reduce((end, item) => {
+        expect([code, item.fromSession]).toEqual([code, end + 1]);
+        return item.toSession;
+      }, 0);
+      expect([code, last]).toEqual([code, sessionCount]);
+    }
+  });
+
+  it('điền khóa trống, tạo lộ trình; giữ phần Admin đã sửa, bài đã có và khung đã có', async () => {
+    await prisma.$executeRawUnsafe('TRUNCATE courses, programs CASCADE');
+    const own = { outcomes: ['Riêng'], modules: [], foundation: '', nextSteps: '' };
+    await prisma.course.create({ data: { code: 'SCRATCH-CB', name: 'Có bài', objectives: 'Admin viết', lessons: { create: { title: 'Bài cũ', position: 1 } } } });
+    await prisma.course.create({ data: { code: 'PY-A', name: 'Có khung', curriculum: own } });
+    const importAll = async () => {
+      expect((await run('scripts/import-catalog.js')).code).toBe(0);
+      const rows = await prisma.course.findMany({ include: { lessons: { orderBy: { position: 'asc' } } }, orderBy: { id: 'asc' } });
+      return new Map(rows.map((row) => [row.code, row]));
+    };
+    const first = await importAll();
+    const df9 = first.get('DF9');
+    expect(df9).toMatchObject({ sessionCount: 28, sessionMinutes: 90, overview: '' });
+    expect([df9.lessons.length, df9.lessons[0].title, df9.lessons[8].position]).toEqual([9, 'Buổi 1-2: Khởi động & máy tính', 9]);
+    expect(first.get('DF8').lessons[4].title).toBe('Buổi 17: Mini project giữa khóa');
+    expect(first.get('CPP-CB')).toMatchObject({ gradeFrom: 7, gradeTo: 8 });
+    expect(first.get('SCRATCH-CB')).toMatchObject({ objectives: 'Admin viết', sessionCount: 20, lessons: [{ title: 'Bài cũ' }] });
+    expect(first.get('SCRATCH-CB').lessons).toHaveLength(1);
+    expect(first.get('PY-A')).toMatchObject({ curriculum: own, sessionCount: null, lessons: [] });
+    expect(first.get('CANVA-CB')).toMatchObject({ curriculum: null, lessons: [] });
+    expect(await importAll()).toEqual(first);
   });
 });
 

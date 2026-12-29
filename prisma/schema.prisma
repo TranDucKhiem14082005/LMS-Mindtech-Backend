@@ -171,25 +171,28 @@ model Program {
 }
 
 model Course {
-  id            String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  code          String
-  name          String
-  programId     String?      @map("program_id") @db.Uuid
-  position      Int          @default(0)
-  level         CourseLevel?
-  gradeFrom     Int?         @map("grade_from")
-  gradeTo       Int?         @map("grade_to")
-  previousId    String?      @map("previous_course_id") @db.Uuid
-  description   String       @default("")
-  objectives    String       @default("")
-  audience      String       @default("")
-  prerequisites String       @default("")
-  overview      String       @default("")
-  thumbnailKey  String?      @map("thumbnail_key")
-  status        CourseStatus @default(draft)
-  isPublic      Boolean      @default(false) @map("is_public")
-  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt     DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  id             String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  code           String
+  name           String
+  programId      String?      @map("program_id") @db.Uuid
+  position       Int          @default(0)
+  level          CourseLevel?
+  gradeFrom      Int?         @map("grade_from")
+  gradeTo        Int?         @map("grade_to")
+  previousId     String?      @map("previous_course_id") @db.Uuid
+  description    String       @default("")
+  objectives     String       @default("")
+  audience       String       @default("")
+  prerequisites  String       @default("")
+  overview       String       @default("")
+  sessionCount   Int?         @map("session_count")
+  sessionMinutes Int?         @map("session_minutes")
+  curriculum     Json?
+  thumbnailKey   String?      @map("thumbnail_key")
+  status         CourseStatus @default(draft)
+  isPublic       Boolean      @default(false) @map("is_public")
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   program       Program?              @relation(fields: [programId], references: [id], onDelete: Restrict, map: "fk_courses_programs")
   previous      Course?               @relation("course_previous", fields: [previousId], references: [id], onDelete: SetNull, map: "fk_courses_courses_previous")

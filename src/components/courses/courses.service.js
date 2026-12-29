@@ -70,7 +70,9 @@ export async function listCourses(user, query) {
     prisma.course.findMany({ where, include, orderBy: courseOrderBy(query.sort), ...pagination(query) }),
     prisma.course.count({ where }),
   ]);
-  return { items: await toCourses(user, courses), total };
+  // Khung chương trình dài, chỉ trả ở trang chi tiết.
+  const items = await toCourses(user, courses.map((course) => ({ ...course, curriculum: undefined })));
+  return { items, total };
 }
 
 export async function getCourse(user, id) {

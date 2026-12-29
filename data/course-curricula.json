@@ -1,0 +1,2105 @@
+[
+  {
+    "code": "DF4",
+    "gradeFrom": 4,
+    "gradeTo": 4,
+    "audience": "Học sinh lớp 4",
+    "objectives": "Dùng máy tính đúng cách, an toàn trên Internet, tìm kiếm thông tin đơn giản và tạo sản phẩm số phục vụ học tập.",
+    "sessionCount": 28,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Dùng được chuột, bàn phím, mở/tắt máy; nhận biết phần cứng - phần mềm.",
+        "Tạo, lưu, đổi tên, tìm lại và sắp xếp tệp, thư mục cơ bản.",
+        "Tìm kiếm bằng từ khóa, chọn nội dung phù hợp và ghi nguồn đơn giản.",
+        "Biết bảo vệ thông tin cá nhân, mật khẩu; tránh link, quảng cáo và phần mềm lạ.",
+        "Tạo được văn bản, thiệp/poster, slide ngắn và sản phẩm đa phương tiện đơn giản.",
+        "Biết chia sẻ/nộp bài lịch sự và làm quen AI an toàn."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 4,
+          "title": "Nền tảng máy tính",
+          "content": "Mở/tắt máy, tư thế ngồi, chuột - bàn phím, gõ tiếng Việt, mở phần mềm, Save/Save As.",
+          "output": "Checklist thao tác đầu tiên, mini game chuột, phiếu giới thiệu bản thân."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 8,
+          "title": "Tệp và thư mục",
+          "content": "Phân biệt tệp - thư mục, tạo thư mục học tập, đặt tên/đổi tên, tìm lại, sao chép, di chuyển.",
+          "output": "Cây thư mục cá nhân, bộ file đặt tên đúng, mini test thao tác."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 12,
+          "title": "Internet và an toàn số",
+          "content": "Công dụng Internet, nội dung phù hợp, thông tin cá nhân, mật khẩu mạnh, link lạ, phần mềm lạ, bản quyền.",
+          "output": "Sơ đồ công dụng Internet, thẻ tình huống an toàn số, bảng 3 bước xử lý link lạ."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 14,
+          "title": "Tìm kiếm và chọn lọc",
+          "content": "Tìm kiếm bằng từ khóa, chọn nội dung và hình ảnh phù hợp, ghi nguồn đơn giản.",
+          "output": "Bộ tư liệu cho một chủ đề lớp học."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 16,
+          "title": "Soạn thảo và trình bày",
+          "content": "Soạn văn bản 1 trang, chỉnh sửa, định dạng, chèn hình.",
+          "output": "Bài giới thiệu con vật/cây em thích, phiếu học tập số có chữ và hình."
+        },
+        {
+          "fromSession": 17,
+          "toSession": 20,
+          "title": "Sản phẩm số cơ bản",
+          "content": "Làm thiệp số/poster, tạo slide 1-2 trang, định dạng slide, làm quen đa phương tiện.",
+          "output": "Thiệp hoặc poster nhỏ, slide giới thiệu sở thích/câu chuyện ngắn."
+        },
+        {
+          "fromSession": 21,
+          "toSession": 24,
+          "title": "Tư duy thuật toán & lập trình trực quan",
+          "content": "Các bước làm việc, lệnh theo thứ tự, lặp lại, nếu... thì...",
+          "output": "Quy trình một việc quen thuộc, mini hoạt cảnh/game Scratch hoặc Blockly."
+        },
+        {
+          "fromSession": 25,
+          "toSession": 26,
+          "title": "Hợp tác số & AI an toàn",
+          "content": "Chia sẻ sản phẩm, góp ý lịch sự, AI quanh em và cách dùng an toàn.",
+          "output": "Nộp sản phẩm mẫu, 2 lời nhận xét lịch sự, bộ thẻ nên/không nên hỏi AI."
+        },
+        {
+          "fromSession": 27,
+          "toSession": 28,
+          "title": "Dự án cuối khóa",
+          "content": "Chọn đề tài, lập kế hoạch, trình bày sản phẩm cuối khóa.",
+          "output": "Bản ý tưởng dự án, danh sách tư liệu, trình bày cuối khóa."
+        }
+      ],
+      "foundation": "Gõ tiếng Việt, lưu file, mở đúng thư mục, làm slide ngắn và trình bày bài tập rõ ràng.",
+      "nextSteps": "Scratch Cơ bản, Robotics Prime A, Canva Cơ bản hoặc School Productivity Skills 4."
+    }
+  },
+  {
+    "code": "DF5",
+    "gradeFrom": 5,
+    "gradeTo": 5,
+    "audience": "Học sinh lớp 5",
+    "objectives": "Giúp học sinh tìm kiếm và chọn lọc thông tin tốt hơn, tạo sản phẩm số rõ ràng, hợp tác an toàn và làm quen lập trình trực quan.",
+    "sessionCount": 28,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Tìm được thông tin trên website bằng thanh điều hướng và công cụ tìm kiếm.",
+        "Biết đặt câu hỏi, chọn từ khóa, so sánh nguồn và ghi nguồn đơn giản.",
+        "Tổ chức cây thư mục hợp lý, đặt tên tệp rõ ràng và tìm tệp trên máy tính.",
+        "Hiểu bản quyền ở mức cơ bản; không sao chép nguyên xi, biết dùng nội dung phù hợp.",
+        "Soạn được văn bản 1-2 trang có tiêu đề, đoạn văn và hình ảnh rõ ràng.",
+        "Tạo được sản phẩm đồ họa hoặc đa phương tiện đơn giản theo mẫu hoặc video hướng dẫn.",
+        "Làm quen lập trình trực quan, chia sẻ tệp an toàn và biết AI cần kiểm chứng."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 2,
+          "title": "Khởi động & máy tính",
+          "content": "Ôn DF4, vai trò máy tính trong học tập, phần mềm thường dùng.",
+          "output": "Checklist đầu vào, sơ đồ \"máy tính giúp em làm gì?\", mục tiêu cá nhân."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 5,
+          "title": "Website & tìm kiếm",
+          "content": "Tìm thông tin trên website, đặt từ khóa, chọn kết quả và so sánh nguồn.",
+          "output": "Tìm 3 thông tin, bảng thử từ khóa, phiếu so sánh 2-3 nguồn."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 8,
+          "title": "Chia sẻ & giải quyết vấn đề",
+          "content": "Chia sẻ tệp an toàn, xác định câu hỏi cần tìm, hợp tác thu thập thông tin.",
+          "output": "Quy tắc chia sẻ an toàn, sơ đồ câu hỏi, bản tổng hợp nhóm có nguồn."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 10,
+          "title": "Tệp & thư mục",
+          "content": "Tạo cây thư mục hợp lý, đặt tên tệp rõ ràng, tìm kiếm tệp trên máy tính.",
+          "output": "Thư mục dự án lớp 5, bộ tệp sắp xếp đúng, mini challenge thao tác."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 12,
+          "title": "Bản quyền & văn hóa số",
+          "content": "Bản quyền nội dung, ghi nguồn, link lạ, quảng cáo, thông tin cá nhân, ứng xử lịch sự.",
+          "output": "Bộ thẻ được dùng/không nên dùng, mẫu ghi nguồn, bảng xử lý tình huống."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 15,
+          "title": "Soạn thảo văn bản",
+          "content": "Định dạng văn bản, bố trí hình ảnh, hoàn thiện bài 1-2 trang.",
+          "output": "Bài giới thiệu hoặc báo cáo ngắn có tiêu đề, đoạn văn, hình và nguồn."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 19,
+          "title": "Đồ họa & đa phương tiện",
+          "content": "Làm quen phần mềm đồ họa, bố cục chữ-hình-màu, dữ liệu ảnh/âm thanh/video, làm theo video hướng dẫn.",
+          "output": "Thiệp hoặc poster mini, bộ tư liệu đa phương tiện, sản phẩm theo video và checklist."
+        },
+        {
+          "fromSession": 20,
+          "toSession": 21,
+          "title": "Dữ liệu & AI nhập môn",
+          "content": "Bảng dữ liệu, biểu đồ cột đơn giản, AI quanh em và cách dùng an toàn.",
+          "output": "Bảng khảo sát có biểu đồ, so sánh câu trả lời AI với nguồn tin cậy."
+        },
+        {
+          "fromSession": 22,
+          "toSession": 28,
+          "title": "Lập trình & dự án cuối khóa",
+          "content": "Tuần tự, lặp, rẽ nhánh, biến, biểu thức, viết kịch bản, hoàn thiện dự án và showcase.",
+          "output": "Chương trình Scratch ngắn, game có biến/điều kiện, sản phẩm cuối khóa và phần trình bày."
+        }
+      ],
+      "foundation": "Tìm tài liệu học tập, làm báo cáo có hình, quản lý tệp, đọc biểu đồ và trình bày ý tưởng rõ ràng.",
+      "nextSteps": "Scratch Nâng cao, Canva Nâng cao, Robotics hoặc AI for School 6."
+    }
+  },
+  {
+    "code": "DF6",
+    "gradeFrom": 6,
+    "gradeTo": 6,
+    "audience": "Học sinh lớp 6",
+    "objectives": "Giúp học sinh hiểu thông tin - dữ liệu, mạng máy tính và Internet; biết tìm kiếm, email, an toàn số; tạo sản phẩm học tập số và làm quen thuật toán, lập trình, AI có trách nhiệm.",
+    "sessionCount": 30,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Phân biệt được thông tin, dữ liệu, vật mang tin và mô tả được các hoạt động xử lý thông tin.",
+        "Hiểu bit, byte, KB, MB... và ước lượng được dung lượng tệp, thiết bị ở mức cơ bản.",
+        "Nhận biết mạng máy tính, Internet, WWW, website, trình duyệt; biết tìm kiếm và ghi nguồn đơn giản.",
+        "Viết và gửi email đúng quy cách, đính kèm đúng tệp và biết bảo vệ tài khoản.",
+        "Biết nguyên tắc an toàn số: mật khẩu mạnh, không chia sẻ dữ liệu cá nhân, cẩn trọng link/tệp lạ, ứng xử văn minh.",
+        "Tạo được sơ đồ tư duy và văn bản học tập có định dạng, bảng, hình ảnh, tìm kiếm/thay thế.",
+        "Mô tả được thuật toán bằng liệt kê/lưu đồ; nhận biết tuần tự, rẽ nhánh, lặp; tạo được chương trình đơn giản.",
+        "Biết AI có thể hỗ trợ học tập nhưng cần kiểm chứng và không nhập thông tin cá nhân."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 3,
+          "title": "Khởi động, thông tin & dữ liệu",
+          "content": "Khởi động DF6; phân biệt thông tin, dữ liệu, vật mang tin; 4 hoạt động xử lý thông tin.",
+          "output": "Checklist đầu vào, mục tiêu cá nhân, bảng phân loại ví dụ và sơ đồ xử lý thông tin."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 6,
+          "title": "Máy tính & biểu diễn thông tin",
+          "content": "Thiết bị vào - xử lý - lưu trữ - ra; bit, byte, KB, MB, GB; dung lượng tệp.",
+          "output": "Sơ đồ IPO máy tính, bài tập mã hóa 0-1 và phiếu so sánh dung lượng."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 10,
+          "title": "Mạng máy tính, Internet & WWW",
+          "content": "Khái niệm mạng máy tính, thành phần mạng; Internet, website, trang web, trình duyệt, siêu liên kết.",
+          "output": "Sơ đồ mạng lớp học, bản đồ dịch vụ Internet và nhật ký tìm thông tin trên website."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 14,
+          "title": "Tìm kiếm thông tin & thư điện tử",
+          "content": "Chọn từ khóa, đánh giá kết quả, ghi nguồn; viết email, đính kèm tệp; email an toàn, lịch sự.",
+          "output": "Phiếu thử từ khóa, bảng so sánh nguồn, email nộp bài và checklist trước khi gửi."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 18,
+          "title": "An toàn số & sơ đồ tư duy",
+          "content": "An toàn thông tin, mật khẩu, lừa đảo, mã độc; danh tính số, bắt nạt mạng; sơ đồ tư duy giấy và số.",
+          "output": "Bộ quy tắc an toàn lớp 6, kịch bản xử lý tình huống, sơ đồ tư duy giấy và file mindmap số."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 22,
+          "title": "Soạn thảo văn bản",
+          "content": "Định dạng văn bản; chèn hình, ghi nguồn; tạo bảng; tìm kiếm và thay thế.",
+          "output": "Tài liệu 1-2 trang có tiêu đề, hình, nguồn, bảng và bản sửa lỗi bằng Find/Replace."
+        },
+        {
+          "fromSession": 23,
+          "toSession": 24,
+          "title": "Dự án văn bản nhóm",
+          "content": "Lập kế hoạch và hoàn thiện sổ lưu niệm hoặc báo cáo nhóm; phân công vai trò, kiểm tra nguồn và lỗi.",
+          "output": "Dàn ý, bảng phân công, thư mục nguồn và sản phẩm nhóm hoàn chỉnh."
+        },
+        {
+          "fromSession": 25,
+          "toSession": 28,
+          "title": "Thuật toán, lập trình & AI nhập môn",
+          "content": "Thuật toán và lưu đồ; tuần tự - rẽ nhánh - lặp; từ thuật toán đến chương trình; AI hỗ trợ học tập có trách nhiệm.",
+          "output": "Thuật toán/liệt kê - lưu đồ, chương trình mini và phiếu kiểm chứng câu trả lời AI."
+        },
+        {
+          "fromSession": 29,
+          "toSession": 30,
+          "title": "Capstone cuối khóa",
+          "content": "Hoàn thiện dự án tích hợp ít nhất 3 kỹ năng; thuyết trình, tự đánh giá và phản biện.",
+          "output": "Sản phẩm cuối khóa, email/file nộp bài, showcase 3-5 phút và rubric năng lực số."
+        }
+      ],
+      "foundation": "Tìm tài liệu học tập, gửi email nộp bài, lập sơ đồ tư duy, soạn báo cáo có bảng và viết chương trình mini.",
+      "nextSteps": "Scratch AI, Python A, Robotics IoT hoặc AI for School 7."
+    }
+  },
+  {
+    "code": "DF7",
+    "gradeFrom": 7,
+    "gradeTo": 7,
+    "audience": "Học sinh lớp 7",
+    "objectives": "Giúp học sinh lớp 7 biết dùng công nghệ có trách nhiệm hơn, bắt đầu làm quen với AI theo cách an toàn, biết kiểm chứng thông tin, làm việc với dữ liệu đơn giản và trình bày ý tưởng rõ ràng hơn.",
+    "sessionCount": 30,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Biết kiểm tra một thông tin trước khi tin hoặc chia sẻ.",
+        "Hiểu rõ hơn về quyền riêng tư, hình ảnh cá nhân và dấu vết số.",
+        "Biết dùng AI để gợi ý ý tưởng, tóm tắt, đặt câu hỏi và kiểm tra lại câu trả lời.",
+        "Biết nhập dữ liệu, tạo biểu đồ và rút ra nhận xét cơ bản.",
+        "Biết làm slide thuyết trình rõ ý và phản biện ở mức phù hợp tuổi."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 3,
+          "title": "Khởi động, máy tính & dữ liệu",
+          "content": "Khởi động DF7; thiết bị vào-ra, phần mềm; quản lí tệp/thư mục, lưu trữ đám mây.",
+          "output": "Phiếu khảo sát năng lực số, sơ đồ thiết bị-phần mềm và cây thư mục dự án DF7."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 7,
+          "title": "Công dân số, tìm kiếm & AI an toàn",
+          "content": "Giao tiếp số; tìm kiếm nâng cao, kiểm chứng nguồn; quyền riêng tư, bản quyền; AI là trợ lý học tập.",
+          "output": "Bộ quy tắc giao tiếp số, phiếu kiểm chứng nguồn, checklist chia sẻ an toàn và 5 nguyên tắc dùng AI lớp 7."
+        },
+        {
+          "fromSession": 8,
+          "toSession": 10,
+          "title": "Bảng tính cơ bản & công thức",
+          "content": "Hàng, cột, ô; nhập dữ liệu; công thức và địa chỉ ô; hàm SUM, AVERAGE, COUNT, MAX, MIN.",
+          "output": "Bảng dữ liệu mẫu, bảng tính có công thức và bảng 5 hàm cơ bản kèm nhận xét."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 13,
+          "title": "Làm sạch dữ liệu & biểu đồ",
+          "content": "Chuẩn hóa dữ liệu; sắp xếp, lọc; chọn và tạo biểu đồ phù hợp.",
+          "output": "Bảng dữ liệu đã làm sạch, bảng lọc phương án và dashboard nhỏ gồm bảng, biểu đồ, 3 nhận xét."
+        },
+        {
+          "fromSession": 14,
+          "toSession": 15,
+          "title": "Báo cáo bảng tính & mini project",
+          "content": "Hoàn thiện, in/xuất bảng tính; mini project dữ liệu.",
+          "output": "File báo cáo bảng tính 1-2 trang và mini report dữ liệu giữa khóa."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 18,
+          "title": "Tư duy thuật toán",
+          "content": "Input-process-output; sơ đồ khối; điều kiện If-Then; lặp và tự động hóa.",
+          "output": "Sơ đồ khối quy trình, bảng quy tắc If-Then và mô phỏng nhắc việc/tính lịch."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 21,
+          "title": "Công nghệ ứng dụng",
+          "content": "Công nghệ số trong trồng trọt, lâm nghiệp, chăn nuôi, thủy sản; smart garden/smart farm.",
+          "output": "Infographic có nguồn, bảng theo dõi dữ liệu và sơ đồ hệ thống smart garden hoặc smart aquarium."
+        },
+        {
+          "fromSession": 22,
+          "toSession": 25,
+          "title": "Trình chiếu, phản biện & AI hỗ trợ",
+          "content": "Lập dàn ý slide; thiết kế slide; thuyết trình, phản biện; dùng AI hỗ trợ nghiên cứu và viết.",
+          "output": "Storyboard, bộ slide nháp 5-7 trang, pitch 3 phút và bảng prompt-kiểm chứng-chỉnh sửa."
+        },
+        {
+          "fromSession": 26,
+          "toSession": 30,
+          "title": "Dự án cuối level",
+          "content": "Chọn đề tài; thu thập và xử lí dữ liệu; tạo sản phẩm số tích hợp; kiểm chứng và showcase.",
+          "output": "Phiếu đề tài, dataset + 2 biểu đồ + 3 insight, sản phẩm tích hợp, checklist chất lượng và hồ sơ portfolio."
+        }
+      ],
+      "foundation": "Hỗ trợ kiểm chứng thông tin, thuyết trình thuyết phục, đọc biểu đồ, dùng AI để học mà không lệ thuộc và chuẩn bị chọn nhánh học mạnh hơn.",
+      "nextSteps": "1 khóa theo sở thích (Scratch AI, Python Kid hoặc Robotacon) và 1 khóa ứng dụng/K12 (AI for School Learning 7)."
+    }
+  },
+  {
+    "code": "DF8",
+    "gradeFrom": 8,
+    "gradeTo": 8,
+    "audience": "Học sinh lớp 8",
+    "objectives": "Giúp học sinh lớp 8 học công nghệ theo hướng ứng dụng thật: biết tìm tài liệu cho bài học, làm việc với bảng tính và dữ liệu, bước đầu chạm vào tư duy Python và dùng AI đúng cách cho học tập, dự án.",
+    "sessionCount": 30,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Biết tìm, ghi chú và tổng hợp tài liệu cho một bài học hoặc báo cáo ngắn.",
+        "Biết nhập, làm sạch và tính toán dữ liệu cơ bản bằng bảng tính.",
+        "Hiểu các ý niệm đầu tiên của tư duy Python như biến, điều kiện, lặp theo cách gần gũi.",
+        "Biết dùng AI để gợi ý, chỉnh sửa, kiểm tra nhưng vẫn giữ vai trò người học là chính.",
+        "Biết biến một vấn đề học tập hoặc đời sống thành một dự án công nghệ nhỏ."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 2,
+          "title": "Khởi động & công nghệ số",
+          "content": "Kiểm tra nền DF8; vai trò Tin học; lược sử công cụ tính toán và máy tính hiện đại.",
+          "output": "Phiếu đầu vào, mục tiêu cá nhân DF8 và timeline lịch sử máy tính."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 6,
+          "title": "Thông tin số, học thuật & công dân số",
+          "content": "Dữ liệu và thông tin số; tìm kiếm bằng từ khóa tốt; lưu trữ, đặt tên tệp; bản quyền, quyền riêng tư, giao tiếp số.",
+          "output": "Bảng đánh giá nguồn, bộ từ khóa + danh sách nguồn, cây thư mục dự án và bộ quy tắc công dân số lớp 8."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 12,
+          "title": "Bảng tính & dữ liệu",
+          "content": "Tạo bảng dữ liệu; công thức cơ bản; địa chỉ tương đối, tuyệt đối, hỗn hợp; IF, COUNTIF; sắp xếp, lọc; biểu đồ.",
+          "output": "Bảng dữ liệu sạch, bảng tính có công thức, bảng phân loại dữ liệu, bảng lọc + 3 nhận xét và biểu đồ có chú thích."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 16,
+          "title": "Tạo nội dung học thuật",
+          "content": "Chèn hình và danh sách; trình bày văn bản với header/footer; tạo slide bằng bản mẫu; xử lí ảnh cơ bản cho học tập.",
+          "output": "Trang báo cáo 1 trang, báo cáo có header/footer, bộ slide dữ liệu 5 trang và ảnh học tập trước/sau chỉnh sửa."
+        },
+        {
+          "fromSession": 17,
+          "toSession": 17,
+          "title": "Mini project giữa khóa",
+          "content": "Kết hợp tìm kiếm, bảng tính, biểu đồ, văn bản và trình chiếu để giải quyết một nhiệm vụ học tập.",
+          "output": "Mini portfolio giữa khóa."
+        },
+        {
+          "fromSession": 18,
+          "toSession": 22,
+          "title": "Thuật toán & lập trình",
+          "content": "Từ bài toán đến thuật toán; biến, kiểu dữ liệu, phép toán; rẽ nhánh; lặp; kiểm thử và gỡ lỗi chương trình.",
+          "output": "Sơ đồ thuật toán, bài tập biến và phép toán, chương trình rẽ nhánh, chương trình dùng vòng lặp và phiếu debug + chương trình sửa lỗi."
+        },
+        {
+          "fromSession": 23,
+          "toSession": 25,
+          "title": "AI & nghề nghiệp số",
+          "content": "AI trong học tập; AI có thể sai; tin giả, thiên lệch, thiếu nguồn; nghề nghiệp và năng lực số tương lai.",
+          "output": "Bộ prompt học tập có kiểm chứng, phiếu kiểm chứng nội dung AI và career map ngành nghề số."
+        },
+        {
+          "fromSession": 26,
+          "toSession": 29,
+          "title": "Dự án capstone",
+          "content": "Chọn vấn đề; lập kế hoạch; thu thập và xử lý dữ liệu; tạo báo cáo, biểu đồ, slide; phản biện và hoàn thiện sản phẩm.",
+          "output": "Đề cương capstone, bảng dữ liệu capstone sạch, bản nháp capstone và portfolio cuối level hoàn chỉnh."
+        },
+        {
+          "fromSession": 30,
+          "toSession": 30,
+          "title": "Showcase & tự đánh giá",
+          "content": "Trình bày capstone, trả lời câu hỏi và tự đánh giá năng lực số theo mục tiêu DF8.",
+          "output": "Showcase + phiếu tự đánh giá NLS."
+        }
+      ],
+      "foundation": "Hỗ trợ mạnh cho Toán, KHTN, Tin học/Công nghệ và kỹ năng học thuật lớp 8 như báo cáo, biểu đồ, xử lý số liệu và logic giải quyết vấn đề.",
+      "nextSteps": "Python A, Microbit, IoT nhập môn, TECH4CHANGE nhập môn; Math Logic & Data 8 hoặc Science Digital Lab 8."
+    }
+  },
+  {
+    "code": "DF9",
+    "gradeFrom": 9,
+    "gradeTo": 9,
+    "audience": "Học sinh lớp 9",
+    "objectives": "Giúp học sinh làm chủ công cụ số nâng cao, tư duy phân tích, sáng tạo nội dung và ứng dụng công nghệ để giải quyết vấn đề thực tiễn.",
+    "sessionCount": 28,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Tìm được thông tin chuyên sâu trên website, đánh giá độ tin cậy và trích dẫn nguồn.",
+        "Thiết kế và quản lý cơ sở dữ liệu đơn giản trên bảng tính.",
+        "Phân tích dữ liệu, tạo biểu đồ và rút ra nhận xét.",
+        "Tạo bài thuyết trình chuyên nghiệp, có thiết kế và hiệu ứng hợp lý.",
+        "Thiết kế sản phẩm truyền thông số: poster, video, infographic.",
+        "Viết và chỉnh sửa văn bản dài, trình bày học thuật.",
+        "Ứng dụng AI để học tập, sáng tạo nội dung và giải quyết vấn đề.",
+        "Quản lý dự án cá nhân/nhóm bằng công cụ số.",
+        "Thực hành an toàn số, bảo vệ dữ liệu cá nhân và phòng tránh rủi ro trực tuyến."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 2,
+          "title": "Khởi động & máy tính",
+          "content": "Ôn DF8, vai trò máy tính trong học tập và nghiên cứu.",
+          "output": "Checklist thiết bị và phần mềm; mục tiêu cá nhân."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 5,
+          "title": "Tìm kiếm nâng cao & đánh giá thông tin",
+          "content": "Tìm kiếm nâng cao, Google Scholar, đánh giá độ tin cậy, trích dẫn nguồn.",
+          "output": "Bộ 3-5 nguồn đáng tin cậy kèm trích dẫn."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 8,
+          "title": "Bảng tính nâng cao & phân tích dữ liệu",
+          "content": "Hàm nâng cao, lọc/sắp xếp, Pivot Table, kiểm tra giả thuyết đơn giản.",
+          "output": "Bảng dữ liệu phân tích kèm biểu đồ và nhận xét."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 10,
+          "title": "Trình chiếu chuyên nghiệp",
+          "content": "Thiết kế slide chuyên nghiệp, hiệu ứng, trình bày thuyết phục.",
+          "output": "Bài thuyết trình 10-15 slide hoàn chỉnh."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 12,
+          "title": "Văn bản học thuật nâng cao",
+          "content": "Trình bày văn bản dài, mục lục, chú thích, trích dẫn, tài liệu tham khảo.",
+          "output": "Bài tiểu luận/nghiên cứu ngắn hoàn chỉnh."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 15,
+          "title": "Thiết kế truyền thông số",
+          "content": "Thiết kế poster, infographic, chỉnh sửa ảnh.",
+          "output": "01 sản phẩm thiết kế truyền thông hoàn chỉnh."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 18,
+          "title": "Sản xuất video ngắn",
+          "content": "Lên kịch bản, quay, dựng, chèn âm thanh, phụ đề.",
+          "output": "01 video 2-3 phút hoàn chỉnh."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 21,
+          "title": "Ứng dụng AI trong học tập",
+          "content": "AI tìm kiếm, tóm tắt, viết, tạo hình ảnh, hỗ trợ học tập và nghiên cứu.",
+          "output": "Ứng dụng AI giải quyết 1 vấn đề học tập."
+        },
+        {
+          "fromSession": 22,
+          "toSession": 28,
+          "title": "Dự án cuối khóa & trình bày",
+          "content": "Làm dự án nhóm (đề tài tự chọn), hoàn thiện sản phẩm và trình bày.",
+          "output": "Sản phẩm dự án hoàn chỉnh & trình bày trước lớp."
+        }
+      ],
+      "foundation": "Tìm kiếm & nghiên cứu, phân tích dữ liệu, sáng tạo nội dung, ứng dụng AI, quản lý dự án.",
+      "nextSteps": "Chuyên đề AI nâng cao, Thiết kế đồ họa chuyên sâu, Lập trình ứng dụng, Data Science cơ bản."
+    }
+  },
+  {
+    "code": "SCRATCH-CB",
+    "audience": "Học sinh mới bắt đầu học Scratch",
+    "objectives": "Giúp học sinh làm quen với Scratch, hiểu giao diện và lệnh kéo thả, biết tạo hoạt cảnh, game đơn giản và từng bước hoàn thiện dự án cá nhân.",
+    "sessionCount": 20,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu giao diện Scratch, biết kéo thả lệnh và chạy chương trình.",
+        "Biết thay đổi phông nền, trang phục nhân vật và chèn âm thanh.",
+        "Biết điều khiển nhân vật bằng bàn phím và chuột.",
+        "Biết dùng điều kiện, vòng lặp, cảm biến va chạm và biến điểm số.",
+        "Biết tạo nhiều màn chơi, đồng hồ đếm ngược, clone, hiệu ứng và menu game.",
+        "Biết lập kế hoạch, hoàn thiện và thuyết trình dự án Scratch cá nhân."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 2,
+          "title": "Làm quen Scratch",
+          "content": "Hiểu giao diện, kéo thả lệnh, chạy chương trình; thay phông nền và trang phục nhân vật.",
+          "output": "Nhân vật chào bạn và hoạt cảnh đổi nền."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 4,
+          "title": "Điều khiển & âm thanh",
+          "content": "Dùng phím mũi tên điều khiển nhân vật; chèn tiếng nói, âm thanh và nhạc nền.",
+          "output": "Game mèo di chuyển và nhân vật hát."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 5,
+          "title": "Luyện tập kể chuyện",
+          "content": "Kết hợp nền, nhân vật và chuyển cảnh để kể chuyện.",
+          "output": "Truyện \"Chuyến phiêu lưu nhỏ\"."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 9,
+          "title": "Game hứng táo",
+          "content": "Học điều kiện nếu...thì, vòng lặp, cảm biến biên/va chạm và biến điểm số.",
+          "output": "Hoàn thiện game hứng táo."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 10,
+          "title": "Kiểm tra giữa kỳ",
+          "content": "Ôn tập và làm bài kiểm tra mini game có điểm, điều kiện.",
+          "output": "Game Gà mẹ tìm gà con."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 14,
+          "title": "Nâng cấp game",
+          "content": "Tạo nhiều màn chơi bằng broadcast, vẽ nhân vật, điều khiển bằng chuột và thêm đồng hồ đếm ngược.",
+          "output": "Game điểm danh lớp học và game Bảo vệ đất liền."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 17,
+          "title": "Clone, hiệu ứng & menu",
+          "content": "Tạo bản sao nhân vật, thêm hiệu ứng đổi màu/xoay/phóng to và tạo nút Start-Stop-Reset.",
+          "output": "Game bắt sao biển, trình diễn hiệu ứng và giao diện menu game."
+        },
+        {
+          "fromSession": 18,
+          "toSession": 19,
+          "title": "Lập kế hoạch & thực hiện dự án",
+          "content": "Chọn chủ đề, vẽ sơ đồ chức năng, phân chia việc và lập trình hoàn thiện sản phẩm cá nhân.",
+          "output": "Sơ đồ kế hoạch và dự án cá nhân."
+        },
+        {
+          "fromSession": 20,
+          "toSession": 20,
+          "title": "Báo cáo dự án",
+          "content": "Thuyết trình, chia sẻ và đánh giá sản phẩm cuối khóa.",
+          "output": "Trình bày sản phẩm cá nhân."
+        }
+      ],
+      "foundation": "Hoạt cảnh, game đơn giản, tư duy lập trình kéo thả và dự án Scratch cá nhân.",
+      "nextSteps": "Scratch Nâng cao."
+    }
+  },
+  {
+    "code": "SCRATCH-NC",
+    "audience": "Học sinh đã hoàn thành Scratch cơ bản",
+    "objectives": "Dùng toán tử, biến, vòng lặp, bút vẽ và tọa độ để tạo ứng dụng, game nâng cao.",
+    "sessionCount": 20,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Vận dụng toán tử số học, so sánh, logic để xử lý bài toán trong Scratch.",
+        "Biết dùng biến, danh sách và vòng lặp để tính toán, đếm và điều khiển chương trình.",
+        "Tạo được ứng dụng máy tính đơn giản với giao diện và các chức năng cơ bản.",
+        "Sử dụng bút vẽ, hệ trục tọa độ để vẽ hình, tô màu và tạo chuyển động.",
+        "Xây dựng được ứng dụng Paint mini: chọn màu, xóa nét và đổi độ dày bút.",
+        "Lập kế hoạch, hoàn thiện và trình bày dự án Scratch nâng cao cá nhân."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Ôn tập Scratch cơ bản",
+          "content": "Nhắc lại sân khấu, nhân vật, khối lệnh, di chuyển và va chạm.",
+          "output": "Game Giải cứu mèo con."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 3,
+          "title": "Toán tử, biến & tính toán",
+          "content": "Toán tử số học, so sánh, logic, biến/danh sách; tính tổng, hiệu nhiều số.",
+          "output": "Math Challenge, Sum Race."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 4,
+          "title": "Vòng lặp & tính chu kỳ",
+          "content": "Dùng lặp lại, mãi mãi để tính tổng, đếm số trong danh sách.",
+          "output": "Chương trình tính toán bằng vòng lặp."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 6,
+          "title": "Ứng dụng máy tính Casio",
+          "content": "Xây giao diện và chức năng cộng, trừ, nhân, chia bằng biến, phép toán, sự kiện.",
+          "output": "Máy tính mini trong Scratch."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 8,
+          "title": "Ôn tập & kiểm tra giữa kỳ",
+          "content": "Ôn phép toán, biến, vòng lặp; làm bài lập trình theo yêu cầu.",
+          "output": "Mini game Math Adventure."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 9,
+          "title": "Bút vẽ & hệ trục tọa độ",
+          "content": "Làm quen khối mở rộng bút vẽ, tọa độ (x, y), vẽ hình cơ bản.",
+          "output": "Coordinate Drawing."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 12,
+          "title": "Vẽ hình, tô màu & chuyển động",
+          "content": "Vẽ đa giác, ngôi sao; dùng vòng lặp, đổi màu, kích thước và chuyển động.",
+          "output": "Shape Master, Chong chóng quay."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 14,
+          "title": "Ứng dụng Paint",
+          "content": "Lập trình ứng dụng vẽ bằng chuột, chọn màu, xóa nét, thay đổi độ dày bút.",
+          "output": "Paint mini."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 16,
+          "title": "Ôn tập & kiểm tra cuối kỳ",
+          "content": "Kết hợp toán học, vòng lặp, bút vẽ và hệ tọa độ trong bài kiểm tra.",
+          "output": "Drawing Challenge."
+        },
+        {
+          "fromSession": 17,
+          "toSession": 20,
+          "title": "Đồ án cuối khóa",
+          "content": "Chọn chủ đề, lập kế hoạch, phát triển, kiểm tra chéo và hoàn thiện dự án.",
+          "output": "Trình bày dự án Scratch nâng cao cá nhân."
+        }
+      ],
+      "foundation": "Toán học trong Scratch, biến/danh sách, vòng lặp, bút vẽ, hệ tọa độ và dự án nâng cao.",
+      "nextSteps": "Scratch AI, Scratch Dự án hoặc Python Kid."
+    }
+  },
+  {
+    "code": "SCRATCH-AI",
+    "audience": "Học sinh đã học Scratch cơ bản hoặc muốn khám phá AI qua dự án thực hành",
+    "objectives": "Giúp học sinh hiểu AI, biết thu thập dữ liệu, huấn luyện mô hình bằng Teachable Machine và kết nối với Scratch để tạo ứng dụng nhận diện hình ảnh, âm thanh và đồ án AI.",
+    "sessionCount": 20,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu AI là gì, cách máy tính nhận diện hình ảnh và âm thanh.",
+        "Biết thu thập dữ liệu bằng camera, micro và tìm dữ liệu phù hợp.",
+        "Biết training, kiểm tra, chỉnh sửa và export model trên Teachable Machine.",
+        "Biết kết nối model với Scratch AI Blocks và Text Classification.",
+        "Biết tạo ứng dụng AI: phát hiện người, nhận diện khuôn mặt, điểm danh, phân biệt chó mèo, điều khiển bằng giọng nói, chuyển âm thanh thành văn bản, dịch và trợ lý ảo.",
+        "Biết kết hợp nhận diện hình ảnh và âm thanh trong sản phẩm.",
+        "Biết lên ý tưởng, thực hiện và thuyết trình đồ án AI cuối khóa."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Tổng quan AI & nhận diện hình ảnh",
+          "content": "Tìm hiểu AI, Teachable Machine, Scratch AI Blocks, cách lưu bài và mô hình.",
+          "output": "Nhận biết AI và mô hình nhận diện hình ảnh cơ bản."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 2,
+          "title": "Phát hiện người",
+          "content": "Thu thập dữ liệu bằng camera, chia class, training và export model.",
+          "output": "Ứng dụng phát hiện người bằng AI."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 6,
+          "title": "Nhận diện khuôn mặt & điểm danh",
+          "content": "Thu dữ liệu khuôn mặt, training model, kết nối Scratch để mở khóa và điểm danh lớp học.",
+          "output": "Chương trình nhận diện khuôn mặt và điểm danh."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 9,
+          "title": "Chó mèo & kiểm tra giữa khóa",
+          "content": "Tìm dữ liệu trên Kaggle, huấn luyện mô hình phân biệt chó mèo; thực hiện bài kiểm tra dự án giữa khóa.",
+          "output": "Sản phẩm nhận diện hình ảnh theo đề tài tự chọn."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 10,
+          "title": "Tổng quan nhận diện âm thanh",
+          "content": "Tìm hiểu âm thanh, phổ âm thanh, cách thu dữ liệu bằng micro trên Teachable Machine.",
+          "output": "Hiểu cách máy tính nhận diện âm thanh."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 12,
+          "title": "Phân biệt âm thanh & điều khiển giọng nói",
+          "content": "Thu âm, training model phân biệt giọng nói hoặc âm thanh động vật; dùng Text Classification điều khiển nhân vật.",
+          "output": "Ứng dụng phân biệt âm thanh và điều khiển bằng giọng nói."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 15,
+          "title": "Văn bản, dịch & trợ lý ảo",
+          "content": "Chuyển âm thanh thành văn bản, nối câu, dùng khối Dịch và xây dựng trợ lý ảo theo nhóm lệnh.",
+          "output": "Ứng dụng ghi lời nói, dịch ngôn ngữ và trợ lý ảo đơn giản."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 17,
+          "title": "Kiểm tra cuối kỳ",
+          "content": "Thực hiện đề tài tự chọn kết hợp nhận diện hình ảnh và âm thanh; chuẩn bị và thuyết trình.",
+          "output": "Sản phẩm AI tích hợp hình ảnh và âm thanh."
+        },
+        {
+          "fromSession": 18,
+          "toSession": 20,
+          "title": "Đồ án cuối khóa",
+          "content": "Lên ý tưởng, thu thập dữ liệu, đào tạo mô hình, lập trình và hoàn thiện dự án AI.",
+          "output": "Đồ án Scratch AI cá nhân hoặc nhóm."
+        }
+      ],
+      "foundation": "Ứng dụng AI với Scratch, nhận diện hình ảnh - âm thanh, tư duy dữ liệu và đồ án thực hành.",
+      "nextSteps": "Python cơ bản hoặc AI ứng dụng."
+    }
+  },
+  {
+    "code": "SCRATCH-PJ",
+    "audience": "Học sinh đã học Scratch cơ bản và muốn ứng dụng Scratch vào các dự án theo môn học",
+    "objectives": "Giúp học sinh biết chọn đề tài, khai thác kiến thức các môn học như Toán, Văn, Lịch sử... để xây dựng sản phẩm Scratch; phát triển tư duy sáng tạo, lập kế hoạch, thiết kế, lập trình và thuyết trình dự án.",
+    "sessionCount": 20,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Biết chọn đề tài phù hợp từ các môn học và xác định mục tiêu sản phẩm.",
+        "Biết chuyển kiến thức môn học thành hoạt cảnh, trò chơi, bài thuyết trình hoặc ứng dụng tương tác bằng Scratch.",
+        "Biết lập kế hoạch, xây dựng kịch bản, phân chia cảnh, nhân vật và chức năng.",
+        "Biết thiết kế giao diện, âm thanh, hiệu ứng và tương tác cho dự án.",
+        "Biết kiểm thử, sửa lỗi và hoàn thiện sản phẩm.",
+        "Mỗi học sinh hoàn thành 2 dự án Scratch cá nhân trong suốt khóa học.",
+        "Biết thuyết trình, chia sẻ ý tưởng và nhận phản hồi để cải tiến dự án."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 2,
+          "title": "Chọn đề tài & lên ý tưởng",
+          "content": "Tìm hiểu khóa học, xem mẫu dự án, chọn môn học và đề tài phù hợp.",
+          "output": "Ý tưởng dự án 1 và kế hoạch thực hiện."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 4,
+          "title": "Nghiên cứu nội dung môn học",
+          "content": "Tóm tắt kiến thức Toán, Văn, Lịch sử... và xác định nội dung đưa vào sản phẩm.",
+          "output": "Dàn ý nội dung dự án 1."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 6,
+          "title": "Thiết kế kịch bản & giao diện",
+          "content": "Xây dựng storyboard, nhân vật, bối cảnh, luật chơi hoặc cách tương tác.",
+          "output": "Bản thiết kế dự án 1."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 8,
+          "title": "Lập trình dự án 1",
+          "content": "Tạo cảnh, nhân vật, hiệu ứng, câu hỏi hoặc hoạt động tương tác trong Scratch.",
+          "output": "Phiên bản đầu của dự án 1."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 10,
+          "title": "Hoàn thiện dự án 1",
+          "content": "Kiểm thử, sửa lỗi, bổ sung âm thanh, điểm số, phản hồi và hướng dẫn sử dụng.",
+          "output": "Dự án 1 hoàn chỉnh."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 12,
+          "title": "Trình bày dự án 1 & khởi động dự án 2",
+          "content": "Thuyết trình dự án 1, nhận góp ý; chọn đề tài mới cho dự án 2.",
+          "output": "Bài trình bày dự án 1 và ý tưởng dự án 2."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 15,
+          "title": "Xây dựng dự án 2",
+          "content": "Lập kế hoạch, thiết kế giao diện và lập trình dự án 2 theo môn học tự chọn.",
+          "output": "Phiên bản chính của dự án 2."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 18,
+          "title": "Hoàn thiện & tối ưu dự án 2",
+          "content": "Kiểm thử, chỉnh sửa, hoàn thiện nội dung học thuật và trải nghiệm người dùng.",
+          "output": "Dự án 2 hoàn chỉnh."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 20,
+          "title": "Báo cáo cuối khóa",
+          "content": "Trưng bày, thuyết trình, chia sẻ quá trình thực hiện 2 dự án.",
+          "output": "Bộ 2 dự án Scratch cá nhân."
+        }
+      ],
+      "foundation": "Ứng dụng Scratch vào học tập, tư duy dự án và sáng tạo nội dung số.",
+      "nextSteps": "Scratch AI hoặc Python cơ bản."
+    }
+  },
+  {
+    "code": "PY-KID",
+    "gradeFrom": 4,
+    "gradeTo": null,
+    "audience": "Học sinh từ 9 tuổi trở lên (từ lớp 4), mới bắt đầu làm quen với Python",
+    "objectives": "Giúp học sinh làm quen với Python qua công cụ Pytch, hiểu các cú pháp cơ bản, biết tạo nhân vật, điều khiển chuyển động, dùng vòng lặp, điều kiện, biến và xây dựng trò chơi, dự án đơn giản.",
+    "sessionCount": 20,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu Python là gì và biết một số ứng dụng của Python.",
+        "Biết sử dụng công cụ Pytch để tạo và chạy dự án Python đơn giản.",
+        "Biết các khái niệm cơ bản: Sprite, Stage, Backdrop, sự kiện, chuyển động và âm thanh.",
+        "Biết dùng vòng lặp, số ngẫu nhiên, điều kiện, biến và costume trong trò chơi.",
+        "Biết điều khiển nhân vật bằng bàn phím, phát hiện va chạm và tính điểm.",
+        "Biết phát tin - nhận tin giữa các nhân vật và xây dựng game đơn giản.",
+        "Hoàn thành các trò chơi nhỏ và 1 dự án cuối khóa bằng Python Kid."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Làm quen với Pytch",
+          "content": "Tạo dự án đầu tiên, hiển thị văn bản, làm quen Sprite Snake và cú pháp Python cơ bản.",
+          "output": "Sản phẩm chào hỏi đơn giản bằng Pytch."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 2,
+          "title": "Bắt đầu game đuổi bắt",
+          "content": "Thêm Bird, Sky; điều khiển nhân vật bằng phím mũi tên; thay đổi kích thước; khám phá game Chú Cua Phiêu Lưu.",
+          "output": "Nhân vật di chuyển bằng bàn phím."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 4,
+          "title": "Vòng lặp & số ngẫu nhiên",
+          "content": "Tạo chuyển động lặp lại với while True, dùng random.randint(), thêm game Vượt chướng ngại vật.",
+          "output": "Game có chuyển động lặp và yếu tố ngẫu nhiên."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 5,
+          "title": "Biến",
+          "content": "Làm quen biến, dùng biến điều khiển tốc độ nhân vật và học thêm về âm thanh.",
+          "output": "Nhân vật chuyển động theo biến tốc độ."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 7,
+          "title": "Kiểm tra giữa kỳ & ôn tập",
+          "content": "Kiểm tra giữa kỳ; ôn tập kiến thức đã học; luyện thêm game Hát cho nhau nghe.",
+          "output": "Củng cố kiến thức giai đoạn 1."
+        },
+        {
+          "fromSession": 8,
+          "toSession": 9,
+          "title": "Hoàn thiện game đuổi bắt",
+          "content": "Dùng điều kiện if, kiểm tra va chạm bằng touching(), ẩn/hiện nhân vật để hoàn thiện game.",
+          "output": "Game đuổi bắt hoàn chỉnh."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 14,
+          "title": "Game bắt táo & đi tìm thức ăn",
+          "content": "Tạo Bowl, Apple/Fruit; dùng điều kiện lồng nhau, costume, điểm số; phát tin - nhận tin; làm game bắt táo và đi tìm thức ăn.",
+          "output": "Game có điểm số, trái cây và tương tác nhiều nhân vật."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 16,
+          "title": "Kiểm tra cuối kỳ & ôn tập",
+          "content": "Kiểm tra cuối kỳ; ôn tập 8 chương; làm trắc nghiệm hoặc dự án mở rộng; thêm game Biểu diễn thời trang.",
+          "output": "Nắm chắc kiến thức trước khi làm dự án."
+        },
+        {
+          "fromSession": 17,
+          "toSession": 20,
+          "title": "Dự án cuối khóa",
+          "content": "Lên ý tưởng, chọn đề tài, xây dựng và hoàn thiện project cuối khóa bằng Pytch.",
+          "output": "Dự án Python Kid cá nhân hoàn chỉnh."
+        }
+      ],
+      "foundation": "Làm quen Python, tư duy lập trình và xây dựng game đơn giản bằng Pytch.",
+      "nextSteps": "Python cơ bản."
+    }
+  },
+  {
+    "code": "PY-A",
+    "audience": "Học sinh bắt đầu học Python bài bản, phù hợp học sinh THCS đã có tư duy logic hoặc từng làm quen lập trình cơ bản",
+    "objectives": "Giúp học sinh xây nền tảng Python vững chắc: hiểu biến, kiểu dữ liệu, toán tử, điều kiện, vòng lặp, hàm, list, module và hoàn thành dự án cuối khóa.",
+    "sessionCount": 32,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu Python là gì, môi trường lập trình và cách chạy chương trình đầu tiên.",
+        "Biết sử dụng biến, kiểu dữ liệu, input(), print() và các phép chuyển đổi dữ liệu cơ bản.",
+        "Biết dùng toán tử, câu lệnh điều kiện if/elif/else và vòng lặp for, while.",
+        "Biết vận dụng break, continue, pass để kiểm soát luồng chương trình.",
+        "Biết thao tác với string, list và viết các bài toán xử lý dữ liệu đơn giản.",
+        "Biết xây dựng hàm với tham số, giá trị trả về và phân biệt biến cục bộ/toàn cục.",
+        "Làm quen với match-case, module và nguyên tắc clean code cơ bản.",
+        "Hoàn thành bài kiểm tra và 1 dự án Python cuối khóa."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Giới thiệu Python",
+          "content": "Lịch sử, ứng dụng của Python, môi trường lập trình, cài đặt và chạy chương trình đầu tiên.",
+          "output": "Viết được chương trình Hello Python."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 4,
+          "title": "Biến & kiểu dữ liệu",
+          "content": "Tạo biến, đặt tên biến, kiểu dữ liệu, hàm type(), ép kiểu, input() và print().",
+          "output": "Biết lưu trữ, nhập và hiển thị dữ liệu trong Python."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 7,
+          "title": "Toán tử",
+          "content": "Toán tử số học, so sánh, gán, logic, thành viên và nhận dạng.",
+          "output": "Thực hiện được phép tính và biểu thức điều kiện cơ bản."
+        },
+        {
+          "fromSession": 8,
+          "toSession": 12,
+          "title": "Điều kiện & vòng lặp",
+          "content": "if, if-else, if-elif-else, if lồng nhau; for, while, range(), break, continue, pass.",
+          "output": "Giải được các bài toán ra quyết định và lặp."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 16,
+          "title": "String & kiểm tra giữa kỳ",
+          "content": "String, cắt chuỗi, nối chuỗi, phương thức chuỗi; ôn tập và kiểm tra giữa kỳ.",
+          "output": "Xử lý được chuỗi và củng cố kiến thức giai đoạn 1."
+        },
+        {
+          "fromSession": 17,
+          "toSession": 19,
+          "title": "Hàm cơ bản",
+          "content": "Định nghĩa hàm, gọi hàm, đối số vị trí, mặc định, từ khóa, biến cục bộ và toàn cục.",
+          "output": "Viết được hàm có tham số và giá trị trả về."
+        },
+        {
+          "fromSession": 20,
+          "toSession": 25,
+          "title": "List, Match-case, Module",
+          "content": "List, thêm/xóa/sắp xếp/sao chép; match-case; module, package và clean code cơ bản.",
+          "output": "Biết tổ chức dữ liệu và viết mã rõ ràng hơn."
+        },
+        {
+          "fromSession": 26,
+          "toSession": 28,
+          "title": "Ôn tập & kiểm tra cuối kỳ",
+          "content": "Ôn tập học phần 2, kiểm tra cuối kỳ và sửa bài kiểm tra.",
+          "output": "Nắm chắc kiến thức trước khi làm dự án."
+        },
+        {
+          "fromSession": 29,
+          "toSession": 32,
+          "title": "Dự án cuối khóa",
+          "content": "Phân tích đề tài, lập kế hoạch, code, kiểm thử, hoàn thiện và cải tiến dự án theo clean code.",
+          "output": "Hoàn thành dự án Python cá nhân hoặc nhóm nhỏ."
+        }
+      ],
+      "foundation": "Cú pháp Python cơ bản, tư duy thuật toán và giải quyết bài toán bằng lập trình.",
+      "nextSteps": "Python B hoặc các khóa dự án/ứng dụng Python."
+    }
+  },
+  {
+    "code": "PY-B",
+    "audience": "Học sinh từ 13 tuổi trở lên, đã học Python cơ bản hoặc có nền tảng lập trình Python cơ bản",
+    "objectives": "Giúp học sinh làm quen với Python ứng dụng qua Guizero, biết tạo ứng dụng GUI, sử dụng widget, xử lý sự kiện, đọc ghi tệp, vẽ hình và hoàn thành các ứng dụng thực tiễn cùng dự án cuối khóa.",
+    "sessionCount": 32,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu GUI là gì và biết cài đặt, sử dụng thư viện Guizero.",
+        "Biết tổ chức project, làm quen Git/GitHub và quản lý source code cơ bản.",
+        "Biết tạo giao diện với App, Text, Picture, Box, layout và grid layout.",
+        "Biết dùng Button, event, popup, random để xây dựng ứng dụng tương tác.",
+        "Biết dùng TextBox, ListBox, ComboBox, Slider, ButtonGroup trong ứng dụng.",
+        "Biết đọc/ghi tệp văn bản, dùng module os và xử lý thao tác với file cơ bản.",
+        "Biết vẽ hình, dùng hệ trục tọa độ, danh sách 2 chiều, toán tử 3 ngôi và match-case.",
+        "Hoàn thành các ứng dụng GUI, bài kiểm tra và 1 dự án cuối khóa bằng Python B."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Ôn tập Python cơ bản",
+          "content": "Ôn biến, kiểu dữ liệu, toán tử, if else, match-case, for, while, hàm và bài tập ôn tập.",
+          "output": "Củng cố nền tảng Python trước khi học ứng dụng."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 3,
+          "title": "GUI, Guizero & Git/GitHub",
+          "content": "Tìm hiểu GUI, cài Guizero, tạo Hello World, dùng Git với VSCode, GitHub và tổ chức thư mục source code.",
+          "output": "Chạy được app GUI đầu tiên và lưu project đúng cách."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 6,
+          "title": "Ứng dụng Hộp quà ma thuật",
+          "content": "Học App, Text, Picture, master, widget, màu chữ, kích thước, auto layout, Box và aligning; thực hành thiệp, bài báo.",
+          "output": "Tạo ứng dụng GUI có bố cục cơ bản và trình bày đẹp."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 9,
+          "title": "Ứng dụng Gallery",
+          "content": "Học grid layout, spanning rows/columns, chỉnh kích thước ảnh, cài pillow và xây dựng thư viện ảnh.",
+          "output": "Hoàn thành ứng dụng gallery ảnh bằng Guizero."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 14,
+          "title": "Đi tìm gián điệp & giữa kỳ",
+          "content": "Học Button, event, popup, random, cấu trúc chương trình; làm game click cộng điểm, Đi tìm gián điệp, ôn tập và kiểm tra giữa kỳ.",
+          "output": "Xây dựng ứng dụng tương tác và hoàn thành đánh giá giữa kỳ."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 18,
+          "title": "Ứng dụng ghi chú",
+          "content": "Học TextBox, ListBox, đọc file, ghi file, module os, tìm kiếm file và xử lý thao tác với tệp.",
+          "output": "Tạo ứng dụng ghi chú hoặc tìm kiếm file đơn giản."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 22,
+          "title": "Tạo hình vui nhộn",
+          "content": "Học ComboBox, Slider, ButtonGroup, Drawing, hệ trục tọa độ; thực hành vẽ mặt cười, ngôi nhà và giao diện vui nhộn.",
+          "output": "Tạo ứng dụng vẽ hình và điều chỉnh giao diện linh hoạt."
+        },
+        {
+          "fromSession": 23,
+          "toSession": 27,
+          "title": "Tic-Tac-Toe",
+          "content": "Học danh sách 2 chiều, toán tử 3 ngôi, match-case và xây dựng game Tic-Tac-Toe hoàn chỉnh.",
+          "output": "Hoàn thiện game Tic-Tac-Toe bằng Python GUI."
+        },
+        {
+          "fromSession": 28,
+          "toSession": 32,
+          "title": "Ôn tập & Dự án cuối khóa",
+          "content": "Kiểm tra cuối kỳ, ôn tập, chọn đề tài, phát triển và hoàn thiện ứng dụng hoặc dự án cuối khóa.",
+          "output": "Dự án Python B cá nhân hoặc nhóm nhỏ hoàn chỉnh."
+        }
+      ],
+      "foundation": "Python ứng dụng, GUI, UX/UI cơ bản và phát triển phần mềm trực quan.",
+      "nextSteps": "Python C hoặc các khóa dự án/ứng dụng Python."
+    }
+  },
+  {
+    "code": "PY-C",
+    "audience": "Học sinh từ 13 tuổi trở lên, đã học Python B hoặc có nền tảng Python cơ bản",
+    "objectives": "Giúp học sinh hiểu lập trình hướng đối tượng với Python, nắm class, object, attribute, method, biết tổ chức chương trình theo module, xử lý lỗi và xây dựng ứng dụng GUI cùng dự án cuối khóa.",
+    "sessionCount": 32,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu OOP là gì và biết 4 tính chất cơ bản: đóng gói, kế thừa, đa hình, trừu tượng.",
+        "Biết phân biệt class, object, attribute và method trong Python.",
+        "Biết tạo lớp, khởi tạo đối tượng và xây dựng phương thức đơn giản.",
+        "Biết cho các đối tượng tương tác với nhau trong ứng dụng.",
+        "Biết chia chương trình thành các module, import và tổ chức source code rõ ràng.",
+        "Biết xử lý lỗi bằng try/except/finally và áp dụng vào đọc ghi file cơ bản.",
+        "Biết ôn tập, kiểm tra, thuyết trình và hoàn thiện sản phẩm theo tư duy OOP.",
+        "Hoàn thành 1 dự án Python C cuối khóa có tổ chức mã nguồn rõ ràng."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Ôn tập Python B",
+          "content": "Ôn lại Guizero, App, Text, Picture, Box, grid, Button và các widget cơ bản.",
+          "output": "Củng cố nền tảng GUI trước khi học OOP."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 3,
+          "title": "Tổng quan OOP",
+          "content": "Tìm hiểu OOP, lợi ích và 4 tính chất cơ bản; so sánh với lập trình thủ tục.",
+          "output": "Hiểu tư duy lập trình hướng đối tượng."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 5,
+          "title": "Class & Object",
+          "content": "Học khái niệm lớp và đối tượng; thực hành tạo class đơn giản và khởi tạo object.",
+          "output": "Tạo được class và object cơ bản."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 11,
+          "title": "Attribute & Method",
+          "content": "Xây dựng thuộc tính và phương thức; thêm dữ liệu và hành vi cho object trong ứng dụng.",
+          "output": "Viết được class có thuộc tính và method đơn giản."
+        },
+        {
+          "fromSession": 12,
+          "toSession": 15,
+          "title": "Ôn tập P1 & giữa kỳ",
+          "content": "Ôn tập class, object, attribute, method; thực hành GUI và kiểm tra giữa kỳ.",
+          "output": "Nắm chắc kiến thức OOP giai đoạn 1."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 18,
+          "title": "Tương tác giữa các đối tượng",
+          "content": "Học cách các object liên kết và tương tác; thực hành mô hình như thú cưng, cửa hàng, quản lý đơn giản.",
+          "output": "Biết xây dựng quan hệ giữa các đối tượng."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 22,
+          "title": "Module & ngoại lệ",
+          "content": "Chia chương trình thành module, import, tổ chức file; học exception, try/except/finally và đọc ghi file.",
+          "output": "Tổ chức được project và xử lý lỗi cơ bản."
+        },
+        {
+          "fromSession": 23,
+          "toSession": 26,
+          "title": "Ôn tập P2 & cuối kỳ",
+          "content": "Ôn tập phần 2, thực hành tổng hợp, kiểm tra cuối kỳ, thuyết trình và sửa bài.",
+          "output": "Hoàn thiện kiến thức trước khi làm dự án."
+        },
+        {
+          "fromSession": 27,
+          "toSession": 32,
+          "title": "Dự án cuối khóa",
+          "content": "Lên ý tưởng, phân tích bài toán, code, kiểm thử, cải tiến và hoàn thiện dự án Python C.",
+          "output": "Dự án OOP cá nhân hoặc nhóm nhỏ hoàn chỉnh."
+        }
+      ],
+      "foundation": "Tư duy OOP, tổ chức code theo module, ứng dụng GUI và xử lý lỗi trong Python.",
+      "nextSteps": "Python D hoặc các khóa dự án/ứng dụng Python."
+    }
+  },
+  {
+    "code": "PY-D",
+    "audience": "Học sinh đã học Python C hoặc có nền tảng Python OOP cơ bản",
+    "objectives": "Giúp học sinh vận dụng Python vào bài toán thực tiễn: làm việc với file CSV/TXT/JSON, tích hợp GUI, làm quen AI Libraries, OpenCV, tổ chức ứng dụng nhiều class và hoàn thành dự án nhóm cuối khóa.",
+    "sessionCount": 32,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu và vận dụng lại OOP: class, object, attribute, method.",
+        "Biết đọc, ghi và xử lý dữ liệu với file TXT, CSV và JSON.",
+        "Biết thiết kế giao diện nhập, lưu và hiển thị dữ liệu bằng GUI.",
+        "Biết làm sạch dữ liệu, chia train/test và dùng LinearRegression để dự đoán cơ bản.",
+        "Biết dùng OpenCV để đọc ảnh và nhận diện khuôn mặt với model có sẵn.",
+        "Biết tổ chức ứng dụng nhiều class, chia module và import hợp lý.",
+        "Biết phân tích đề bài mở, xây dựng mini project và dự án nhóm.",
+        "Hoàn thành 1 dự án Python D cuối khóa và trình bày sản phẩm."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 4,
+          "title": "Ôn OOP & lưu trữ dữ liệu",
+          "content": "Ôn class, object, method; đọc ghi TXT, CSV; làm quen JSON và lưu dữ liệu học sinh.",
+          "output": "Xử lý được dữ liệu cơ bản bằng file CSV, TXT, JSON."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 6,
+          "title": "Tích hợp dữ liệu + GUI",
+          "content": "Tạo giao diện nhập thông tin, nhấn nút để lưu vào JSON, hiển thị danh sách và xử lý lỗi thực tế.",
+          "output": "Ứng dụng GUI đơn giản có nhập và lưu dữ liệu."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 11,
+          "title": "AI Libraries & OpenCV",
+          "content": "Làm quen numpy, pandas, scikit-learn, OpenCV; làm sạch dữ liệu, dự đoán cơ bản và nhận diện khuôn mặt.",
+          "output": "Chạy được mini ứng dụng AI dữ liệu hoặc nhận diện ảnh."
+        },
+        {
+          "fromSession": 12,
+          "toSession": 16,
+          "title": "Nhiều class & thiết kế chương trình",
+          "content": "Tích hợp 2-3 class, chia module, mô hình hóa bài toán và thiết kế phần mềm từ đề bài mở.",
+          "output": "Thiết kế được cấu trúc ứng dụng có nhiều đối tượng."
+        },
+        {
+          "fromSession": 17,
+          "toSession": 19,
+          "title": "Mini dự án 1",
+          "content": "Thực hiện dự án Quản lý thư viện mini: nhập sách, tìm kiếm, lưu dữ liệu và hoàn thiện giao diện.",
+          "output": "Mini project hoàn chỉnh ở mức cơ bản."
+        },
+        {
+          "fromSession": 20,
+          "toSession": 22,
+          "title": "Ôn tập & giữa kỳ",
+          "content": "Hệ thống kiến thức, luyện thuyết trình, kiểm tra giữa kỳ và khởi động project nhóm.",
+          "output": "Củng cố kiến thức giai đoạn 1 và xác định đề tài nhóm."
+        },
+        {
+          "fromSession": 23,
+          "toSession": 28,
+          "title": "Dự án cuối khóa",
+          "content": "Phân vai, lên ý tưởng, lập trình, xây dựng giao diện và triển khai dự án nhóm.",
+          "output": "Dự án nhóm được phát triển theo kế hoạch."
+        },
+        {
+          "fromSession": 29,
+          "toSession": 30,
+          "title": "Kiểm thử & hoàn thiện",
+          "content": "Fix bug, kiểm tra chức năng, chỉnh giao diện và chuẩn bị nội dung thuyết trình.",
+          "output": "Sản phẩm ổn định, sẵn sàng demo."
+        },
+        {
+          "fromSession": 31,
+          "toSession": 32,
+          "title": "Demo & tổng kết",
+          "content": "Trình bày sản phẩm, phản biện nhóm, nhận xét khóa học và định hướng học tiếp.",
+          "output": "Bộ sản phẩm cuối khóa và bài trình bày hoàn chỉnh."
+        }
+      ],
+      "foundation": "Ứng dụng Python thực tiễn, dữ liệu, GUI, AI cơ bản và tư duy dự án nhóm.",
+      "nextSteps": "Python AI nâng cao, Web App hoặc IoT dự án."
+    }
+  },
+  {
+    "code": "CPP-CB",
+    "gradeFrom": 7,
+    "gradeTo": 8,
+    "audience": "Học sinh lớp 7-8, muốn xây nền tảng lập trình và tư duy thuật toán cơ bản",
+    "objectives": "Giúp học sinh làm quen với C++, hiểu cú pháp cơ bản, tư duy thuật toán, điều kiện, vòng lặp, hàm, mảng, chuỗi, struct và hoàn thành project console cuối khóa.",
+    "sessionCount": 30,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Viết được chương trình C++ cơ bản với iostream, cin, cout.",
+        "Hiểu và sử dụng biến, kiểu dữ liệu, toán tử, điều kiện, vòng lặp.",
+        "Biết phân tích bài toán theo Input - Process - Output, mã giả và lưu đồ đơn giản.",
+        "Biết chia nhỏ chương trình bằng hàm, viết code rõ ràng và dễ kiểm thử.",
+        "Xử lý được mảng 1 chiều, mảng 2 chiều, chuỗi cơ bản và struct đơn giản.",
+        "Biết xây dựng chương trình có menu, nhập/xuất dữ liệu và xử lý kết quả.",
+        "Hoàn thành project C++ console cuối khóa.",
+        "Sẵn sàng học tiếp C++ Hướng đối tượng hoặc C++ thuật toán nâng cao."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 5,
+          "title": "Nhập môn C++",
+          "content": "Làm quen C++, môi trường lập trình, biến, kiểu dữ liệu, nhập/xuất, toán tử, biểu thức, công thức thực tế, thuật toán và mã giả.",
+          "output": "Viết được chương trình tính toán và mô tả thuật toán đơn giản."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 10,
+          "title": "Điều kiện & menu",
+          "content": "Cấu trúc if, if...else, điều kiện lồng nhau, toán tử logic, switch...case và menu lựa chọn.",
+          "output": "Xây dựng được chương trình phân loại và menu console cơ bản."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 15,
+          "title": "Vòng lặp & bài toán số",
+          "content": "for, while, do...while, menu lặp, bài toán số học và vòng lặp lồng nhau để tạo pattern.",
+          "output": "Giải được bài toán lặp, số học cơ bản và mẫu hình console."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 19,
+          "title": "Hàm & chia nhỏ chương trình",
+          "content": "Hàm, tham số, giá trị trả về, kiểm thử hàm, thiết kế chương trình theo chức năng và mini challenge.",
+          "output": "Tổ chức được chương trình thành các hàm độc lập."
+        },
+        {
+          "fromSession": 20,
+          "toSession": 21,
+          "title": "Mảng 1 chiều & thống kê",
+          "content": "Khai báo mảng, nhập/xuất, duyệt mảng, tính tổng, trung bình, min, max và đếm theo điều kiện.",
+          "output": "Xử lý được danh sách dữ liệu cơ bản bằng mảng 1 chiều."
+        },
+        {
+          "fromSession": 22,
+          "toSession": 24,
+          "title": "Tìm kiếm, sắp xếp & mảng 2 chiều",
+          "content": "Tìm kiếm tuyến tính, đếm xuất hiện, sắp xếp tăng/giảm, top K và ma trận, tổng dòng/cột.",
+          "output": "Xử lý được dữ liệu dạng bảng và danh sách điểm."
+        },
+        {
+          "fromSession": 25,
+          "toSession": 27,
+          "title": "Chuỗi & struct",
+          "content": "string, getline, nối chuỗi, đếm ký tự, chuỗi đối xứng, struct và mảng struct.",
+          "output": "Mô hình hóa được dữ liệu học sinh, sản phẩm hoặc sách bằng struct."
+        },
+        {
+          "fromSession": 28,
+          "toSession": 29,
+          "title": "Project cuối khóa",
+          "content": "Phân tích yêu cầu, chọn đề tài, thiết kế chức năng, lập trình, kiểm thử và hoàn thiện project console.",
+          "output": "Hoàn thành sản phẩm C++ console có chức năng chính."
+        },
+        {
+          "fromSession": 30,
+          "toSession": 30,
+          "title": "Báo cáo dự án",
+          "content": "Demo sản phẩm, nộp source code, nhận phản hồi và định hướng học tiếp.",
+          "output": "Trình bày được project cuối khóa và lộ trình tiếp theo."
+        }
+      ],
+      "foundation": "Cú pháp C++, tư duy thuật toán, giải quyết bài toán và xây dựng project console.",
+      "nextSteps": "C++ Hướng đối tượng hoặc C++ thuật toán nâng cao."
+    }
+  },
+  {
+    "code": "CPP-NC",
+    "gradeFrom": 7,
+    "gradeTo": 8,
+    "audience": "Học sinh lớp 7-8 đã hoàn thành C++ cơ bản hoặc có nền tảng tương đương",
+    "objectives": "Giúp học sinh chuyển từ tư duy lập trình cấu trúc sang tư duy hướng đối tượng, biết thiết kế class, object, encapsulation, vector object, kế thừa, đa hình, nạp chồng và hoàn thành project console có lưu dữ liệu.",
+    "sessionCount": 30,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu class, object, thuộc tính, phương thức và đóng gói dữ liệu.",
+        "Viết được class với private/public, constructor, destructor cơ bản, set/get.",
+        "Xử lý danh sách object bằng mảng hoặc vector; biết tách chương trình thành nhiều hàm và nhiều file.",
+        "Biết tổ chức chương trình nhiều lớp, menu chức năng và code rõ ràng.",
+        "Hiểu và áp dụng kế thừa, ghi đè phương thức và đa hình ở mức nhập môn.",
+        "Biết nạp chồng hàm, nạp chồng toán tử qua các ví dụ gần gũi.",
+        "Biết lưu/đọc dữ liệu object bằng file text để hoàn thiện ứng dụng console.",
+        "Hoàn thành project C++ OOP cuối khóa và trình bày được thiết kế lớp, luồng xử lý, cách kiểm thử."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 3,
+          "title": "Từ cấu trúc đến OOP",
+          "content": "Ôn struct, hàm; so sánh lập trình cấu trúc và OOP; class, object, public/private.",
+          "output": "Tạo được class Student cơ bản và hiểu tư duy OOP."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 6,
+          "title": "Set/Get & Constructor",
+          "content": "Set/get, kiểm tra dữ liệu, constructor cơ bản và tham số mặc định.",
+          "output": "Khởi tạo và kiểm soát dữ liệu object đúng cách."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 9,
+          "title": "Destructor & Mini Project 1",
+          "content": "Destructor, vòng đời object, method xử lý dữ liệu và mini project class cơ bản.",
+          "output": "Hoàn thiện ứng dụng class đơn lẻ có menu đơn giản."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 12,
+          "title": "Object list & menu",
+          "content": "Mảng object, vector object, thêm/xóa/duyệt dữ liệu và menu xử lý danh sách.",
+          "output": "Xây được ứng dụng console nhỏ quản lý nhiều object."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 15,
+          "title": "Tách file & Mini Project 2",
+          "content": "Tách file .h/.cpp, phong cách code OOP, ôn tập giữa khóa và mini project thư viện mini.",
+          "output": "Tổ chức project nhiều file, code sạch và chạy đúng chức năng."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 18,
+          "title": "Quan hệ lớp & kế thừa",
+          "content": "Quan hệ has-a, class Date, composition và kế thừa cơ bản.",
+          "output": "Thiết kế được lớp có quan hệ và lớp con kế thừa từ lớp cha."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 22,
+          "title": "Override & đa hình",
+          "content": "protected, ghi đè phương thức, virtual function, đa hình và abstract class nhập môn.",
+          "output": "Hiểu cách mở rộng chương trình bằng OOP."
+        },
+        {
+          "fromSession": 23,
+          "toSession": 26,
+          "title": "Nạp chồng & lưu file",
+          "content": "Nạp chồng hàm, nạp chồng toán tử, lưu/đọc dữ liệu object bằng file text.",
+          "output": "Ứng dụng hoạt động được và có khả năng lưu dữ liệu."
+        },
+        {
+          "fromSession": 27,
+          "toSession": 30,
+          "title": "Project cuối khóa",
+          "content": "Thiết kế class diagram, lập trình project, kiểm thử, demo và bảo vệ sản phẩm.",
+          "output": "Hoàn thành project C++ OOP có nhiều class, menu, vector object và file text."
+        }
+      ],
+      "foundation": "Tư duy OOP, thiết kế class, tổ chức project console nhiều lớp và lưu dữ liệu.",
+      "nextSteps": "C++ Thuật toán nâng cao, C++ Project nâng cao hoặc Data Structures with C++."
+    }
+  },
+  {
+    "code": "ROB-BETA",
+    "audience": "Học sinh tiểu học cuối cấp đến THCS mới bắt đầu Robotics/STEM",
+    "objectives": "Giúp học sinh làm quen phần cứng BETA, tư duy lập trình khối, điều khiển động cơ, màn hình, âm thanh, encoder, timer và cảm biến Tracker; biết lắp ráp, thử nghiệm và hoàn thiện mô hình robot cơ bản.",
+    "sessionCount": 17,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Nhận diện được C6-RCU, cổng P1-P4, M1-M3 và phần mềm RoboCode.",
+        "Lắp ráp và lập trình được các mô hình robot cơ bản bằng lệnh kéo thả.",
+        "Điều khiển được motor, double motor, màn hình hiển thị và âm thanh.",
+        "Biết dùng nút bấm, điều kiện, vòng lặp, timer và encoder trong sản phẩm.",
+        "Sử dụng được Tracking Module để tạo đèn chạy, nhạc cụ và xe dò line.",
+        "Biết thử nghiệm, sửa lỗi, tối ưu tốc độ, góc quay và ngưỡng cảm biến.",
+        "Hoàn thành sản phẩm cuối khóa và thuyết trình ý tưởng, cách hoạt động."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Làm quen Beta Set",
+          "content": "C6-RCU, bộ phận kit, bật/tắt, cổng kết nối, RoboCode và tải chương trình.",
+          "output": "Robot chào hỏi hiển thị tên hoặc HELLO trên màn hình."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 2,
+          "title": "Xích đu",
+          "content": "Motor, chiều quay, tốc độ và lệnh chờ.",
+          "output": "Mô hình xích đu quay nhanh/chậm và dừng đúng lúc."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 4,
+          "title": "Phản ứng & báo động",
+          "content": "Nút nhấn, Boolean, if/else, buzzer và phản hồi theo tín hiệu.",
+          "output": "Tạo trò chơi phản ứng và thiết bị báo động đơn giản."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 6,
+          "title": "Quạt thông minh & Cổng Barrier",
+          "content": "Màn hình hiển thị, điều khiển 2 cấp tốc độ, góc quay và chuỗi ký tự.",
+          "output": "Quạt thông minh và cổng barrier tự động nâng hạ."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 8,
+          "title": "Cánh tay cơ khí & Timer",
+          "content": "Encoder, reset encoder, timer, điều kiện lồng nhau và phản xạ đảo chiều.",
+          "output": "Điều khiển cánh tay cơ khí và máy luyện phản xạ có xếp hạng."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 9,
+          "title": "Đèn điều khiển bằng giọng nói",
+          "content": "Cảm biến âm thanh, ngưỡng kích hoạt và phản hồi đèn/màn hình.",
+          "output": "Đèn bật tắt hoặc đổi trạng thái theo âm thanh."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 11,
+          "title": "Xe điều khiển & Xe tuần tra",
+          "content": "Double Motor, tiến/lùi/rẽ, lộ trình tự động, vòng lặp và cảnh báo.",
+          "output": "Xe điều khiển từ xa và xe tuần tra chạy theo tuyến."
+        },
+        {
+          "fromSession": 12,
+          "toSession": 13,
+          "title": "Camera & Robot biểu cảm",
+          "content": "Hiển thị ảnh, mô phỏng màn trập, tọa độ và vẽ biểu cảm trên màn hình.",
+          "output": "Máy ảnh mô phỏng và robot biểu cảm vui/buồn/ngạc nhiên."
+        },
+        {
+          "fromSession": 14,
+          "toSession": 17,
+          "title": "Tracker & Tổng kết dự án",
+          "content": "Đèn chạy, cảm biến quang 7 kênh, nhạc cụ, xe dò line và hoàn thiện sản phẩm.",
+          "output": "Tạo Flowing Water Lamp, nhạc cụ cá nhân hóa, xe dò line và trình bày dự án cuối khóa."
+        }
+      ],
+      "foundation": "Lắp ráp robot, lập trình khối, điều khiển động cơ và cảm biến cơ bản.",
+      "nextSteps": "Robotics Betaset nâng cao hoặc Robotics/IoT dự án."
+    }
+  },
+  {
+    "code": "ROB-BETA-NC",
+    "audience": "Học sinh đã hoàn thành Robotics Beta Set cơ bản hoặc có nền tảng robotics tương đương",
+    "objectives": "Giúp học sinh nâng cao kỹ năng lắp ráp và lập trình robot BETA, kết hợp nhiều động cơ, Tracker và cảm biến để giải quyết thử thách thực tế, tối ưu chuyển động và hoàn thiện dự án robot cuối khóa.",
+    "sessionCount": 17,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu sâu hơn cách phối hợp motor, double motor và Tracking Module.",
+        "Lắp ráp và lập trình được các mô hình robot nâng cao theo nhiệm vụ.",
+        "Biết tối ưu tốc độ, góc quay, thời gian và ngưỡng cảm biến.",
+        "Sử dụng được vòng lặp, điều kiện lồng nhau và logic điều khiển phức hợp.",
+        "Tạo được robot dò line, robot tránh vật cản và robot thực hiện chuỗi nhiệm vụ.",
+        "Biết thử nghiệm, debug và cải tiến sản phẩm theo kết quả thực tế.",
+        "Hoàn thành dự án Robotics Betaset nâng cao và thuyết trình sản phẩm."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Ôn tập & làm chủ Beta Set",
+          "content": "Ôn C6-RCU, RoboCode, kết nối, tải chương trình và rà lại thao tác phần cứng.",
+          "output": "Sẵn sàng vận hành bộ kit và chỉnh sửa chương trình cơ bản."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 3,
+          "title": "Chuyển động nâng cao",
+          "content": "Double Motor, tăng giảm tốc, rẽ chính xác, tối ưu quãng đường và góc quay.",
+          "output": "Robot di chuyển ổn định theo lộ trình ngắn và rẽ đúng hướng."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 5,
+          "title": "Cơ cấu gắp & nâng",
+          "content": "Cánh tay cơ khí, encoder, điều khiển góc và trạng thái mở/đóng theo nhiệm vụ.",
+          "output": "Robot có cơ cấu gắp hoặc nâng vật đơn giản."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 7,
+          "title": "Tracker & cảm biến",
+          "content": "Làm việc với Tracking Module, đọc tín hiệu, hiệu chỉnh cảm biến và phản hồi điều kiện.",
+          "output": "Thiết lập được cảm biến ổn định cho các thử thách tiếp theo."
+        },
+        {
+          "fromSession": 8,
+          "toSession": 9,
+          "title": "Robot dò line nâng cao",
+          "content": "Dò line đen/trắng, xử lý ngã rẽ, điều chỉnh tốc độ và giữ ổn định đường đi.",
+          "output": "Robot dò line mượt và vượt được tuyến cơ bản có rẽ."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 11,
+          "title": "Robot phản ứng thông minh",
+          "content": "Kết hợp nút, âm thanh, đèn, màn hình và logic điều khiển để robot phản hồi theo tình huống.",
+          "output": "Mô hình robot tương tác có nhiều trạng thái phản hồi."
+        },
+        {
+          "fromSession": 12,
+          "toSession": 13,
+          "title": "Vượt chướng ngại & nhiệm vụ",
+          "content": "Thiết kế robot thực hiện chuỗi hành động: xuất phát, bốc/gắp, vận chuyển hoặc né chướng ngại.",
+          "output": "Robot hoàn thành được một bài toán nhiệm vụ thực tế."
+        },
+        {
+          "fromSession": 14,
+          "toSession": 15,
+          "title": "Mini project nâng cao",
+          "content": "Lên ý tưởng, chọn mô hình, thử nghiệm nhiều phương án và cải tiến sản phẩm theo tiêu chí.",
+          "output": "Mini project hoàn chỉnh ở mức nâng cao."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 17,
+          "title": "Dự án cuối khóa",
+          "content": "Hoàn thiện sản phẩm, kiểm thử, tối ưu vận hành, thuyết trình và demo cuối khóa.",
+          "output": "Dự án Robotics Betaset nâng cao hoàn chỉnh và báo cáo được ý tưởng."
+        }
+      ],
+      "foundation": "Robotics ứng dụng, cảm biến, điều khiển robot và tư duy giải quyết nhiệm vụ.",
+      "nextSteps": "Robotics/IoT dự án, ORC K2 hoặc các khóa robot thi đấu."
+    }
+  },
+  {
+    "code": "ROBOSIM-CB",
+    "gradeFrom": 5,
+    "gradeTo": 8,
+    "audience": "Học sinh lớp 5-8, bắt đầu làm quen với robot mô phỏng và tư duy lập trình",
+    "objectives": "Giúp học sinh làm quen phần mềm RoboSim, điều khiển LED, động cơ và cảm biến cơ bản; biết xây dựng robot tự di chuyển, dừng vạch, đo khoảng cách, tránh vật cản và nhận dạng màu sắc.",
+    "sessionCount": 15,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu giao diện RoboSim và quy trình: chọn sân - chế tạo - lập trình - mô phỏng.",
+        "Biết điều khiển đèn LED: bật/tắt, đổi màu, tạo hiệu ứng và mô phỏng đèn giao thông.",
+        "Biết dùng thời gian, điều kiện và số ngẫu nhiên trong chương trình cơ bản.",
+        "Điều khiển được robot đi thẳng, rẽ trái/phải và quay tại chỗ bằng hai động cơ.",
+        "Biết dùng cảm biến quang điện để phát hiện vạch và dừng đúng vị trí.",
+        "Biết dùng cảm biến siêu âm để đo khoảng cách và tránh vật cản.",
+        "Biết dùng cảm biến chạm để xử lý va chạm và đổi hướng.",
+        "Biết dùng cảm biến màu để nhận dạng màu và phản hồi bằng đèn/hành động.",
+        "Hoàn thành sản phẩm RoboSim cơ bản và giải thích được logic hoạt động."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Giới thiệu RoboSim",
+          "content": "Làm quen phần mềm, giao diện mô phỏng và robot mẫu.",
+          "output": "Thao tác được các khu vực chính và chạy thử mô phỏng đơn giản."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 3,
+          "title": "Đèn LED đa sắc",
+          "content": "Gắn đèn, bật/tắt đèn, đổi màu và tạo hiệu ứng theo thời gian chờ.",
+          "output": "Tạo được đèn LED đổi màu theo kịch bản."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 6,
+          "title": "Đèn tín hiệu & điều kiện",
+          "content": "Đèn giao thông, tín hiệu cấp cứu, đèn giao thông thông minh có phản hồi theo điều kiện.",
+          "output": "Mô phỏng được hệ thống đèn tín hiệu đơn giản và thông minh."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 8,
+          "title": "Random & hẹn giờ",
+          "content": "Lựa chọn ngẫu nhiên, công tắc hẹn giờ, điều khiển hành động theo thời gian.",
+          "output": "Tạo được đèn/thiết bị hoạt động theo random và hẹn giờ."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 10,
+          "title": "Điều khiển chuyển động",
+          "content": "Đi thẳng, rẽ trái/phải, quay tại chỗ bằng hai động cơ M1/M2.",
+          "output": "Robot di chuyển đúng hướng và ổn định."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 11,
+          "title": "Dừng tại vạch",
+          "content": "Dùng cảm biến quang điện để nhận diện vạch đen và dừng lại.",
+          "output": "Robot đi thẳng và dừng đúng tại vạch kẻ đường."
+        },
+        {
+          "fromSession": 12,
+          "toSession": 12,
+          "title": "Đo khoảng cách",
+          "content": "Dùng cảm biến siêu âm, đặt ngưỡng khoảng cách và điều kiện dừng.",
+          "output": "Robot dừng khi đến gần vật thể theo ngưỡng cài đặt."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 14,
+          "title": "Tránh vật cản",
+          "content": "Tránh chướng ngại vật bằng cảm biến chạm và siêu âm; lùi, rẽ và tiếp tục di chuyển.",
+          "output": "Robot né vật cản ổn định trước hoặc sau va chạm."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 15,
+          "title": "Nhận dạng màu sắc",
+          "content": "Dùng cảm biến màu để đọc tín hiệu màu và tạo phản hồi tương ứng.",
+          "output": "Robot phản hồi chính xác với ít nhất 3 màu khác nhau."
+        }
+      ],
+      "foundation": "Mô phỏng robot, điều khiển LED, động cơ, cảm biến và tư duy thuật toán cơ bản.",
+      "nextSteps": "RoboSim nâng cao hoặc Robotics/IoT dự án."
+    }
+  },
+  {
+    "code": "ROBOSIM-NC",
+    "gradeFrom": 5,
+    "gradeTo": 8,
+    "audience": "Học sinh lớp 5-8 đã hoàn thành RoboSim cơ bản hoặc có nền tảng mô phỏng, cảm biến và lập trình khối cơ bản",
+    "objectives": "Giúp học sinh nâng cao kỹ năng mô phỏng robot với biến, logic AND/OR/NOT, chương trình con, tham số, List và đa nhiệm; biết giải quyết các bài toán như chống rơi, đỗ robot, phân loại, đo tốc độ và robot tuần tra.",
+    "sessionCount": 15,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu và dùng được biến, tăng biến và công thức tốc độ trong chương trình.",
+        "Biết áp dụng logic OR, AND, NOT cho các bài toán robot thông minh.",
+        "Biết dùng nhiều cảm biến để chống rơi, đỗ xe và xử lý giao lộ.",
+        "Tạo được robot di chuyển khứ hồi, đổi màu theo tín hiệu và giảm tốc theo số lần vượt vạch.",
+        "Biết viết chương trình con, hàm có tham số và tái sử dụng khối lệnh.",
+        "Biết dùng List để lưu dữ liệu, lập lịch hành động và tạo số ngẫu nhiên không trùng.",
+        "Biết tách nhiều nhiệm vụ chạy song song trong robot tuần tra.",
+        "Hoàn thành sản phẩm RoboSim nâng cao và giải thích được thuật toán hoạt động."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 1,
+          "title": "Bộ chuyển đổi bánh răng",
+          "content": "Tạo biến, tăng biến và điều khiển tốc độ động cơ theo biến.",
+          "output": "Robot tăng tốc dần và giải thích được vai trò của biến."
+        },
+        {
+          "fromSession": 2,
+          "toSession": 3,
+          "title": "Chống rơi & Hỗ trợ đỗ Robot",
+          "content": "Dùng OR với cảm biến quang điện và AND với cảm biến siêu âm để xử lý biên và đỗ xe.",
+          "output": "Robot tránh vùng nguy hiểm và đỗ đúng vị trí cơ bản."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 5,
+          "title": "Khứ hồi & đổi màu",
+          "content": "Phân nhánh song song, cảm biến chạm, biến tốc độ và phản hồi đèn theo màu.",
+          "output": "Robot di chuyển khứ hồi và bật đèn đúng theo màu nhận diện."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 8,
+          "title": "Toán học & dò line nâng cao",
+          "content": "Phép toán, NOT, biến đếm số vạch và 3 cảm biến quang điện để xử lý góc vuông.",
+          "output": "Robot giải bài toán ước tính, giảm tốc sau mỗi vạch và vượt góc vuông ổn định."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 9,
+          "title": "Đồng hồ báo thức nhảy múa",
+          "content": "Dùng Repeat Until, thời gian, âm thanh và hiệu ứng chuyển động.",
+          "output": "Robot báo thức chờ - xoay - phát âm thanh theo chu kỳ."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 10,
+          "title": "Chương trình con",
+          "content": "Tạo các hàm tiến, dừng, rẽ và điều khiển đèn xi nhan.",
+          "output": "Chương trình gọn hơn, robot rẽ và dừng theo khoảng cách."
+        },
+        {
+          "fromSession": 11,
+          "toSession": 12,
+          "title": "Tham số & phân loại",
+          "content": "Chương trình con có tham số, cảm biến màu và siêu âm để lưu trữ/phân loại.",
+          "output": "Robot phân loại theo màu hoặc loại và quay về vị trí đặt trước."
+        },
+        {
+          "fromSession": 13,
+          "toSession": 14,
+          "title": "Đo tốc độ & Robot tuần tra",
+          "content": "Tham số Boolean, đo tốc độ bằng siêu âm và chạy đa nhiệm dò line + đèn nhấp nháy.",
+          "output": "Robot đo tốc độ và robot tuần tra hoạt động ổn định theo nhiều nhiệm vụ cùng lúc."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 15,
+          "title": "List & Con số may mắn",
+          "content": "Dùng List để lưu mốc thời gian, thêm/xóa dữ liệu và tạo số ngẫu nhiên không trùng.",
+          "output": "Robot thực hiện lịch hành động và tạo bộ số may mắn chính xác."
+        }
+      ],
+      "foundation": "Biến, logic nâng cao, chương trình con, tham số, List, đa nhiệm và thuật toán robot mô phỏng.",
+      "nextSteps": "Robotics/IoT dự án hoặc các khóa robot ứng dụng nâng cao."
+    }
+  },
+  {
+    "code": "ORC-K2",
+    "audience": "Học sinh yêu thích robotics, muốn học lắp ráp, lập trình, cảm biến và thi đấu sa bàn",
+    "objectives": "Giúp học sinh hiểu cấu trúc robot, lắp ráp robot ORC K2, kết nối và lập trình với OhStem App, sử dụng cảm biến, xử lý nhiệm vụ trên sa bàn và tham gia thi đấu nội bộ.",
+    "sessionCount": 20,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu robot là gì, ứng dụng robot và mô hình hoạt động IPO.",
+        "Nhận diện, phân loại và bảo quản đúng các linh kiện trong bộ kit ORC K2.",
+        "Hiểu vai trò cơ khí và lắp ráp được robot cơ bản chắc - cân - đúng hướng.",
+        "Kết nối robot với OhStem App, nạp chương trình và thao tác an toàn với Control Hub.",
+        "Sử dụng được cảm biến siêu âm, cảm biến dò đường và module mở rộng cơ bản.",
+        "Lập trình robot tiến, lùi, rẽ, dừng, điều chỉnh tốc độ, thời gian và góc quay.",
+        "Thực hành các bài toán robot đi hình vuông, né vật cản và dò đường.",
+        "Hiểu luật thi đấu ORC Explorer, xây dựng chiến thuật và chia nhỏ nhiệm vụ trên sa bàn.",
+        "Thiết kế cơ cấu mở rộng, tối ưu cơ khí và thuật toán sau nhiều lần chạy thử.",
+        "Hoàn thiện robot cuối khóa, tham gia thi đấu và biết đánh giá - cải tiến sản phẩm."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 2,
+          "title": "Tổng quan robot & mô hình IPO",
+          "content": "Giới thiệu khóa học, ứng dụng robot; tìm hiểu mô hình Input - Process - Output.",
+          "output": "Học sinh hiểu mục tiêu khóa học và phân tích được cấu trúc hoạt động cơ bản của robot."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 4,
+          "title": "Bộ kit ORC K2 & phân loại linh kiện",
+          "content": "Khám phá bộ kit, nhận diện khung, bánh xe, động cơ, cảm biến, mạch điều khiển; phân loại và sắp xếp linh kiện.",
+          "output": "Học sinh gọi đúng tên linh kiện, hiểu công dụng cơ bản và biết bảo quản bộ kit."
+        },
+        {
+          "fromSession": 5,
+          "toSession": 7,
+          "title": "Cơ khí nền tảng & lắp ráp robot",
+          "content": "Tìm hiểu bánh xe, trục, khung, liên kết cơ khí; lắp thân robot, động cơ, pin, dây nối; kiểm tra độ cân bằng.",
+          "output": "Học sinh lắp ráp được robot cơ bản hoàn chỉnh, chắc chắn và sẵn sàng kết nối lập trình."
+        },
+        {
+          "fromSession": 8,
+          "toSession": 8,
+          "title": "OhStem App & kết nối robot",
+          "content": "Làm quen OhStem App, ORC Control Hub, các cổng kết nối; viết và nạp chương trình đầu tiên.",
+          "output": "Học sinh kết nối robot an toàn, nạp được chương trình mẫu và hiểu thao tác cơ bản trên phần mềm."
+        },
+        {
+          "fromSession": 9,
+          "toSession": 11,
+          "title": "Cảm biến & module mở rộng",
+          "content": "Tìm hiểu cảm biến siêu âm, tay cầm Gamepad, cảm biến dò đường và các module mở rộng.",
+          "output": "Học sinh đọc được tín hiệu cảm biến, đặt ngưỡng phản hồi và biết ứng dụng module vào robot."
+        },
+        {
+          "fromSession": 12,
+          "toSession": 13,
+          "title": "Điều khiển động cơ & di chuyển",
+          "content": "Lập trình robot tiến, lùi, rẽ; điều chỉnh tốc độ, thời gian, góc quay và cân chỉnh sai số.",
+          "output": "Học sinh điều khiển được robot di chuyển ổn định và biết debug hướng quay của motor."
+        },
+        {
+          "fromSession": 14,
+          "toSession": 16,
+          "title": "Hình vuông - né vật cản - dò đường",
+          "content": "Thực hành robot đi hình vuông, dùng cảm biến siêu âm để né vật cản và lập trình dò vạch.",
+          "output": "Học sinh giải quyết được các bài toán chuyển động cơ bản và cải tiến chương trình khi robot lệch lỗi."
+        },
+        {
+          "fromSession": 17,
+          "toSession": 17,
+          "title": "Luật thi đấu & chiến thuật ORC Explorer",
+          "content": "Phân tích luật thi đấu, cách tính điểm, nhiệm vụ trên sa bàn; xem video mẫu, lắp sa bàn và xây dựng chiến thuật.",
+          "output": "Học sinh hiểu luật, biết phân chia nhiệm vụ và xây dựng chiến thuật sơ bộ cho đội."
+        },
+        {
+          "fromSession": 18,
+          "toSession": 19,
+          "title": "Lập trình sa bàn & tối ưu robot",
+          "content": "Lập trình robot thực hiện nhiệm vụ trên sa bàn; thiết kế cơ cấu cuộn bóng hoặc bắn bóng; tối ưu cơ khí và thuật toán.",
+          "output": "Robot hoàn thành được một phần nhiệm vụ, có cơ cấu hỗ trợ và chương trình được cải tiến sau nhiều lần thử."
+        },
+        {
+          "fromSession": 20,
+          "toSession": 20,
+          "title": "Tổng luyện - thi đấu - tổng kết",
+          "content": "Luyện tập, thi đấu thử, sửa lỗi cuối, thi đấu chính thức, trình bày chiến thuật và rút kinh nghiệm.",
+          "output": "Học sinh có sản phẩm robot cuối khóa, tham gia thi đấu và biết đánh giá - cải tiến sản phẩm."
+        }
+      ],
+      "foundation": "Cơ khí robot, kết nối - lập trình, cảm biến, chiến thuật sa bàn và tư duy giải quyết vấn đề.",
+      "nextSteps": "Robotics/IoT dự án hoặc các khóa robotics nâng cao."
+    }
+  },
+  {
+    "code": "AI-6",
+    "gradeFrom": 6,
+    "gradeTo": 6,
+    "audience": "Học sinh lớp 6, bắt đầu làm quen với AI như một trợ lý học tập an toàn, hiệu quả và có trách nhiệm",
+    "objectives": "Giúp học sinh dùng AI để hỗ trợ học các môn lớp 6 một cách an toàn, hiệu quả và trung thực; biết viết prompt, kiểm chứng thông tin, tạo sản phẩm học tập và phát triển năng lực tự học.",
+    "sessionCount": 20,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu AI là trợ lý học tập, không phải công cụ làm bài thay.",
+        "Biết viết prompt học tập rõ ràng theo môn học, mục tiêu và định dạng mong muốn.",
+        "Biết dùng AI để hiểu bài, tạo ví dụ, tự kiểm tra và ôn tập.",
+        "Biết dùng AI hỗ trợ các môn lớp 6: Ngữ văn, Toán, Tiếng Anh, KHTN, Lịch sử & Địa lí, Tin học, Công nghệ, GDCD, HĐTN.",
+        "Biết kiểm chứng thông tin AI bằng SGK, vở ghi và nguồn đáng tin cậy.",
+        "Biết tạo sản phẩm học tập: bảng đọc hiểu, flashcard, quiz, timeline, sơ đồ tư duy, poster, slide, kế hoạch tự học.",
+        "Biết trình bày AI Learning Portfolio có prompt, minh chứng kiểm chứng và phần tự phản tư.",
+        "Hình thành thói quen học tập trung thực, không chép nguyên văn câu trả lời AI."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 2,
+          "title": "AI học tập & prompt cơ bản",
+          "content": "Vai trò của AI; AI khác tra cứu; AI có thể sai; quy trình học với AI; cấu trúc prompt: vai trò - môn học - nhiệm vụ - mức độ - định dạng.",
+          "output": "Bộ quy tắc dùng AI đúng cách và 10 prompt mẫu cho học sinh lớp 6."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 3,
+          "title": "AI giúp em hiểu bài",
+          "content": "Dùng AI giải thích bài theo 3 tầng: dễ hiểu - ví dụ - câu hỏi tự kiểm tra; biến bài học thành ghi chú dễ hiểu.",
+          "output": "Phiếu \"Hiểu bài 3 tầng\"."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 5,
+          "title": "AI hỗ trợ Ngữ văn",
+          "content": "Đọc hiểu văn bản; tìm ý chính, chi tiết, nhân vật, cảm xúc; lập dàn ý, góp ý diễn đạt và tự sửa bài viết.",
+          "output": "Bảng đọc hiểu văn bản và bộ: bản nháp - góp ý AI - bản tự sửa."
+        },
+        {
+          "fromSession": 6,
+          "toSession": 7,
+          "title": "AI hỗ trợ Toán",
+          "content": "Phân tích đề; tách dữ kiện, yêu cầu, đơn vị; gợi ý từng bước; tạo bài tập tương tự theo 3 mức độ.",
+          "output": "Phiếu giải toán có kiểm chứng và bộ 15 bài luyện cá nhân hóa."
+        },
+        {
+          "fromSession": 8,
+          "toSession": 9,
+          "title": "AI hỗ trợ Tiếng Anh",
+          "content": "Tạo vocabulary list, ví dụ câu; luyện hội thoại, đoạn văn ngắn, sửa ngữ pháp và role-play theo cặp.",
+          "output": "Vocabulary notebook theo chủ đề, short paragraph và speaking script 1-2 phút."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 11,
+          "title": "AI hỗ trợ KHTN",
+          "content": "Giải thích khái niệm, hiện tượng bằng ví dụ đời sống; hiểu mục đích, quy trình, quan sát và kết luận thí nghiệm.",
+          "output": "Trang ghi chú khoa học và mẫu báo cáo thí nghiệm đơn giản."
+        },
+        {
+          "fromSession": 12,
+          "toSession": 14,
+          "title": "Lịch sử - Địa lí - GDCD/HĐTN",
+          "content": "Tạo timeline lịch sử; bảng so sánh hoặc sơ đồ tư duy địa lí; phân tích tình huống đạo đức, an toàn mạng, quản lý thời gian.",
+          "output": "Timeline lịch sử, sơ đồ/bảng so sánh địa lí và kế hoạch rèn luyện cá nhân 7 ngày."
+        },
+        {
+          "fromSession": 15,
+          "toSession": 16,
+          "title": "Tin học & Công nghệ",
+          "content": "Mô tả thuật toán theo Input - Process - Output, tìm lỗi logic; hỗ trợ ý tưởng thiết kế sản phẩm, vật liệu, quy trình, tiêu chí đánh giá.",
+          "output": "Sơ đồ thuật toán đơn giản và bản mô tả ý tưởng sản phẩm/công cụ học tập."
+        },
+        {
+          "fromSession": 17,
+          "toSession": 18,
+          "title": "Ôn tập & kiểm chứng AI",
+          "content": "Tạo flashcard, quiz, kế hoạch ôn tập; nhận diện AI có thể sai, mơ hồ hoặc thiếu căn cứ; đối chiếu SGK và sửa lỗi.",
+          "output": "Bộ quiz/flashcard ôn tập và bảng kiểm \"AI nói có đúng không?\"."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 20,
+          "title": "Dự án cuối khóa & portfolio",
+          "content": "Làm poster, slide hoặc infographic; trình bày chủ đề, prompt đã dùng, cách kiểm chứng, phần tự làm và phản tư; thuyết trình 3-5 phút.",
+          "output": "AI Learning Portfolio hoàn chỉnh."
+        }
+      ],
+      "foundation": "Prompt học tập, kiểm chứng thông tin, sản phẩm học tập số và tự học có trách nhiệm.",
+      "nextSteps": "AI for School Learning 7, Kỹ năng số, Canva hoặc các khóa lập trình sáng tạo."
+    }
+  },
+  {
+    "code": "AI-7",
+    "gradeFrom": 7,
+    "gradeTo": 7,
+    "audience": "Học sinh lớp 7, muốn dùng AI để học sâu hơn, rèn tự học, phản biện, kiểm chứng và tạo sản phẩm học tập",
+    "objectives": "Giúp học sinh hiểu AI tạo sinh, viết prompt học tập rõ ràng, dùng AI hỗ trợ các môn lớp 7, kiểm chứng thông tin và tạo sản phẩm học tập trung thực, an toàn, có trách nhiệm.",
+    "sessionCount": 20,
+    "sessionMinutes": 90,
+    "curriculum": {
+      "outcomes": [
+        "Hiểu AI tạo sinh, điểm mạnh và giới hạn của AI trong học tập.",
+        "Viết được prompt học tập rõ mục tiêu, có ngữ cảnh và yêu cầu đầu ra.",
+        "Dùng AI để học sâu các môn: Văn, Toán, Tiếng Anh, KHTN, Lịch sử & Địa lí, Tin học, Công nghệ, GDCD, HĐTN.",
+        "Biết kiểm chứng thông tin AI bằng SGK, vở ghi, nguồn đáng tin cậy và lập luận cá nhân.",
+        "Tạo sản phẩm học tập có minh chứng sử dụng AI trung thực, an toàn, có trách nhiệm.",
+        "Biết tạo bộ ôn tập cá nhân hóa, ghi chú học tập và sản phẩm trình bày.",
+        "Hoàn thiện AI Learning Portfolio 7 và thuyết trình sản phẩm cuối khóa."
+      ],
+      "modules": [
+        {
+          "fromSession": 1,
+          "toSession": 2,
+          "title": "AI học tập & prompt nâng cao",
+          "content": "Vai trò đúng của AI; rủi ro sai thông tin, chép bài, lộ dữ liệu; cấu trúc prompt: vai trò - bối cảnh - mục tiêu - đầu vào - định dạng - tiêu chí - giới hạn; luyện 5 kiểu prompt.",
+          "output": "Bộ quy tắc dùng AI đúng cách và 12 prompt mẫu cho học sinh lớp 7."
+        },
+        {
+          "fromSession": 3,
+          "toSession": 3,
+          "title": "AI giúp em hiểu bài",
+          "content": "Tóm tắt 5 ý chính, giải thích khái niệm khó, nêu ví dụ thực tế, lỗi dễ nhầm và câu hỏi tự kiểm tra.",
+          "output": "Phiếu \"Hiểu bài 4 bước\": ý chính - ví dụ - câu hỏi - lỗi dễ nhầm."
+        },
+        {
+          "fromSession": 4,
+          "toSession": 6,
+          "title": "AI hỗ trợ Ngữ văn",
+          "content": "Đọc hiểu văn bản tự sự/thơ, tìm thông điệp; xác định vấn đề nghị luận, luận điểm, lí lẽ, dẫn chứng; dùng AI góp ý bài viết cá nhân.",
+          "output": "Bảng đọc hiểu, dàn ý nghị luận ngắn và bộ \"bản nháp - phản hồi AI - bản sửa\"."
+        },
+        {
+          "fromSession": 7,
+          "toSession": 9,
+          "title": "AI hỗ trợ Toán",
+          "content": "Phân tích đề, gợi ý từng bước; luyện số hữu tỉ, tỉ lệ thức, đại lượng tỉ lệ; GT-KL và hướng chứng minh hình học.",
+          "output": "Phiếu phân tích đề, bộ bài tập cá nhân hóa và bảng \"giả thiết - kết luận - hướng chứng minh\"."
+        },
+        {
+          "fromSession": 10,
+          "toSession": 11,
+          "title": "AI hỗ trợ Tiếng Anh",
+          "content": "Học từ vựng theo chủ đề, mẫu câu, sửa lỗi ngữ pháp; viết đoạn 80-100 từ, luyện hội thoại và speaking ngắn.",
+          "output": "Vocabulary & Grammar Notebook và đoạn văn/hội thoại chủ đề lớp 7."
+        },
+        {
+          "fromSession": 12,
+          "toSession": 13,
+          "title": "AI hỗ trợ KHTN",
+          "content": "Giải thích khái niệm khó bằng nhiều mức độ; chuẩn bị, quan sát và viết báo cáo thí nghiệm/khoa học ngắn.",
+          "output": "Ghi chú KHTN dạng sơ đồ và mẫu báo cáo thí nghiệm/báo cáo quan sát."
+        },
+        {
+          "fromSession": 14,
+          "toSession": 15,
+          "title": "AI hỗ trợ Lịch sử & Địa lí",
+          "content": "Tạo timeline sự kiện, phân tích nguyên nhân - hệ quả; đọc bảng số liệu, so sánh đặc điểm địa lí và tạo infographic.",
+          "output": "Timeline lịch sử và bảng phân tích địa lí/infographic."
+        },
+        {
+          "fromSession": 16,
+          "toSession": 18,
+          "title": "Tin học - Công nghệ - GDCD & HĐTN",
+          "content": "Thuật toán, dữ liệu, an toàn số; quy trình thiết kế sản phẩm; phân tích tình huống đạo đức, quản lý thời gian và kế hoạch rèn luyện.",
+          "output": "Sơ đồ thuật toán hoặc checklist an toàn số, bản thiết kế ý tưởng sản phẩm và kế hoạch rèn luyện 2 tuần."
+        },
+        {
+          "fromSession": 19,
+          "toSession": 19,
+          "title": "Ôn kiểm tra thông minh",
+          "content": "Tạo flashcard, quiz, đề mini, lịch ôn tập và theo dõi lỗi sai cho một môn sắp kiểm tra.",
+          "output": "Bộ ôn tập cá nhân một môn."
+        },
+        {
+          "fromSession": 20,
+          "toSession": 20,
+          "title": "Dự án cuối khóa",
+          "content": "Chọn chủ đề, nghiên cứu, kiểm chứng, tạo sản phẩm và thuyết trình 3-5 phút; nêu rõ phần AI hỗ trợ và phần tự làm.",
+          "output": "AI Learning Portfolio 7 - hồ sơ học tập AI cá nhân/nhóm."
+        }
+      ],
+      "foundation": "Prompt học tập nâng cao, kiểm chứng thông tin, tự học có trách nhiệm và sản phẩm học tập liên môn.",
+      "nextSteps": "AI for School Learning 8, Kỹ năng số, Canva hoặc các khóa lập trình/thiết kế sáng tạo."
+    }
+  }
+]

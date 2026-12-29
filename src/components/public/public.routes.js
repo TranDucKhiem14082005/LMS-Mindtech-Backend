@@ -25,6 +25,8 @@ async function toPublicCourses(courses) {
     audience: course.audience,
     prerequisites: course.prerequisites,
     overview: course.overview,
+    sessionCount: course.sessionCount,
+    sessionMinutes: course.sessionMinutes,
     hasThumbnail: Boolean(course.thumbnailKey),
     lessonCount: statsOf(course.id).lessonCount,
   }));
@@ -54,8 +56,9 @@ publicRoutes.get(
 publicRoutes.get(
   '/public/courses/:id',
   handle(async (req, res) => {
-    const [course] = await toPublicCourses([await findPublicCourse(req.params.id)]);
-    res.json({ data: course });
+    const course = await findPublicCourse(req.params.id);
+    const [data] = await toPublicCourses([course]);
+    res.json({ data: { ...data, curriculum: course.curriculum } });
   }),
 );
 
