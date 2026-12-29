@@ -115,6 +115,46 @@ describe('tiến trình', () => {
   });
 });
 
+describe('xuất CSV', () => {
+  const lines = (res) => res.text.replace('\uFEFF', '').trimEnd().split('\r\n');
+
+  it('học sinh: đủ mọi trang, theo bộ lọc, mở được bằng Excel', async () => {
+    const get = (query = {}) => world.admin.api.get(`/courses/${world.course.id}/students/export`).query(query);
+    const res = await get({ pageSize: 1 });
+    expect(res.headers['content-type']).toBe('text/csv; charset=utf-8');
+    expect(res.headers['content-disposition']).toMatch(/^attachment; filename="?tien-trinh-MAIN\.csv"?$/);
+    expect(res.text.startsWith('\uFEFFHọ và tên,Email,')).toBe(true);
+    expect(lines(res).slice(1)).toEqual([
+      `An,,${world.An.username},Đang có quyền,3,2,2,67,50`,
+      `Bình,,${world.Bình.username},Đang có quyền,3,2,1,33,50`,
+      `Chi,,${world.Chi.username},Đang có quyền,3,2,0,0,`,
+    ]);
+    expect(lines(await get({ q: 'bình' }))).toHaveLength(2);
+    expect(lines(await get({ progress: 'not_started' }))[1]).toMatch(/^Chi,/);
+    expect(lines(await get({ includeRevoked: 'true', sort: '-name' }))[1]).toMatch(/^Dũng,.*Đã thu hồi/);
+    expect((await get({ progress: 'sai' })).status).toBe(400);
+  });
+
+  it('bài học; giáo viên không xuất được', async () => {
+    const path = `/courses/${world.course.id}/lesson-stats/export`;
+    expect(lines(await world.admin.api.get(path)).slice(1)).toEqual([
+      '1,Bài 1,Đã mở,Có,3,2,2,75', '2,Bài 2,Đã mở,Có,3,1,1,0', '3,Bài 3,Chưa mở,Không,3,0,0,',
+    ]);
+    for (const user of [world.teacher, world.An]) expect((await user.api.get(path)).status).toBe(403);
+  });
+
+  it('vô hiệu công thức và bọc ký tự đặc biệt', async () => {
+    const course = await createCourse({ status: 'draft' });
+    const titles = ['=1+1', '+1', '-1', '@SUM(A1)', '\tx', 'a "b", c', '=HYPERLINK("x")'];
+    for (const [index, title] of titles.entries()) await createLesson(course, index + 1, { title });
+    const res = await world.admin.api.get(`/courses/${course.id}/lesson-stats/export`);
+    await world.admin.api.delete(`/courses/${course.id}`);
+    expect(lines(res).slice(1).map((line) => /^\d+,(.*),Chưa mở/.exec(line)[1])).toEqual([
+      "'=1+1", "'+1", "'-1", "'@SUM(A1)", "'\tx", '"a ""b"", c"', `"'=HYPERLINK(""x"")"`,
+    ]);
+  });
+});
+
 describe('dashboard', () => {
   it('admin', async () => {
     const { data } = (await world.admin.api.get('/dashboard')).body;

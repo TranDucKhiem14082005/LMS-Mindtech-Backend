@@ -1,7 +1,8 @@
 import { z } from 'zod';
 import { requireRole } from '../../libraries/access-policy.js';
+import { sendCsv } from '../../libraries/csv.js';
 import { createRouter, fields, handle, listQuery, parse, sendPage } from '../../libraries/http.js';
-import { getLessonStats, getStudentProgress, listStudents } from './progress.service.js';
+import { exportLessonStats, exportStudents, getLessonStats, getStudentProgress, listStudents } from './progress.service.js';
 
 const studentsParams = listQuery(
   {
@@ -14,8 +15,29 @@ const studentsParams = listQuery(
   { defaultSort: 'name' },
 );
 
+const exportParams = studentsParams.omit({ page: true, pageSize: true });
+
 export const progressRoutes = createRouter();
+const adminOnly = requireRole('admin');
 const staffOnly = requireRole('admin', 'teacher');
+
+progressRoutes.get(
+  '/courses/:id/students/export',
+  adminOnly,
+  handle(async (req, res) => {
+    const { filename, rows } = await exportStudents(req.user, req.params.id, parse(exportParams, req.query));
+    sendCsv(res, filename, rows);
+  }),
+);
+
+progressRoutes.get(
+  '/courses/:id/lesson-stats/export',
+  adminOnly,
+  handle(async (req, res) => {
+    const { filename, rows } = await exportLessonStats(req.user, req.params.id);
+    sendCsv(res, filename, rows);
+  }),
+);
 
 progressRoutes.get(
   '/courses/:id/students',

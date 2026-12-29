@@ -68,6 +68,36 @@ export async function getStudentProgress(user, courseId, requestedStudentId) {
   };
 }
 
+const STUDENT_COLUMNS = [
+  'Họ và tên', 'Email', 'Tên đăng nhập', 'Quyền học', 'Tổng số bài', 'Bài đã mở', 'Bài hoàn thành', 'Hoàn thành (%)',
+  'Điểm ôn tập trung bình (%)',
+];
+const LESSON_COLUMNS = [
+  'Thứ tự', 'Bài học', 'Trạng thái', 'Có ôn tập', 'Số học sinh', 'Số học sinh hoàn thành', 'Số học sinh làm ôn tập',
+  'Điểm ôn tập trung bình (%)',
+];
+const ACCESS_LABELS = { granted: 'Đang có quyền', revoked: 'Đã thu hồi' };
+
+export async function exportStudents(user, courseId, query) {
+  const { code } = await getAccessibleCourse(user, courseId);
+  const { items } = await listStudents(user, courseId, query);
+  const rows = items.map(({ student, enrollmentStatus, progress, averageBestPercent }) => [
+    student.fullName, student.email, student.username, ACCESS_LABELS[enrollmentStatus], progress.totalLessons,
+    progress.openedLessons, progress.completedLessons, progress.completionPercent, averageBestPercent,
+  ]);
+  return { filename: `tien-trinh-${code}.csv`, rows: [STUDENT_COLUMNS, ...rows] };
+}
+
+export async function exportLessonStats(user, courseId) {
+  const { code } = await getAccessibleCourse(user, courseId);
+  const { studentCount, lessons } = await getLessonStats(user, courseId);
+  const rows = lessons.map((lesson) => [
+    lesson.position, lesson.title, lesson.isOpen ? 'Đã mở' : 'Chưa mở', lesson.hasQuiz ? 'Có' : 'Không', studentCount,
+    lesson.completedCount, lesson.attemptedCount, lesson.averageBestPercent,
+  ]);
+  return { filename: `ket-qua-bai-hoc-${code}.csv`, rows: [LESSON_COLUMNS, ...rows] };
+}
+
 export async function getLessonStats(user, courseId) {
   await getAccessibleCourse(user, courseId);
   const [statsOf, lessons] = await Promise.all([getCourseStats([courseId]), findLessonStats(courseId)]);

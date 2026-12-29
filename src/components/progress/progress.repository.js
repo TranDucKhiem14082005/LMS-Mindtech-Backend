@@ -43,6 +43,7 @@ export async function findCourseStudents(courseId, { q, progress, sort, page, pa
       FROM enrollments e JOIN users u ON u.id = e.student_id AND u.role = 'student'
       WHERE e.course_id = ${courseId}::uuid AND e.status::text IN (${join(statuses)}) ${search}
     )`;
+  const range = pageSize ? sql`LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}` : empty;
   const filter = progress ? sql`WHERE ${FILTERS[progress]}` : empty;
 
   const [rows, [{ total }]] = await Promise.all([
@@ -56,7 +57,7 @@ export async function findCourseStudents(courseId, { q, progress, sort, page, pa
         ) scores
       )::float AS average_best
       FROM students s ${filter}
-      ORDER BY ${SORTS[sort]}, id LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
+      ORDER BY ${SORTS[sort]}, id ${range}`,
     prisma.$queryRaw`${students} SELECT count(*)::int AS total FROM students ${filter}`,
   ]);
   return { rows, total };
