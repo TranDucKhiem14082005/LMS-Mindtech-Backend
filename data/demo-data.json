@@ -1,0 +1,70 @@
+{
+  "note": "Dữ liệu thử",
+  "lastNames": ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Võ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý"],
+  "middleNames": ["Gia", "Minh", "Bảo", "Khánh", "Quốc", "Thanh", "Ngọc", "Hoài", "Anh", "Tuấn", "Phương", "Hải"],
+  "firstNames": ["An", "Bình", "Châu", "Dương", "Đạt", "Giang", "Hà", "Hân", "Huy", "Khang", "Khôi", "Lam", "Linh", "Long", "Mai", "My", "Nam", "Ngân", "Nhi", "Phúc", "Quân", "Quỳnh", "Sơn", "Thảo", "Trang", "Trí", "Tú", "Uyên", "Vy", "Yến"],
+  "schedules": ["T7 sáng", "T7 chiều", "CN sáng", "CN chiều", "T3 tối", "T5 tối"],
+  "messages": [
+    "Con học lớp 4, chưa học lập trình bao giờ.",
+    "Nhờ trung tâm tư vấn lịch học cuối tuần.",
+    "Bé đã học Scratch ở trường, muốn học tiếp Python.",
+    "Gia đình có hai bé, muốn học cùng một buổi.",
+    ""
+  ],
+  "courses": [
+    {
+      "key": "SCRATCH", "name": "Scratch: làm trò chơi đầu tiên", "level": "basic", "gradeFrom": 3, "gradeTo": 5, "classes": 5,
+      "description": "Khóa thử dành cho học sinh mới bắt đầu, học bằng cách kéo thả khối lệnh.",
+      "lessons": ["Làm quen với màn hình Scratch", "Cho nhân vật di chuyển", "Vòng lặp", "Câu lệnh điều kiện", "Biến số và điểm số", "Âm thanh và hiệu ứng", "Phát sóng tin nhắn", "Nhân bản nhân vật", "Dự án: hứng táo", "Trình bày sản phẩm"]
+    },
+    {
+      "key": "PYTHON", "name": "Python: từ khối lệnh đến dòng lệnh", "level": "intermediate", "gradeFrom": 6, "gradeTo": 8, "previous": "SCRATCH", "classes": 4,
+      "description": "Khóa thử chuyển từ kéo thả sang viết mã.",
+      "lessons": ["Câu lệnh print", "Biến và kiểu dữ liệu", "Nhập dữ liệu từ bàn phím", "Rẽ nhánh if, else", "Vòng lặp for", "Vòng lặp while", "Danh sách", "Hàm", "Dự án: đoán số", "Sửa lỗi chương trình", "Ôn tập cuối khóa", "Trình bày dự án"]
+    },
+    {
+      "key": "ALGO", "name": "Python nâng cao: thuật toán", "level": "advanced", "gradeFrom": 9, "gradeTo": null, "previous": "PYTHON", "classes": 3,
+      "description": "Khóa thử dành cho học sinh đã vững Python.",
+      "lessons": ["Độ phức tạp thuật toán", "Tìm kiếm tuần tự và nhị phân", "Sắp xếp nổi bọt", "Sắp xếp nhanh", "Đệ quy", "Ngăn xếp và hàng đợi", "Quy hoạch động nhập môn", "Bài tập tổng hợp"]
+    },
+    {
+      "key": "ROBOT", "name": "Robot dò đường", "level": "basic", "gradeFrom": 4, "gradeTo": 6, "classes": 4,
+      "description": "Khóa thử lắp ráp robot và lập trình cảm biến.",
+      "lessons": ["Các bộ phận của robot", "Lắp khung xe", "Điều khiển hai động cơ", "Đọc cảm biến ánh sáng", "Đi theo vạch đen", "Xử lý ngã rẽ", "Chỉnh tốc độ", "Thi chạy đường đua"]
+    },
+    {
+      "key": "IOT", "name": "Nhà thông minh với IoT", "level": "advanced", "gradeFrom": 8, "gradeTo": 9, "previous": "ROBOT", "classes": 3,
+      "description": "Khóa thử kết nối cảm biến với điện thoại.",
+      "lessons": ["IoT là gì", "Mạch điều khiển và nguồn điện", "Đo nhiệt độ, độ ẩm", "Bật tắt đèn từ xa", "Gửi dữ liệu lên mạng", "Cảnh báo khi có người", "Dự án: mô hình nhà thông minh"]
+    },
+    {
+      "key": "DESIGN", "name": "Thiết kế 3D cho người mới bắt đầu, từ khối hộp đơn giản đến sản phẩm in được bằng máy in 3D", "level": "basic", "gradeFrom": null, "gradeTo": 7, "classes": 3,
+      "description": "Khóa thử có tên dài để kiểm tra giao diện.",
+      "lessons": ["Khối cơ bản", "Di chuyển, xoay, đổi kích thước", "Gộp và khoét khối", "Thiết kế móc khóa có tên của em", "Kiểm tra mẫu trước khi in", "In thử và hoàn thiện"]
+    },
+    {
+      "key": "CLOSED", "name": "Tin học văn phòng (đã ngừng)", "level": "basic", "gradeFrom": 5, "gradeTo": 9, "status": "inactive", "classes": 1,
+      "description": "Khóa thử ở trạng thái ngừng hoạt động.",
+      "lessons": ["Soạn thảo văn bản", "Bảng tính", "Trình chiếu", "Tổng kết"]
+    },
+    {
+      "key": "DRAFT", "name": "AI cho học sinh (đang soạn)", "level": null, "gradeFrom": null, "gradeTo": null, "status": "draft", "classes": 0,
+      "description": "Khóa thử ở trạng thái bản nháp.",
+      "lessons": ["AI quanh em", "Máy học nhận biết hình ảnh", "Dùng AI an toàn"]
+    }
+  ],
+  "questions": [
+    { "type": "single_choice", "prompt": "Muốn lặp lại một việc nhiều lần, em dùng gì?", "points": 1, "explanation": "Vòng lặp giúp không phải viết lại cùng một lệnh.", "options": [["Vòng lặp", true], ["Biến số"], ["Câu lệnh in"], ["Ghi chú"]] },
+    { "type": "true_false", "prompt": "Máy tính làm theo đúng thứ tự các lệnh em viết.", "points": 1, "explanation": "Lệnh nào viết trước thì chạy trước.", "options": [["Đúng", true], ["Sai"]] },
+    { "type": "multiple_choice", "prompt": "Thiết bị nào dùng để đưa dữ liệu vào máy tính?", "points": 2, "explanation": "Màn hình và loa đưa dữ liệu ra.", "options": [["Bàn phím", true], ["Chuột", true], ["Màn hình"], ["Loa"]] },
+    { "type": "short_answer", "prompt": "Lỗi trong chương trình còn được gọi bằng từ tiếng Anh nào?", "points": 2, "explanation": "Bug nghĩa đen là con bọ.", "options": [["bug", true], ["bugs", true]] },
+    { "type": "matching", "prompt": "Ghép bộ phận với nhiệm vụ", "points": 3, "explanation": "Mỗi bộ phận có một nhiệm vụ riêng.", "options": [["Cảm biến", "Nhận biết xung quanh"], ["Động cơ", "Tạo chuyển động"], ["Pin", "Cấp điện"]] },
+    { "type": "single_choice", "prompt": "Kết quả của 7 + 3 * 2 là bao nhiêu?", "points": 1, "explanation": "Nhân trước, cộng sau.", "options": [["13", true], ["20"], ["12"]] },
+    { "type": "true_false", "prompt": "Biến số không thể thay đổi giá trị khi chương trình đang chạy.", "points": 1, "explanation": "Biến số thay đổi được, vì vậy mới gọi là biến.", "options": [["Đúng"], ["Sai", true]] },
+    { "type": "multiple_choice", "prompt": "Chọn các việc nên làm khi chương trình bị lỗi", "points": 2, "explanation": "Đọc lỗi và chạy thử từng phần giúp tìm ra chỗ sai.", "options": [["Đọc thông báo lỗi", true], ["Chạy thử từng phần", true], ["Xóa hết và bỏ cuộc"], ["Hỏi thầy cô khi bí", true]] },
+    { "type": "short_answer", "prompt": "Một byte có bao nhiêu bit? Ghi bằng số.", "points": 1, "explanation": "1 byte = 8 bit.", "options": [["8", true], ["tám", true]] },
+    { "type": "matching", "prompt": "Ghép ký hiệu với phép so sánh", "points": 2, "explanation": "Trong Python, so sánh bằng dùng hai dấu bằng.", "options": [["==", "Bằng"], [">", "Lớn hơn"], ["!=", "Khác"], ["<", "Nhỏ hơn"]] },
+    { "type": "single_choice", "prompt": "Trước khi thay pin cho robot, em cần làm gì?", "points": 1, "explanation": "Tắt nguồn để tránh chập điện.", "options": [["Tắt nguồn", true], ["Tăng tốc độ"], ["Tháo bánh xe"]] },
+    { "type": "true_false", "prompt": "Nên lưu bài thường xuyên khi đang làm dự án.", "points": 1, "explanation": "Lưu thường xuyên để không mất bài khi mất điện.", "options": [["Đúng", true], ["Sai"]] }
+  ]
+}
