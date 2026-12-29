@@ -20,8 +20,8 @@ const averageCompletion = ({ completedCount, studentCount, lessonCount }) =>
 
 async function adminDashboard() {
   const [studentCount, teacherCount, courseCount, grantedCount, activeCourses] = await Promise.all([
-    prisma.user.count({ where: { role: 'student', status: { not: 'pending' } } }),
-    prisma.user.count({ where: { role: 'teacher', status: { not: 'pending' } } }),
+    prisma.user.count({ where: { role: 'student' } }),
+    prisma.user.count({ where: { role: 'teacher' } }),
     prisma.course.count(),
     prisma.enrollment.count({ where: { status: 'granted', student: { role: 'student' } } }),
     loadCoursesWithStats({ status: 'active' }),

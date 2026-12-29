@@ -11,9 +11,6 @@ const invalidCredentials = () =>
   new AppError(401, 'INVALID_CREDENTIALS', 'Tài khoản hoặc mật khẩu không chính xác.');
 
 function assertActive(status) {
-  if (status === 'pending') {
-    throw new AppError(403, 'ACCOUNT_PENDING', 'Tài khoản đang chờ trung tâm duyệt. Vui lòng quay lại sau.');
-  }
   if (status !== 'active') {
     throw new AppError(403, 'ACCOUNT_LOCKED', 'Tài khoản đã bị khóa. Vui lòng liên hệ trung tâm.');
   }
@@ -25,7 +22,7 @@ export async function register(data, ip) {
     windowSeconds: 600,
     message: (minutes) => `Bạn đã đăng ký nhiều lần liên tiếp. Hãy thử lại sau ${minutes} phút.`,
   });
-  await createUser({ ...data, role: 'student', status: 'pending' });
+  await createUser({ ...data, role: 'student' });
 }
 
 export async function login({ identifier, password, ip }) {

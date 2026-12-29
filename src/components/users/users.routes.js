@@ -41,7 +41,7 @@ export const profileFields = {
 };
 const createBody = z.object({ ...profileFields, password: passwordSchema, role });
 const updateBody = z.object({ ...profileFields, role, status }).partial();
-const listParams = listQuery({ role: role.optional(), status: z.enum(['pending', ...status.options]).optional() });
+const listParams = listQuery({ role: role.optional(), status: status.optional() });
 
 export const usersRoutes = createRouter();
 const adminOnly = requireRole('admin');

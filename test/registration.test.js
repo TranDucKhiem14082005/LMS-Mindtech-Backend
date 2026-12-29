@@ -13,28 +13,33 @@ describe('tự đăng ký tài khoản', () => {
   const login = (identifier, password = PASSWORD) => guest.post('/auth/login', { identifier, password });
   const result = ({ status, body }) => [status, body.error?.code];
 
-  it('tạo học sinh chờ duyệt, duyệt xong mới đăng nhập được', async () => {
+  it('đăng ký xong đăng nhập được ngay với vai trò học sinh, chưa vào được khóa nào', async () => {
     const username = unique('na');
-    const res = await register({ username, role: 'admin', status: 'active' });
+    const course = await createCourse();
+    const res = await register({ username, role: 'admin', status: 'locked' });
     expect([res.status, res.body, res.headers['set-cookie']]).toEqual([201, { data: { received: true } }, undefined]);
-    expect(result(await login(username))).toEqual([403, 'ACCOUNT_PENDING']);
     expect(result(await login(username, 'sai-mat-khau'))).toEqual([401, 'INVALID_CREDENTIALS']);
+    const session = await login(username);
+    expect([session.status, session.body.data.role]).toEqual([200, 'student']);
 
-    const list = await admin.api.get('/users').query({ status: 'pending' });
-    expect(list.body.data).toHaveLength(1);
-    expect(list.body.data[0]).toMatchObject({ username, role: 'student', status: 'pending' });
-    expect(list.text).not.toMatch(/password/i);
-    const { id } = list.body.data[0];
-    const { studentCount } = (await admin.api.get('/dashboard')).body.data;
-    const student = await createUser('student');
-    expect((await student.api.patch(`/users/${id}`, { status: 'active' })).status).toBe(403);
-    expect((await admin.api.patch(`/users/${id}`, { status: 'active' })).body.data.status).toBe('active');
-    expect((await admin.api.get('/dashboard')).body.data.studentCount).toBe(studentCount + 2);
-    expect((await login(username)).status).toBe(200);
-    expect((await admin.api.patch(`/users/${id}`, { status: 'pending' })).status).toBe(400);
+    const get = (path) => guest.get(path).set('Cookie', session.headers['set-cookie'][0].split(';')[0]);
+    expect((await get('/courses')).body.data).toEqual([]);
+    expect((await get(`/courses/${course.id}`)).status).toBe(403);
+    expect((await get('/users')).status).toBe(403);
   });
 
-  it('từ chối bằng cách xóa; báo trùng và dữ liệu sai', async () => {
+  it('Admin khóa được tài khoản tự đăng ký; không còn trạng thái chờ duyệt', async () => {
+    const username = unique('na');
+    await register({ username });
+    const { id, status } = await prisma.user.findUnique({ where: { username } });
+    expect(status).toBe('active');
+    expect((await admin.api.patch(`/users/${id}`, { status: 'locked' })).status).toBe(200);
+    expect(result(await login(username))).toEqual([403, 'ACCOUNT_LOCKED']);
+    expect((await admin.api.patch(`/users/${id}`, { status: 'pending' })).status).toBe(400);
+    expect((await admin.api.get('/users').query({ status: 'pending' })).status).toBe(400);
+  });
+
+  it('Admin xóa được; báo trùng và dữ liệu sai', async () => {
     const username = unique('na');
     await register({ username });
     expect((await register({ username })).status).toBe(409);
