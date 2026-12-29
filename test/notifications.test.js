@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  MISSING_ID, answersFor, assign, createCourse, createLesson, createQuestion, createUser, enroll, guest, opened, prisma,
-  resetDatabaseHooks,
+  MISSING_ID, answersFor, assign, createClass, createCourse, createLesson, createQuestion, createUser, defaultClass, enroll, guest,
+  opened, openFor, openPath, prisma, resetDatabaseHooks,
 } from './helpers/api.js';
 
 resetDatabaseHooks();
@@ -36,8 +36,8 @@ describe('tạo thông báo', () => {
     await Promise.all([
       assign(course, teacher), enroll(course, student), enroll(course, revoked, 'revoked'), enroll(course, pending, 'pending'),
     ]);
-    await teacher.api.post(`/lessons/${lesson.id}/open`);
-    await teacher.api.post(`/lessons/${lesson.id}/open`);
+    await teacher.api.post(openPath(lesson));
+    await teacher.api.post(openPath(lesson));
     expect(await listOf(student)).toMatchObject([{ type: 'lesson_opened', lesson: { id: lesson.id, title: lesson.title } }]);
     expect(await typesOf(revoked)).toEqual([]);
     expect(await typesOf(pending)).toEqual([]);
@@ -70,6 +70,35 @@ describe('tạo thông báo', () => {
     expect(await typesOf(teacher)).toEqual(['lesson_completed', 'lesson_completed']);
   });
 
+  it('mở bài, hoàn thành, nội dung mới: chỉ đến học sinh và giáo viên của đúng lớp', async () => {
+    const [first, second, third] = [await defaultClass(course), await createClass(course), await createClass(course)];
+    const [otherTeacher, otherStudent, unassigned] = [await createUser('teacher'), await createUser('student'), await createUser('student')];
+    await assign(course, teacher, first);
+    await assign(course, otherTeacher, second);
+    await enroll(course, student, 'granted', first);
+    await enroll(course, otherStudent, 'granted', second);
+    await prisma.enrollment.create({ data: { courseId: course.id, studentId: unassigned.id, status: 'granted', grantedAt: new Date() } });
+    const lesson = await createLesson(course, 1, { completeOnView: true });
+    await openFor(third, lesson);
+
+    expect((await teacher.api.post(openPath(lesson, first.id))).status).toBe(200);
+    await admin.api.post(`/lessons/${lesson.id}/assets`, { type: 'video_link', externalUrl: 'https://vimeo.com/1', name: 'Video' });
+    await student.api.get(`/lessons/${lesson.id}`);
+    expect((await typesOf(student)).sort()).toEqual(['content_added', 'lesson_opened']);
+    expect(await listOf(teacher)).toMatchObject([{ type: 'lesson_completed', actor: { id: student.id } }]);
+    for (const user of [otherStudent, unassigned, otherTeacher]) expect(await typesOf(user)).toEqual([]);
+  });
+
+  it('không báo hoàn thành của học sinh đã rời khóa', async () => {
+    const lesson = await createLesson(course, 1, opened);
+    await assign(course, teacher);
+    const enrollment = await enroll(course, student);
+    await student.api.get(`/lessons/${lesson.id}`);
+    await admin.api.patch(`/enrollments/${enrollment.id}`, { status: 'revoked' });
+    await admin.api.patch(`/lessons/${lesson.id}`, { completeOnView: true });
+    expect(await typesOf(teacher)).toEqual([]);
+  });
+
   it('nội dung mới: chỉ báo khi bài đã mở, gộp khi chưa đọc', async () => {
     const [open, closed] = await Promise.all([createLesson(course, 1, opened), createLesson(course, 2)]);
     await enroll(course, student);
@@ -88,7 +117,7 @@ describe('tạo thông báo', () => {
     await student.api.patch('/me/settings', { mutedNotifications: ['lesson_opened'] });
     const lesson = await createLesson(course);
     await Promise.all([assign(course, teacher), enroll(course, student)]);
-    await teacher.api.post(`/lessons/${lesson.id}/open`);
+    await teacher.api.post(openPath(lesson));
     expect(await typesOf(student)).toEqual([]);
   });
 });

@@ -22,7 +22,7 @@ export const createAsset = (lesson, data) =>
     const asset = await tx.lessonAsset.create({
       data: { lessonId: lesson.id, ...data, position: (_max.position ?? 0) + 1 },
     });
-    if (lesson.openedAt && lesson.isActive) await notifyContentAdded(tx, lesson);
+    if (lesson.isActive) await notifyContentAdded(tx, lesson);
     return toAsset(asset);
   });
 

@@ -4,8 +4,11 @@ import { sendCsv } from '../../libraries/csv.js';
 import { createRouter, fields, handle, listQuery, parse, sendPage } from '../../libraries/http.js';
 import { exportLessonStats, exportStudents, getLessonStats, getStudentProgress, listStudents } from './progress.service.js';
 
+const classParams = z.object({ classId: fields.id.optional() });
 const studentsParams = listQuery(
   {
+    classId: fields.id.optional(),
+    unassigned: z.enum(['true']).optional(),
     progress: z.enum(['not_started', 'in_progress', 'completed']).optional(),
     includeRevoked: z
       .enum(['true', 'false'])
@@ -34,7 +37,7 @@ progressRoutes.get(
   '/courses/:id/lesson-stats/export',
   adminOnly,
   handle(async (req, res) => {
-    const { filename, rows } = await exportLessonStats(req.user, req.params.id);
+    const { filename, rows } = await exportLessonStats(req.user, req.params.id, parse(classParams, req.query));
     sendCsv(res, filename, rows);
   }),
 );
@@ -60,6 +63,6 @@ progressRoutes.get(
   '/courses/:id/lesson-stats',
   staffOnly,
   handle(async (req, res) => {
-    res.json({ data: await getLessonStats(req.user, req.params.id) });
+    res.json({ data: await getLessonStats(req.user, req.params.id, parse(classParams, req.query)) });
   }),
 );

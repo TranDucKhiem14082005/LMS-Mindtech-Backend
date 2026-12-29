@@ -1,6 +1,6 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
-  answersFor, assign, createCourse, createLesson, createQuestion, createUser, enroll, opened, prisma, progressOf, resetDatabaseHooks,
+  answersFor, assign, createCourse, createLesson, createQuestion, createUser, enroll, isOpened, opened, prisma, progressOf, resetDatabaseHooks,
 } from './helpers/api.js';
 
 resetDatabaseHooks();
@@ -204,7 +204,7 @@ describe('ghi nhận hoàn thành', () => {
     const { completedAt } = await progressOf(lesson, student);
     await submit(answersFor([question]));
     expect((await progressOf(lesson, student)).completedAt).toEqual(completedAt);
-    expect((await prisma.lesson.findUnique({ where: { id: next.id } })).openedAt).toBeNull();
+    expect(await isOpened(next)).toBe(false);
     expect((await student.api.get(`/lessons/${next.id}`)).status).toBe(403);
   });
 

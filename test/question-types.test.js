@@ -1,7 +1,7 @@
 import { ListObjectsV2Command, S3Client } from '@aws-sdk/client-s3';
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import {
-  answersFor, assign, createCourse, createLesson, createQuestion, createUser, enroll, opened, prisma, resetDatabaseHooks,
+  answersFor, assign, createCourse, createLesson, createQuestion, createUser, enroll, opened, closePath, prisma, resetDatabaseHooks,
 } from './helpers/api.js';
 import { testEnv } from './helpers/env.js';
 
@@ -196,7 +196,7 @@ describe('ảnh câu hỏi', () => {
     expect([await status(admin, active.id), await status(student, active.id), await status(student, inactive.id)]).toEqual([200, 200, 403]);
     expect([await status(teacher, active.id), await status(await createUser('student'), active.id)]).toEqual([403, 403]);
     expect((await put(active.id, student)).status).toBe(403);
-    await admin.api.post(`/lessons/${lesson.id}/close`);
+    await admin.api.post(closePath(lesson));
     expect(await status(student, active.id)).toBe(403);
   });
 

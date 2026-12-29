@@ -12,6 +12,9 @@ const action = z.enum([
   'question_permission_revoked',
   'lesson_opened',
   'lesson_closed',
+  'class_teacher_assigned',
+  'class_teacher_removed',
+  'student_class_changed',
 ]);
 const listParams = listQuery({ action: action.optional(), courseId: fields.id.optional() }, { sorts: ['-createdAt'] });
 

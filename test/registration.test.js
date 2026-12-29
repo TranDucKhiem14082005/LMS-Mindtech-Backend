@@ -70,7 +70,7 @@ describe('học sinh gửi yêu cầu đăng ký khóa học', () => {
     expect(res.status).toBe(201);
     expect(res.body.data).toEqual({
       id: expect.any(String), status: 'pending', course: { id: course.id, code: course.code, name: course.name },
-      createdAt: expect.any(String), updatedAt: expect.any(String),
+      class: null, transferredTo: null, createdAt: expect.any(String), updatedAt: expect.any(String),
     });
     expect((await student.api.get(`/courses/${course.id}`)).status).toBe(403);
     expect((await student.api.get('/me/enrollments')).body.data).toEqual([res.body.data]);

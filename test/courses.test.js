@@ -20,15 +20,18 @@ beforeAll(async () => {
 });
 
 const COURSE_KEYS = [
-  'id', 'code', 'name', 'category', 'description', 'objectives', 'audience', 'prerequisites', 'overview', 'status',
-  'isPublic', 'hasThumbnail', 'lessonCount', 'openedLessonCount', 'createdAt', 'updatedAt',
+  'id', 'code', 'name', 'programId', 'program', 'category', 'position', 'level', 'gradeFrom', 'gradeTo', 'previousId', 'previous',
+  'description', 'objectives', 'audience', 'prerequisites', 'overview', 'status', 'isPublic', 'hasThumbnail', 'lessonCount',
+  'createdAt', 'updatedAt',
 ];
+const ADMIN_KEYS = ['studentCount', 'classCount', 'activeClassCount', 'classesWithoutTeacher', 'unassignedCount'];
+const INTERNAL_KEYS = ['programId', 'program', 'position', 'previousId', 'previous', 'status', 'isPublic', 'createdAt', 'updatedAt'];
 
 describe('khóa học', () => {
   it('tạo, sửa và chặn trùng mã', async () => {
     const created = await admin.api.post('/courses', { code: 'Alpha-A', name: 'Robotics Alpha A' });
     expect(created.status).toBe(201);
-    expect(Object.keys(created.body.data).sort()).toEqual([...COURSE_KEYS, 'studentCount'].sort());
+    expect(Object.keys(created.body.data).sort()).toEqual([...COURSE_KEYS, ...ADMIN_KEYS].sort());
     expect(created.body.data).toMatchObject({ status: 'draft', isPublic: false, category: null, description: '' });
 
     const duplicate = await admin.api.post('/courses', { code: 'alpha-a', name: 'Khác' });
@@ -38,9 +41,8 @@ describe('khóa học', () => {
     const other = await createCourse();
     expect((await admin.api.patch(`/courses/${other.id}`, { code: 'ALPHA-A' })).status).toBe(409);
 
-    const updated = await admin.api.patch(`/courses/${created.body.data.id}`, { status: 'active', category: 'Robotics' });
-    expect(updated.body.data).toMatchObject({ status: 'active', category: 'Robotics', name: 'Robotics Alpha A' });
-    expect((await admin.api.get('/courses/categories')).body.data).toEqual(['Robotics']);
+    const updated = await admin.api.patch(`/courses/${created.body.data.id}`, { status: 'active', level: 'basic' });
+    expect(updated.body.data).toMatchObject({ status: 'active', level: 'basic', name: 'Robotics Alpha A' });
     expect((await admin.api.post('/courses', { code: 'có dấu', name: '' })).body.error.details).toHaveLength(2);
     expect((await admin.api.patch(`/courses/${other.id}`, { status: 'xoa' })).status).toBe(400);
   });
@@ -71,9 +73,12 @@ describe('khóa học', () => {
 
     const forStudent = (await student.api.get(`/courses/${mine.id}`)).body.data;
     expect(forStudent.progress).toEqual({ totalLessons: 2, openedLessons: 1, completedLessons: 1, completionPercent: 50 });
-    expect(forStudent).not.toHaveProperty('studentCount');
+    expect([forStudent.openedLessonCount, forStudent.class]).toEqual([
+      1, { name: 'Lớp mặc định', status: 'active', teachers: [teacher.fullName] },
+    ]);
+    for (const key of ADMIN_KEYS) expect(forStudent).not.toHaveProperty(key);
     const forTeacher = (await teacher.api.get(`/courses/${mine.id}`)).body.data;
-    expect(forTeacher).toMatchObject({ lessonCount: 2, openedLessonCount: 1, studentCount: 1 });
+    expect(forTeacher).toMatchObject({ lessonCount: 2, studentCount: 1, classCount: 1, activeClassCount: 1, unassignedCount: 0 });
     expect(forTeacher).not.toHaveProperty('progress');
   });
 
@@ -90,7 +95,7 @@ describe('khóa học', () => {
     const detail = await guest.get(`/public/courses/${visible.id}`);
     expect(detail.body.data).toEqual(list.body.data[0]);
     expect(Object.keys(detail.body.data).sort()).toEqual(
-      COURSE_KEYS.filter((key) => !['status', 'isPublic', 'openedLessonCount', 'createdAt', 'updatedAt'].includes(key)).sort(),
+      COURSE_KEYS.filter((key) => !INTERNAL_KEYS.includes(key)).sort(),
     );
     for (const course of hidden) expect((await guest.get(`/public/courses/${course.id}`)).status).toBe(404);
     expect((await guest.get(`/public/courses/${visible.id}/thumbnail`)).status).toBe(404);
@@ -108,7 +113,7 @@ describe('lộ trình', () => {
     await createLesson(course, 3, { isActive: false });
     await createQuestion(first);
 
-    const list = async (user) => (await user.api.get(`/courses/${course.id}/lessons`)).body.data;
+    const list = async (user, query = {}) => (await user.api.get(`/courses/${course.id}/lessons`).query(query)).body.data;
     const forStudent = await list(student);
     expect(forStudent.map((item) => [item.title, item.status, item.hasQuiz])).toEqual([
       ['Bài 1', 'open', true],
@@ -120,7 +125,10 @@ describe('lộ trình', () => {
     expect(await list(teacher)).toHaveLength(2);
     const forAdmin = await list(admin);
     expect(forAdmin).toHaveLength(3);
-    expect(forAdmin[0]).toMatchObject({ isActive: true, completeOnView: false, openedBy: { id: teacher.id, fullName: teacher.fullName } });
+    expect(forAdmin[0]).toMatchObject({ isActive: true, completeOnView: false, isOpen: true, openClassCount: 1, openedAt: null, openedBy: null });
+    expect((await list(admin, { classId: course.id }))[0]).toMatchObject({
+      openedAt: opened.openedAt.toISOString(), openedBy: { id: teacher.id, fullName: teacher.fullName },
+    });
     expect(JSON.stringify([forStudent, forAdmin])).not.toContain('Nội dung');
   });
 

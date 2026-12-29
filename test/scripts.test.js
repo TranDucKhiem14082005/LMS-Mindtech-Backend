@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import { client, guest, prisma, resetDatabaseHooks } from './helpers/api.js';
@@ -18,9 +19,10 @@ const loginAs = async (identifier) => {
 };
 const counts = () =>
   Promise.all(
-    ['user', 'course', 'lesson', 'question', 'questionOption', 'courseTeacher', 'enrollment', 'quizAttempt', 'lessonProgress'].map(
-      (model) => prisma[model].count(),
-    ),
+    [
+      'user', 'course', 'lesson', 'question', 'questionOption', 'courseTeacher', 'enrollment', 'quizAttempt', 'lessonProgress',
+      'program', 'courseClass', 'classTeacher', 'classLesson',
+    ].map((model) => prisma[model].count()),
   );
 
 describe('seed', () => {
@@ -41,12 +43,54 @@ describe('seed', () => {
     // 1 lượt hoàn thành trên 3 học sinh x 6 bài = 5,6%.
     expect(admin.courses[0]).toMatchObject({ code: 'ROB-BETA', studentCount: 3, averageCompletionPercent: 6 });
     const teacher = (await (await loginAs('giaovien')).get('/dashboard')).body.data;
-    expect(teacher.courses).toMatchObject([{ code: 'ROB-BETA', totalLessons: 6, openedLessons: 2, averageBestPercent: 100 }]);
+    expect(teacher.classes).toMatchObject([
+      { name: 'Lớp 1', course: { code: 'ROB-BETA' }, lessonCount: 6, openedLessonCount: 2, studentCount: 3, averageBestPercent: 100 },
+    ]);
     const student = (await (await loginAs('hocsinh')).get('/dashboard')).body.data;
     expect(student.courses[0].openLessons.map((lesson) => lesson.position)).toEqual([1, 2]);
     expect(student.courses[0].lockedLessonCount).toBe(4);
     const publicCourses = (await guest.get('/public/courses?sort=name')).body.data;
     expect(publicCourses.map((course) => course.code)).toEqual(['DF6', 'ROB-BETA']);
+  });
+});
+
+describe('import-catalog', () => {
+  const importCatalog = async () => expect((await run('scripts/import-catalog.js')).code).toBe(0);
+  const snapshot = async () => ({
+    programs: await prisma.program.findMany({ orderBy: { id: 'asc' } }),
+    courses: await prisma.course.findMany({ orderBy: { id: 'asc' } }),
+  });
+
+  it('chạy hai lần không đổi kết quả, không ghi đè khóa Admin đã phân loại', async () => {
+    const { programs, courses } = JSON.parse(await readFile(new URL('../data/course-catalog.json', import.meta.url), 'utf8'));
+    const [classified, plain] = courses.filter((item) => item.code !== 'DF6');
+    const own = await prisma.program.create({ data: { name: 'Chương trình riêng', description: 'Của Admin', position: 50 } });
+    const kept = await prisma.course.create({
+      data: { code: classified.code.toLowerCase(), name: 'Tên Admin đặt', programId: own.id, position: 7, gradeFrom: 11, gradeTo: 12 },
+    });
+    const filled = await prisma.course.create({ data: { code: plain.code, name: 'Khóa cũ', description: 'Mô tả cũ', programId: own.id } });
+
+    await importCatalog();
+    expect(await prisma.course.findUnique({ where: { id: kept.id } })).toEqual(kept);
+    expect(await prisma.course.findUnique({ where: { id: filled.id } })).toMatchObject({
+      name: 'Khóa cũ', description: 'Mô tả cũ', status: 'draft', isPublic: false, programId: own.id,
+      level: plain.level ?? null, gradeFrom: plain.gradeFrom ?? null, gradeTo: plain.gradeTo ?? null,
+    });
+    const first = await snapshot();
+    for (const { name } of programs) expect(first.programs.filter((item) => item.name === name)).toHaveLength(1);
+    const byCode = new Map(first.courses.map((item) => [item.code.toUpperCase(), item]));
+    const [next] = courses.filter((item) => item.previous && ![classified.code, plain.code].includes(item.code));
+    expect(byCode.get(next.code.toUpperCase()).previousId).toBe(byCode.get(next.previous.toUpperCase()).id);
+
+    await importCatalog();
+    expect(await snapshot()).toEqual(first);
+
+    const [a, b] = first.courses.filter((item) => item.programId === first.programs.find(({ name }) => name === programs[0].name).id);
+    await prisma.course.update({ where: { id: a.id }, data: { position: 900 } });
+    await prisma.course.update({ where: { id: b.id }, data: { programId: null } });
+    const edited = await snapshot();
+    await importCatalog();
+    expect(await snapshot()).toEqual(edited);
   });
 });
 

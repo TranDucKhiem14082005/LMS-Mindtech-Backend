@@ -24,17 +24,22 @@ const toQuestionRow = ({ options, ...question }, index) => ({
   options: { create: options.map((option, optionIndex) => ({ ...option, position: optionIndex + 1 })) },
 });
 
-async function seedCourse({ lessons, openedLessons, ...course }, teacher) {
+const seedProgram = async (name) =>
+  (await prisma.program.findFirst({ where: { name } })) ??
+  prisma.program.create({ data: { name, position: (await prisma.program.count()) + 1 } });
+
+async function seedCourse({ lessons, program, ...course }) {
   const existing = await prisma.course.findFirst({ where: { code: course.code } });
   if (existing) return { course: existing, isNew: false };
   const created = await prisma.course.create({
     data: {
       ...course,
+      programId: (await seedProgram(program)).id,
+      position: await prisma.course.count({ where: { program: { name: program } } }),
       lessons: {
         create: lessons.map(({ questions, ...lesson }, index) => ({
           ...lesson,
           position: index + 1,
-          ...(index < openedLessons && { openedAt: new Date(), openedById: teacher.id }),
           questions: { create: questions.map(toQuestionRow) },
         })),
       },
@@ -43,14 +48,25 @@ async function seedCourse({ lessons, openedLessons, ...course }, teacher) {
   return { course: created, isNew: true };
 }
 
-async function seedAccess(course, { admin, giaovien, ...others }) {
+async function seedClass(course, openedLessons, { admin, giaovien, ...others }) {
   await prisma.courseTeacher.create({
     data: { courseId: course.id, teacherId: giaovien.id, grantedById: admin.id },
+  });
+  const lessons = await prisma.lesson.findMany({ where: { courseId: course.id, position: { lte: openedLessons } } });
+  const { id: classId } = await prisma.courseClass.create({
+    data: {
+      courseId: course.id,
+      name: 'Lớp 1',
+      status: 'active',
+      teachers: { create: { teacherId: giaovien.id } },
+      lessons: { create: lessons.map((lesson) => ({ lessonId: lesson.id, openedById: giaovien.id })) },
+    },
   });
   await prisma.enrollment.createMany({
     data: [others.hocsinh, others.hocsinh2, others.hocsinh3].map((student) => ({
       studentId: student.id,
       courseId: course.id,
+      classId,
       status: 'granted',
       grantedAt: new Date(),
       grantedById: admin.id,
@@ -83,10 +99,10 @@ async function main() {
   if (!password.success) throw new Error('Cần SEED_PASSWORD dài từ 8 đến 72 byte.');
 
   const users = await seedUsers(password.data);
-  for (const data of COURSES) {
-    const { course, isNew } = await seedCourse(data, users.giaovien);
+  for (const { openedLessons, ...data } of COURSES) {
+    const { course, isNew } = await seedCourse(data);
     if (isNew && course.code === 'ROB-BETA') {
-      await seedAccess(course, users);
+      await seedClass(course, openedLessons, users);
       await seedProgress(course, users);
     }
   }

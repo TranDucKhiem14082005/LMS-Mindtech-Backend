@@ -27,21 +27,29 @@ const SORTS = {
   '-createdAt': sql`created_at DESC`,
 };
 
-export async function findCourseStudents(courseId, { q, progress, sort, page, pageSize, includeRevoked }) {
+// classIds: null là mọi lớp; unassigned: chỉ học sinh chưa xếp lớp.
+const inClasses = (classIds) => (classIds ? sql`AND e.class_id = ANY(${classIds}::uuid[])` : empty);
+
+export async function findCourseStudents(courseId, { q, classIds, unassigned, progress, sort, page, pageSize, includeRevoked }) {
   const statuses = includeRevoked ? ['granted', 'revoked'] : ['granted'];
   const pattern = q && `%${escapeLike(q)}%`;
   const search = q
     ? sql`AND (u.full_name ILIKE ${pattern} OR u.email ILIKE ${pattern} OR u.username ILIKE ${pattern})`
     : empty;
+  const classFilter = unassigned ? sql`AND e.class_id IS NULL` : inClasses(classIds);
   const students = sql`
     WITH students AS (
-      SELECT u.id, u.full_name, u.email, u.username, e.created_at, e.status::text AS status,
+      SELECT u.id, u.full_name, u.email, u.username, e.created_at, e.status::text AS status, e.id AS enrollment_id,
+        k.id AS class_id, k.name AS class_name, k.status::text AS class_status,
+        (SELECT count(*)::int FROM class_lessons cl JOIN lessons l ON l.id = cl.lesson_id AND l.is_active
+          WHERE cl.class_id = e.class_id) AS opened,
         (SELECT count(*)::int FROM lessons l WHERE l.course_id = e.course_id AND l.is_active) AS total,
         (SELECT count(*)::int FROM lesson_progress p JOIN lessons l ON l.id = p.lesson_id
           WHERE p.user_id = u.id AND p.completed_at IS NOT NULL
             AND l.course_id = e.course_id AND l.is_active) AS completed
       FROM enrollments e JOIN users u ON u.id = e.student_id AND u.role = 'student'
-      WHERE e.course_id = ${courseId}::uuid AND e.status::text IN (${join(statuses)}) ${search}
+      LEFT JOIN classes k ON k.id = e.class_id
+      WHERE e.course_id = ${courseId}::uuid AND e.status::text IN (${join(statuses)}) ${classFilter} ${search}
     )`;
   const range = pageSize ? sql`LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}` : empty;
   const filter = progress ? sql`WHERE ${FILTERS[progress]}` : empty;
@@ -76,15 +84,21 @@ const grantedStudents = sql`
   JOIN users u ON u.id = e.student_id AND u.role = 'student'
   WHERE e.status = 'granted'`;
 
-export const findLessonStats = (courseId) => prisma.$queryRaw`
-  WITH granted AS (${grantedStudents} AND e.course_id = ${courseId}::uuid),
+export const countGrantedStudents = async (courseId, classIds) => {
+  const [{ total }] = await prisma.$queryRaw`
+    SELECT count(*)::int AS total FROM (${grantedStudents} AND e.course_id = ${courseId}::uuid ${inClasses(classIds)}) g`;
+  return total;
+};
+
+export const findLessonStats = (courseId, classIds) => prisma.$queryRaw`
+  WITH granted AS (${grantedStudents} AND e.course_id = ${courseId}::uuid ${inClasses(classIds)}),
   best AS (
     SELECT a.lesson_id, a.user_id, max(a.score * 100.0 / a.max_score) AS percent
     FROM quiz_attempts a JOIN lessons l ON l.id = a.lesson_id AND l.course_id = ${courseId}::uuid
     JOIN granted g ON g.student_id = a.user_id
     GROUP BY a.lesson_id, a.user_id
   )
-  SELECT l.id, l.title, l.position, l.opened_at IS NOT NULL AS "isOpen",
+  SELECT l.id, l.title, l.position, (SELECT count(*)::int FROM class_lessons e WHERE e.lesson_id = l.id ${inClasses(classIds)}) AS "openClassCount",
     EXISTS (SELECT 1 FROM questions q WHERE q.lesson_id = l.id AND q.is_active) AS "hasQuiz",
     (SELECT count(*)::int FROM lesson_progress p JOIN granted g ON g.student_id = p.user_id
       WHERE p.lesson_id = l.id AND p.completed_at IS NOT NULL) AS "completedCount",

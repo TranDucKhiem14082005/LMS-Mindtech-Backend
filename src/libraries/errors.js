@@ -38,6 +38,8 @@ const UNIQUE_MESSAGES = [
   ['email', 'Email đã được sử dụng.'],
   ['username', 'Tên đăng nhập đã được sử dụng.'],
   ['code', 'Mã khóa học đã tồn tại.'],
+  ['course_id,lower(name)', 'Khóa học này đã có lớp trùng tên.', 'name'],
+  ['lower(name)', 'Tên chương trình đã tồn tại.', 'name'],
 ];
 
 function translate(error) {
@@ -45,9 +47,9 @@ function translate(error) {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     if (error.code === 'P2002') {
       const target = String(error.meta?.target);
-      const known = UNIQUE_MESSAGES.find(([field]) => target.includes(field));
+      const known = UNIQUE_MESSAGES.find(([key]) => target.includes(key));
       return known
-        ? conflict(known[1], [{ field: known[0], message: known[1] }])
+        ? conflict(known[1], [{ field: known[2] ?? known[0], message: known[1] }])
         : conflict('Dữ liệu đã tồn tại.');
     }
     if (error.code === 'P2025') return notFound();

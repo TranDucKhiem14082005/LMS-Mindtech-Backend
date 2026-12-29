@@ -11,8 +11,7 @@ export const handle = (fn) => (req, res, next) => Promise.resolve(fn(req, res, n
 export function createRouter() {
   const router = express.Router();
   const checkId = (req, res, next, value) => next(UUID.test(value) ? undefined : notFound());
-  router.param('id', checkId);
-  router.param('teacherId', checkId);
+  for (const name of ['id', 'teacherId', 'lessonId']) router.param(name, checkId);
   return router;
 }
 
@@ -39,6 +38,10 @@ export const fields = {
       .max(max, `Tối đa ${max} ký tự.`)
       .nullable()
       .transform((value) => value ?? ''),
+  date: z.iso
+    .date('Ngày không hợp lệ.')
+    .nullable()
+    .transform((value) => value && new Date(value)),
   optionalText: (max) =>
     z
       .string()

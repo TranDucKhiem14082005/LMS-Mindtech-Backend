@@ -1,4 +1,4 @@
-import { getAccessibleLesson } from '../../libraries/access-policy.js';
+import { getAccessibleLesson, getVisibleClassIds } from '../../libraries/access-policy.js';
 import { contains, pagination } from '../../libraries/http.js';
 import { prisma } from '../../libraries/prisma.js';
 
@@ -11,6 +11,7 @@ const toAuditLog = (log) => ({
   actor: log.actorName === null ? null : { id: log.actorId, fullName: log.actorName },
   course: log.courseName === null ? null : { id: log.courseId, name: log.courseName },
   lesson: log.lessonTitle === null ? null : { id: log.lessonId, title: log.lessonTitle },
+  class: log.className === null ? null : { id: log.classId, name: log.className },
   target: log.targetName === null ? null : { id: log.targetUserId, fullName: log.targetName },
   createdAt: log.createdAt,
 });
@@ -29,9 +30,10 @@ export async function listAuditLogs(query) {
 }
 
 export async function listLessonHistory(user, lessonId) {
-  await getAccessibleLesson(user, lessonId);
+  const { courseId } = await getAccessibleLesson(user, lessonId);
+  const classIds = await getVisibleClassIds(user, courseId);
   const logs = await prisma.auditLog.findMany({
-    where: { lessonId, action: { in: ['lesson_opened', 'lesson_closed'] } },
+    where: { lessonId, ...(classIds && { classId: { in: classIds } }), action: { in: ['lesson_opened', 'lesson_closed'] } },
     orderBy: NEWEST_FIRST,
     take: LESSON_HISTORY_LIMIT,
   });

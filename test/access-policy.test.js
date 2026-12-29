@@ -9,6 +9,7 @@ import {
   enroll,
   guest,
   opened,
+  openPath,
   prisma,
   resetDatabaseHooks,
 } from './helpers/api.js';
@@ -118,7 +119,6 @@ describe('API quản trị', () => {
     ['patch', '/users/:id', {}],
     ['post', '/users/:id/reset-password', {}],
     ['put', '/users/:id/avatar', {}],
-    ['get', '/courses/categories'],
     ['post', '/courses', {}],
     ['patch', '/courses/:id', {}],
     ['put', '/courses/:id/thumbnail', {}],
@@ -134,7 +134,17 @@ describe('API quản trị', () => {
     ['post', '/enrollments', {}],
     ['patch', '/enrollments/:id', {}],
     ['patch', `/courses/:id/teachers/${MISSING_ID}`, {}],
-    ['post', '/lessons/:id/close'],
+    ['post', '/courses/:id/classes', {}],
+    ['patch', '/classes/:id', {}],
+    ['delete', '/classes/:id'],
+    ['post', `/classes/:id/lessons/${MISSING_ID}/close`],
+    ['post', '/enrollments/:id/transfer', {}],
+    ['get', '/programs'],
+    ['post', '/programs', {}],
+    ['patch', '/programs/:id', {}],
+    ['delete', '/programs/:id'],
+    ['put', '/programs/order', {}],
+    ['put', '/programs/:id/courses/order', {}],
     ['get', '/courses/:id/students/export'],
     ['get', '/courses/:id/lesson-stats/export'],
     ['get', '/audit-logs'],
@@ -172,8 +182,14 @@ describe('API quản trị', () => {
   it('các API theo vai trò khác từ chối đúng người', async () => {
     const { course, lessons } = world.courses.active;
     const student = world.students.get('granted');
-    expectCode(await world.admin.api.post(`/lessons/${lessons.closed.id}/open`), 'FORBIDDEN');
-    expectCode(await student.api.post(`/lessons/${lessons.closed.id}/open`), 'FORBIDDEN');
+    expectCode(await world.admin.api.post(openPath(lessons.closed)), 'FORBIDDEN');
+    expectCode(await student.api.post(openPath(lessons.closed)), 'FORBIDDEN');
+    expectCode(await world.unassigned.api.post(openPath(lessons.closed)), 'FORBIDDEN');
+    for (const path of [`/courses/${course.id}/classes`, `/classes/${course.id}`]) {
+      for (const user of [world.admin, world.assigned]) expectCode(await user.api.get(path));
+      for (const user of [world.unassigned, world.revoked, student]) expectCode(await user.api.get(path), 'FORBIDDEN');
+      expect((await guest.get(path)).status).toBe(401);
+    }
     expectCode(await world.assigned.api.post(`/lessons/${lessons.open.id}/attempts`, { answers: [] }), 'FORBIDDEN');
     expectCode(await student.api.get(`/courses/${course.id}/students`), 'FORBIDDEN');
     expectCode(await student.api.get(`/courses/${course.id}/lesson-stats`), 'FORBIDDEN');
@@ -186,7 +202,7 @@ describe('API quản trị', () => {
 
   it('id sai định dạng hoặc không tồn tại trả 404', async () => {
     for (const id of ['abc', '1', MISSING_ID, "'; DROP TABLE users;--"]) {
-      for (const path of ['courses', 'lessons', 'users', 'attempts']) {
+      for (const path of ['courses', 'lessons', 'classes', 'users', 'attempts']) {
         expect((await world.admin.api.get(`/${path}/${encodeURIComponent(id)}`)).status).toBe(404);
       }
     }

@@ -1,12 +1,14 @@
 import { notFound } from '../../libraries/errors.js';
-import { createRouter, handle, listQuery, orderBy, pagination, parse, sendPage } from '../../libraries/http.js';
+import { createRouter, handle, listQuery, pagination, parse, sendPage } from '../../libraries/http.js';
 import { prisma } from '../../libraries/prisma.js';
+import { COURSE_SORTS, courseOrderBy } from '../courses/course-order.js';
 import { getCourseStats } from '../courses/courses.repository.js';
 import { searchFilter } from '../courses/courses.service.js';
 import { sendObject } from '../files/downloads.js';
 
 const PUBLIC_SCOPE = { status: 'active', isPublic: true };
-const listParams = listQuery();
+const listParams = listQuery({}, COURSE_SORTS);
+const include = { program: { select: { name: true } } };
 
 async function toPublicCourses(courses) {
   const statsOf = await getCourseStats(courses.map((course) => course.id));
@@ -14,7 +16,10 @@ async function toPublicCourses(courses) {
     id: course.id,
     code: course.code,
     name: course.name,
-    category: course.category,
+    category: course.program?.name ?? null,
+    level: course.level,
+    gradeFrom: course.gradeFrom,
+    gradeTo: course.gradeTo,
     description: course.description,
     objectives: course.objectives,
     audience: course.audience,
@@ -26,7 +31,7 @@ async function toPublicCourses(courses) {
 }
 
 async function findPublicCourse(id) {
-  const course = await prisma.course.findFirst({ where: { id, ...PUBLIC_SCOPE } });
+  const course = await prisma.course.findFirst({ where: { id, ...PUBLIC_SCOPE }, include });
   if (!course) throw notFound('Không tìm thấy khóa học.');
   return course;
 }
@@ -39,7 +44,7 @@ publicRoutes.get(
     const query = parse(listParams, req.query);
     const where = { ...PUBLIC_SCOPE, ...searchFilter(query.q) };
     const [courses, total] = await Promise.all([
-      prisma.course.findMany({ where, orderBy: orderBy(query.sort, 'name'), ...pagination(query) }),
+      prisma.course.findMany({ where, include, orderBy: courseOrderBy(query.sort), ...pagination(query) }),
       prisma.course.count({ where }),
     ]);
     sendPage(res, query, { items: await toPublicCourses(courses), total });

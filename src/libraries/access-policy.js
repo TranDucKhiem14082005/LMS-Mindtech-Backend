@@ -17,6 +17,20 @@ export function courseScope(user) {
   }
 }
 
+export function classScope(user) {
+  switch (user.role) {
+    case 'admin':
+      return {};
+    case 'teacher':
+      return {
+        teachers: { some: { teacherId: user.id } },
+        course: { teachers: { some: { teacherId: user.id, revokedAt: null } } },
+      };
+    default:
+      return { enrollments: { some: { studentId: user.id, status: 'granted' } } };
+  }
+}
+
 export async function getAccessibleCourse(user, courseId, db = prisma) {
   const course = await db.course.findUnique({ where: { id: courseId } });
   if (!course) throw notFound('Không tìm thấy khóa học.');
@@ -27,12 +41,37 @@ export async function getAccessibleCourse(user, courseId, db = prisma) {
   return course;
 }
 
+export async function getAccessibleClass(user, classId, db = prisma) {
+  const courseClass = await db.courseClass.findUnique({ where: { id: classId } });
+  if (!courseClass) throw notFound('Không tìm thấy lớp học.');
+  if (!(await db.courseClass.count({ where: { AND: [{ id: classId }, classScope(user)] } }))) {
+    throw forbidden('Bạn không phụ trách lớp học này.');
+  }
+  return courseClass;
+}
+
+// Admin xem mọi học sinh của khóa (null: không lọc theo lớp), giáo viên chỉ xem lớp mình dạy.
+export async function getVisibleClassIds(user, courseId, classId) {
+  await getAccessibleCourse(user, courseId);
+  if (classId) {
+    const courseClass = await getAccessibleClass(user, classId);
+    if (courseClass.courseId !== courseId) throw notFound('Không tìm thấy lớp học.');
+    return [classId];
+  }
+  if (user.role === 'admin') return null;
+  const classes = await prisma.courseClass.findMany({
+    where: { AND: [{ courseId }, classScope(user)] },
+    select: { id: true },
+  });
+  return classes.map(({ id }) => id);
+}
+
 export async function getAccessibleLesson(user, lessonId, db = prisma) {
   const lesson = await db.lesson.findUnique({ where: { id: lessonId } });
   if (!lesson) throw notFound('Không tìm thấy bài học.');
   const course = await getAccessibleCourse(user, lesson.courseId, db);
   if (!lesson.isActive && user.role !== 'admin') throw forbidden('Bài học này đang được ẩn.');
-  if (!lesson.openedAt && user.role === 'student') {
+  if (user.role === 'student' && !(await db.classLesson.count({ where: { lessonId, class: classScope(user) } }))) {
     throw new AppError(403, 'LESSON_NOT_OPEN', 'Bài học này chưa được giáo viên mở.');
   }
   return { ...lesson, course };
@@ -60,7 +99,7 @@ export async function getManagedLesson(user, lessonId, db = prisma) {
   return lesson;
 }
 
-// Admin tra cứu được cả học sinh đã bị thu hồi quyền; giáo viên chỉ xem học sinh đang có quyền.
+// Admin tra cứu được cả học sinh đã bị thu hồi quyền; giáo viên chỉ xem học sinh đang học lớp mình dạy.
 export async function getVisibleStudent(user, courseId, studentId, db = prisma) {
   const enrollment = await db.enrollment.findUnique({
     where: { studentId_courseId: { studentId, courseId } },
@@ -68,6 +107,11 @@ export async function getVisibleStudent(user, courseId, studentId, db = prisma) 
   });
   if (!enrollment) throw notFound('Không tìm thấy học sinh trong khóa học này.');
   const isGranted = enrollment.status === 'granted' && enrollment.student.role === 'student';
-  if (user.role !== 'admin' && !isGranted) throw forbidden('Học sinh không còn quyền trong khóa học này.');
+  if (user.role !== 'admin') {
+    if (!isGranted) throw forbidden('Học sinh không còn quyền trong khóa học này.');
+    const isTaught =
+      enrollment.classId && (await db.courseClass.count({ where: { AND: [{ id: enrollment.classId }, classScope(user)] } }));
+    if (!isTaught) throw forbidden('Học sinh không thuộc lớp bạn phụ trách.');
+  }
   return enrollment.student;
 }

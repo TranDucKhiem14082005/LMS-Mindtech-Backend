@@ -27,7 +27,8 @@ const adminOnly = requireRole('admin');
 lessonsRoutes.get(
   '/courses/:id/lessons',
   handle(async (req, res) => {
-    res.json({ data: await lessons.listLessons(req.user, req.params.id) });
+    const { classId } = parse(z.object({ classId: fields.id.optional() }), req.query);
+    res.json({ data: await lessons.listLessons(req.user, req.params.id, classId) });
   }),
 );
 
@@ -69,21 +70,5 @@ lessonsRoutes.delete(
   handle(async (req, res) => {
     await lessons.deleteLesson(req.params.id);
     res.status(204).end();
-  }),
-);
-
-lessonsRoutes.post(
-  '/lessons/:id/open',
-  requireRole('teacher'),
-  handle(async (req, res) => {
-    res.json({ data: await lessons.openLesson(req.user, req.params.id) });
-  }),
-);
-
-lessonsRoutes.post(
-  '/lessons/:id/close',
-  adminOnly,
-  handle(async (req, res) => {
-    res.json({ data: await lessons.closeLesson(req.user, req.params.id) });
   }),
 );

@@ -18,7 +18,7 @@ export const unique = (prefix) => `${prefix}${(sequence += 1)}-${Date.now().toSt
 
 export function resetDatabaseHooks() {
   beforeAll(async () => {
-    await prisma.$executeRawUnsafe('TRUNCATE users, courses CASCADE');
+    await prisma.$executeRawUnsafe('TRUNCATE users, courses, programs CASCADE');
     if (redis.status !== 'ready') await new Promise((resolve) => redis.once('ready', resolve));
     await redis.flushdb();
   });
@@ -51,12 +51,34 @@ export async function createUser(role, data = {}) {
 export const createCourse = (data = {}) =>
   prisma.course.create({ data: { code: unique('C-'), name: 'Khóa học', status: 'active', ...data } });
 
-export const createLesson = (course, position = 1, data = {}) =>
+// Lớp mặc định của khóa dùng luôn mã của khóa để test dựng được đường dẫn từ bài học.
+export const defaultClass = async (course) => {
+  const data = [{ id: course.id, courseId: course.id, name: 'Lớp mặc định', status: 'active' }];
+  await prisma.courseClass.createMany({ data, skipDuplicates: true });
+  return prisma.courseClass.findUniqueOrThrow({ where: { id: course.id } });
+};
+
+export const createClass = (course, data = {}) =>
+  prisma.courseClass.create({ data: { courseId: course.id, name: unique('Lớp '), status: 'active', ...data } });
+
+export const createLesson = async (course, position = 1, { openedAt, openedById, ...data } = {}) =>
   prisma.lesson.create({
-    data: { courseId: course.id, title: `Bài ${position}`, position, content: `Nội dung ${position}`, ...data },
+    data: {
+      courseId: course.id,
+      title: `Bài ${position}`,
+      position,
+      content: `Nội dung ${position}`,
+      ...(openedAt && { classLessons: { create: { classId: (await defaultClass(course)).id, openedAt, openedById } } }),
+      ...data,
+    },
   });
 
 export const opened = { openedAt: new Date('2026-01-01T00:00:00Z') };
+export const openFor = (courseClass, lesson) =>
+  prisma.classLesson.create({ data: { classId: courseClass.id, lessonId: lesson.id, ...opened } });
+export const isOpened = async (lesson) => Boolean(await prisma.classLesson.count({ where: { lessonId: lesson.id } }));
+export const openPath = (lesson, classId = lesson.courseId) => `/classes/${classId}/lessons/${lesson.id}/open`;
+export const closePath = (lesson, classId = lesson.courseId) => `/classes/${classId}/lessons/${lesson.id}/close`;
 
 export const createQuestion = (lesson, position = 1, data = {}) =>
   prisma.question.create({
@@ -77,12 +99,21 @@ export const createQuestion = (lesson, position = 1, data = {}) =>
     include: { options: { orderBy: { position: 'asc' } } },
   });
 
-export const assign = (course, teacher) =>
-  prisma.courseTeacher.create({ data: { courseId: course.id, teacherId: teacher.id } });
+export const assign = async (course, teacher, courseClass = null) => {
+  const { id: classId } = courseClass ?? (await defaultClass(course));
+  await prisma.classTeacher.create({ data: { classId, teacherId: teacher.id } });
+  return prisma.courseTeacher.create({ data: { courseId: course.id, teacherId: teacher.id } });
+};
 
-export const enroll = (course, student, status = 'granted') =>
+export const enroll = async (course, student, status = 'granted', courseClass = null) =>
   prisma.enrollment.create({
-    data: { courseId: course.id, studentId: student.id, status, grantedAt: status === 'granted' ? new Date() : null },
+    data: {
+      courseId: course.id,
+      studentId: student.id,
+      status,
+      grantedAt: status === 'granted' ? new Date() : null,
+      classId: status === 'granted' ? (courseClass ?? (await defaultClass(course))).id : null,
+    },
   });
 
 export const answersFor = (questions, correctCount = questions.length) => ({
