@@ -159,6 +159,18 @@ describe('phiên', () => {
     expect((await user.api.get('/courses')).status).toBe(401);
   });
 
+  it('/auth/session trả tài khoản của phiên, hoặc null khi không có phiên hợp lệ', async () => {
+    const user = await createUser('student');
+    const active = await user.api.get('/auth/session');
+    expect([active.status, active.body.data.id]).toEqual([200, user.id]);
+    expect(active.body.data.passwordHash).toBeUndefined();
+    await prisma.session.updateMany({ where: { userId: user.id }, data: { expiresAt: new Date(Date.now() - 60_000) } });
+    for (const api of [user.api, guest, client('__Host-sid=abc')]) {
+      const res = await api.get('/auth/session');
+      expect([res.status, res.body]).toEqual([200, { data: null }]);
+    }
+  });
+
   it('không có cookie hoặc cookie lạ trả 401', async () => {
     expect((await guest.get('/me')).status).toBe(401);
     expect((await client('__Host-sid=abc').get('/me')).status).toBe(401);

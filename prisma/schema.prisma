@@ -41,6 +41,14 @@ enum EnrollmentStatus {
   @@map("enrollment_status")
 }
 
+enum ConsultationStatus {
+  new
+  contacted
+  closed
+
+  @@map("consultation_status")
+}
+
 enum AssetType {
   image
   video
@@ -114,9 +122,10 @@ model Course {
   createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt     DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  lessons     Lesson[]
-  teachers    CourseTeacher[]
-  enrollments Enrollment[]
+  lessons       Lesson[]
+  teachers      CourseTeacher[]
+  enrollments   Enrollment[]
+  consultations ConsultationRequest[]
 
   @@index([status, isPublic], map: "idx_courses_status_is_public")
   @@map("courses")
@@ -284,4 +293,24 @@ model LessonProgress {
   @@unique([lessonId, userId], map: "uniq_lesson_progress_lesson_id_user_id")
   @@index([userId], map: "idx_lesson_progress_user_id")
   @@map("lesson_progress")
+}
+
+model ConsultationRequest {
+  id          String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  parentName  String             @map("parent_name")
+  studentName String             @map("student_name")
+  phone       String
+  email       String?
+  message     String             @default("")
+  courseId    String?            @map("course_id") @db.Uuid
+  status      ConsultationStatus @default(new)
+  note        String             @default("")
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime           @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  course Course? @relation(fields: [courseId], references: [id], onDelete: SetNull, map: "fk_consultation_requests_courses")
+
+  @@index([status, createdAt], map: "idx_consultation_requests_status_created_at")
+  @@index([courseId], map: "idx_consultation_requests_course_id")
+  @@map("consultation_requests")
 }

@@ -4,7 +4,7 @@ import { toUser } from '../users/users.dto.js';
 import { authenticate } from './auth.middleware.js';
 import { login } from './auth.service.js';
 import { clearCookie, parseCookie, setCookie } from './session-cookie.js';
-import { deleteSession } from './sessions.repository.js';
+import { deleteSession, findActiveUser } from './sessions.repository.js';
 
 const loginBody = z.object({
   identifier: z.string().trim().toLowerCase().min(1, 'Nhập email hoặc tên đăng nhập.').max(254),
@@ -31,6 +31,15 @@ authRoutes.post(
     await deleteSession(parseCookie(req));
     clearCookie(res);
     res.status(204).end();
+  }),
+);
+
+authRoutes.get(
+  '/auth/session',
+  handle(async (req, res) => {
+    const token = parseCookie(req);
+    const user = token && (await findActiveUser(token));
+    res.json({ data: user ? toUser(user) : null });
   }),
 );
 

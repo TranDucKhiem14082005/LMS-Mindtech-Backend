@@ -3,6 +3,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { authenticate } from './components/auth/auth.middleware.js';
 import { authRoutes } from './components/auth/auth.routes.js';
+import { consultationsRoutes, publicConsultationsRoutes } from './components/consultations/consultations.routes.js';
 import { courseTeachersRoutes } from './components/course-teachers/course-teachers.routes.js';
 import { coursesRoutes } from './components/courses/courses.routes.js';
 import { dashboardsRoutes } from './components/dashboards/dashboards.routes.js';
@@ -40,6 +41,7 @@ export function createApp() {
   app.use(
     '/api/v1',
     publicRoutes,
+    publicConsultationsRoutes,
     authRoutes,
     authenticate,
     usersRoutes,
@@ -48,6 +50,7 @@ export function createApp() {
     assetsRoutes,
     courseTeachersRoutes,
     enrollmentsRoutes,
+    consultationsRoutes,
     quizzesRoutes,
     progressRoutes,
     dashboardsRoutes,
