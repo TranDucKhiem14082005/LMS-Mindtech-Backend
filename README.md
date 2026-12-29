@@ -24,6 +24,7 @@ Tài khoản mẫu: `admin`, `giaovien`, `giaovien2`, `hocsinh`, `hocsinh2`, `ho
 | `npm run migrate` | Áp dụng migration |
 | `npm run migrate:dev` | Tạo migration mới sau khi sửa `schema.prisma` |
 | `npm run seed` | Tạo dữ liệu mẫu, không ghi đè dữ liệu đã có |
+| `npm run import-catalog` | Thêm danh mục khóa học của mindtech.edu.vn, bỏ qua mã đã có |
 | `npm run create-admin` | Tạo Admin từ `ADMIN_PASSWORD` và `ADMIN_USERNAME` hoặc `ADMIN_EMAIL` (thêm `ADMIN_FULL_NAME` nếu cần) |
 | `npm test` | Test tích hợp với PostgreSQL, Redis, MinIO thật |
 | `npm run lint` | ESLint |

@@ -13,6 +13,7 @@
     "migrate": "prisma migrate deploy",
     "migrate:dev": "prisma migrate dev",
     "seed": "node prisma/seed.js",
+    "import-catalog": "node scripts/import-catalog.js",
     "create-admin": "node scripts/create-admin.js",
     "test": "vitest run",
     "lint": "eslint ."

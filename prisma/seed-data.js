@@ -168,7 +168,7 @@ export const COURSES = [
   {
     code: 'ROB-BETA',
     name: 'Robotics Beta Set',
-    category: 'Robotics',
+    category: 'Robotics & IoT',
     description: 'Khóa học giúp học sinh lắp ráp và lập trình chiếc robot di động đầu tiên của mình.',
     objectives: '- Nhận biết các bộ phận của robot\n- Lắp được xe robot hai bánh\n- Lập trình robot di chuyển và tránh vật cản',
     audience: 'Học sinh từ 8 đến 12 tuổi.',
@@ -182,7 +182,7 @@ export const COURSES = [
   {
     code: 'DF6',
     name: 'Digital Fluency 6',
-    category: 'Tin học',
+    category: 'Digital Fluency',
     description: 'Kỹ năng số nền tảng: sử dụng máy tính, tìm kiếm thông tin và an toàn trên mạng.',
     objectives: '- Tìm kiếm thông tin đúng cách\n- Bảo vệ thông tin cá nhân',
     audience: 'Học sinh lớp 6.',
@@ -211,7 +211,7 @@ export const COURSES = [
   {
     code: 'ROBOSIM',
     name: 'RoboSim',
-    category: 'Robotics',
+    category: 'Robotics & IoT',
     description: 'Mô phỏng robot trên máy tính. Khóa học đang được biên soạn.',
     status: 'draft',
     isPublic: false,
