@@ -20,8 +20,8 @@ const averageCompletion = ({ completedCount, studentCount, lessonCount }) =>
 
 async function adminDashboard() {
   const [studentCount, teacherCount, courseCount, grantedCount, activeCourses] = await Promise.all([
-    prisma.user.count({ where: { role: 'student' } }),
-    prisma.user.count({ where: { role: 'teacher' } }),
+    prisma.user.count({ where: { role: 'student', status: { not: 'pending' } } }),
+    prisma.user.count({ where: { role: 'teacher', status: { not: 'pending' } } }),
     prisma.course.count(),
     prisma.enrollment.count({ where: { status: 'granted', student: { role: 'student' } } }),
     loadCoursesWithStats({ status: 'active' }),
@@ -88,8 +88,8 @@ async function studentDashboard(user) {
       },
     }),
     prisma.quizAttempt.findMany({
-      where: { userId: user.id, lesson: { isActive: true, course: scope } },
-      include: { lesson: { select: { title: true, course: { select: { name: true } } } } },
+      where: { userId: user.id, lesson: { course: scope } },
+      include: { lesson: { select: { title: true, isActive: true, openedAt: true, course: { select: { name: true } } } } },
       orderBy: [{ submittedAt: 'desc' }, { id: 'desc' }],
       take: RECENT_ATTEMPT_LIMIT,
     }),
@@ -118,6 +118,7 @@ async function studentDashboard(user) {
       score: attempt.score,
       maxScore: attempt.maxScore,
       submittedAt: attempt.submittedAt,
+      isOpen: attempt.lesson.isActive && Boolean(attempt.lesson.openedAt),
     })),
   };
 }
