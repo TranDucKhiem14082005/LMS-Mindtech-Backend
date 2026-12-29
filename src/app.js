@@ -1,8 +1,12 @@
 import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
+// Đứng trước mọi module dùng Prisma: Prisma Client tự nạp .env, sẽ che mất biến môi trường còn thiếu.
+import { config } from './config/index.js';
+import { auditLogsRoutes } from './components/audit-logs/audit-logs.routes.js';
 import { authenticate } from './components/auth/auth.middleware.js';
 import { authRoutes } from './components/auth/auth.routes.js';
+import { classesRoutes } from './components/classes/classes.routes.js';
 import { consultationsRoutes, publicConsultationsRoutes } from './components/consultations/consultations.routes.js';
 import { courseTeachersRoutes } from './components/course-teachers/course-teachers.routes.js';
 import { coursesRoutes } from './components/courses/courses.routes.js';
@@ -11,11 +15,13 @@ import { enrollmentsRoutes } from './components/enrollments/enrollments.routes.j
 import { assetsRoutes } from './components/files/assets.routes.js';
 import { healthRoutes } from './components/health/health.routes.js';
 import { lessonsRoutes } from './components/lessons/lessons.routes.js';
+import { notificationsRoutes } from './components/notifications/notifications.routes.js';
+import { profileRoutes } from './components/profile/profile.routes.js';
+import { programsRoutes } from './components/programs/programs.routes.js';
 import { progressRoutes } from './components/progress/progress.routes.js';
 import { publicRoutes } from './components/public/public.routes.js';
 import { quizzesRoutes } from './components/quizzes/quizzes.routes.js';
 import { usersRoutes } from './components/users/users.routes.js';
-import { config } from './config/index.js';
 import { errorHandler, notFoundHandler } from './libraries/errors.js';
 import { jsonReviver } from './libraries/http.js';
 import { requestLogger } from './libraries/logger.js';
@@ -44,8 +50,12 @@ export function createApp() {
     publicConsultationsRoutes,
     authRoutes,
     authenticate,
+    profileRoutes,
+    notificationsRoutes,
     usersRoutes,
+    programsRoutes,
     coursesRoutes,
+    classesRoutes,
     lessonsRoutes,
     assetsRoutes,
     courseTeachersRoutes,
@@ -53,6 +63,7 @@ export function createApp() {
     consultationsRoutes,
     quizzesRoutes,
     progressRoutes,
+    auditLogsRoutes,
     dashboardsRoutes,
   );
 

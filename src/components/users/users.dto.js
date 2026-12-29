@@ -11,4 +11,9 @@ export const toUser = (user) => ({
   updatedAt: user.updatedAt,
 });
 
+const DEFAULT_SETTINGS = { theme: 'light', textSize: 'normal', reduceMotion: false, mutedNotifications: [] };
+
+export const toSettings = (settings) => ({ ...DEFAULT_SETTINGS, ...settings });
+export const toSelf = (user) => ({ ...toUser(user), settings: toSettings(user.settings) });
+
 export const toPerson = ({ id, fullName, email, username }) => ({ id, fullName, email, username });

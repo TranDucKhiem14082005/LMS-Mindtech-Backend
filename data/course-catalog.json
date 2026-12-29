@@ -1,308 +1,448 @@
-[
-  {
-    "code": "DF4",
-    "name": "Digital Fluency 4",
-    "category": "Digital Fluency",
-    "audience": "Học sinh lớp 4",
-    "description": "Làm quen với máy tính, thao tác tệp/thư mục, tìm kiếm thông tin, an toàn số và tạo sản phẩm học tập đơn giản.",
-    "objectives": "Học sinh biết dùng máy tính cơ bản, quản lý tệp/thư mục, tìm kiếm và chọn thông tin phù hợp, bảo vệ thông tin cá nhân, tạo văn bản, poster/thiệp, slide ngắn và chia sẻ sản phẩm an toàn.",
-    "overview": "Thời lượng: 28 buổi"
-  },
-  {
-    "code": "DF5",
-    "name": "Digital Fluency 5",
-    "category": "Digital Fluency",
-    "audience": "Học sinh lớp 5",
-    "description": "Giúp học sinh lớp 5 tìm kiếm, chọn lọc thông tin tốt hơn, quản lý tệp/thư mục, tạo sản phẩm số rõ ràng, hợp tác an toàn và làm quen lập trình trực quan.",
-    "objectives": "Học sinh biết tìm và ghi nguồn thông tin đơn giản, sắp xếp tệp/thư mục hợp lý, hiểu bản quyền cơ bản, soạn văn bản 1-2 trang, tạo sản phẩm đồ họa/đa phương tiện đơn giản, chia sẻ tệp an toàn và lập trình trực quan cơ bản.",
-    "overview": "Thời lượng: 28 buổi"
-  },
-  {
-    "code": "DF6",
-    "name": "Digital Fluency 6",
-    "category": "Digital Fluency",
-    "audience": "Học sinh lớp 6",
-    "description": "Giúp học sinh lớp 6 hiểu thông tin, dữ liệu, Internet; biết tìm kiếm, dùng email, an toàn số, tạo sản phẩm học tập và làm quen thuật toán, lập trình, AI có trách nhiệm.",
-    "objectives": "Học sinh biết phân biệt thông tin - dữ liệu, hiểu cách máy tính xử lý/lưu trữ thông tin, sử dụng Internet và email an toàn, tìm kiếm và ghi nguồn đơn giản, tạo sơ đồ tư duy/văn bản học tập, mô tả thuật toán cơ bản và biết dùng AI có kiểm chứng.",
-    "overview": "Thời lượng: 30 buổi"
-  },
-  {
-    "code": "DF7",
-    "name": "Digital Fluency 7",
-    "category": "Digital Fluency",
-    "audience": "Học sinh lớp 7",
-    "description": "Giúp học sinh lớp 7 sử dụng công nghệ có trách nhiệm, biết kiểm chứng thông tin, bảo vệ quyền riêng tư, làm việc với dữ liệu, thuyết trình rõ ràng và dùng AI an toàn trong học tập.",
-    "objectives": "Học sinh biết tìm kiếm và kiểm tra nguồn tin, ứng xử an toàn trên môi trường số, dùng AI để hỗ trợ học tập nhưng không lệ thuộc, nhập và xử lý dữ liệu bằng bảng tính, tạo biểu đồ, làm slide thuyết trình và trình bày dự án dựa trên dữ liệu.",
-    "overview": "Thời lượng: 30 buổi"
-  },
-  {
-    "code": "DF8",
-    "name": "Digital Fluency 8",
-    "category": "Digital Fluency",
-    "audience": "Học sinh lớp 8",
-    "description": "Giúp học sinh lớp 8 ứng dụng công nghệ vào học tập và dự án thực tế; biết tìm tài liệu, xử lý dữ liệu, tạo báo cáo, làm quen tư duy Python và dùng AI đúng cách.",
-    "objectives": "Học sinh biết tìm kiếm, tổng hợp và ghi chú tài liệu; nhập, làm sạch, tính toán và trực quan hóa dữ liệu bằng bảng tính; tạo báo cáo/slide học thuật; hiểu biến, điều kiện, vòng lặp cơ bản; biết kiểm chứng nội dung AI và hoàn thiện một dự án công nghệ nhỏ.",
-    "overview": "Thời lượng: 30 buổi"
-  },
-  {
-    "code": "DF9",
-    "name": "Digital Fluency 9",
-    "category": "Digital Fluency",
-    "audience": "Học sinh lớp 9",
-    "description": "Giúp học sinh lớp 9 hoàn thiện nền tảng số trước khi lên THPT; biết quản lý dự án học tập, xử lý và kể chuyện bằng dữ liệu, dùng AI có trách nhiệm và tạo sản phẩm công nghệ tổng hợp.",
-    "objectives": "Học sinh biết lập kế hoạch dự án, thu thập và xử lý dữ liệu, tạo báo cáo/slide/video học tập, dùng thuật toán hoặc Python nền để hỗ trợ giải pháp, sử dụng AI minh bạch, có kiểm chứng và hoàn thành một capstone có sản phẩm, báo cáo ngắn, thuyết trình.",
-    "overview": "Thời lượng: 30 buổi"
-  },
-  {
-    "code": "SCRATCH-CB",
-    "name": "Scratch Cơ bản",
-    "category": "Lập trình",
-    "audience": "Học sinh lớp 4 trở lên",
-    "description": "Làm quen lập trình kéo thả, tư duy thuật toán và tạo sản phẩm game đơn giản.",
-    "objectives": "Học sinh tạo được game hoặc hoạt cảnh tương tác bằng Scratch.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "SCRATCH-NC",
-    "name": "Scratch Nâng cao",
-    "category": "Lập trình",
-    "audience": "Học sinh lớp 5 trở lên hoặc đã học Scratch cơ bản",
-    "description": "Phát triển tư duy lập trình có cấu trúc và xây dựng sản phẩm Scratch phức tạp hơn.",
-    "objectives": "Học sinh tạo được game nhiều màn chơi hoặc sản phẩm tương tác hoàn chỉnh.",
-    "overview": "Thời lượng: 16 buổi"
-  },
-  {
-    "code": "SCRATCH-AI",
-    "name": "Scratch AI",
-    "category": "Lập trình",
-    "audience": "Học sinh lớp 4, 5 trở lên",
-    "description": "Làm quen với AI qua các dự án Scratch trực quan, dễ hiểu.",
-    "objectives": "Học sinh tạo được sản phẩm Scratch có yếu tố AI ứng dụng.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "SCRATCH-PJ",
-    "name": "Scratch Project",
-    "category": "Lập trình",
-    "audience": "Học sinh đã hoàn thành Scratch cơ bản/nâng cao",
-    "description": "Thực hiện dự án lập trình hoàn chỉnh từ ý tưởng đến sản phẩm.",
-    "objectives": "Học sinh hoàn thành một dự án Scratch có tính ứng dụng hoặc sáng tạo cá nhân.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "PY-KID",
-    "name": "Python Kid",
-    "category": "Lập trình",
-    "audience": "Học sinh lớp 5, 6",
-    "description": "Chuyển từ lập trình kéo thả sang lập trình văn bản bằng Python một cách nhẹ nhàng.",
-    "objectives": "Học sinh viết được chương trình Python đơn giản và hiểu cách máy tính xử lý lệnh.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "PY-A",
-    "name": "Python A",
-    "category": "Lập trình",
-    "audience": "Học sinh lớp 5, 6 trở lên",
-    "description": "Xây dựng nền tảng lập trình Python, rèn tư duy logic và giải quyết bài toán.",
-    "objectives": "Học sinh viết được chương trình Python có cấu trúc và giải quyết các bài toán cơ bản.",
-    "overview": "Thời lượng: 32 buổi"
-  },
-  {
-    "code": "PY-B",
-    "name": "Python B",
-    "category": "Lập trình",
-    "audience": "Học sinh đã hoàn thành Python A",
-    "description": "Mở rộng năng lực lập trình Python qua dữ liệu, hàm nâng cao và dự án thực tế.",
-    "objectives": "Học sinh xây dựng được chương trình Python có tính ứng dụng rõ ràng.",
-    "overview": "Thời lượng: 32 buổi"
-  },
-  {
-    "code": "PY-C",
-    "name": "Python C",
-    "category": "Lập trình",
-    "audience": "Học sinh đã hoàn thành Python B",
-    "description": "Phát triển kỹ năng lập trình trung cấp, xử lý dữ liệu và xây dựng sản phẩm hoàn chỉnh hơn.",
-    "objectives": "Học sinh có thể tự xây dựng sản phẩm Python phục vụ học tập hoặc đời sống.",
-    "overview": "Thời lượng: 32 buổi"
-  },
-  {
-    "code": "PY-D",
-    "name": "Python D",
-    "category": "Lập trình",
-    "audience": "Học sinh đã hoàn thành Python C",
-    "description": "Củng cố tư duy lập trình nâng cao, chuẩn bị cho thuật toán, AI, dữ liệu hoặc lập trình chuyên sâu.",
-    "objectives": "Học sinh có nền tảng tốt để học tiếp C++, AI, dữ liệu hoặc các khóa chuyên sâu.",
-    "overview": "Thời lượng: 32 buổi"
-  },
-  {
-    "code": "CPP-CB",
-    "name": "C++ Cơ bản",
-    "category": "Lập trình",
-    "audience": "Học sinh lớp 8 trở lên",
-    "description": "Làm quen với C++, tư duy thuật toán và cấu trúc chương trình chặt chẽ.",
-    "objectives": "Học sinh viết được chương trình C++ cơ bản và hình thành tư duy thuật toán rõ ràng.",
-    "overview": "Thời lượng: 30 buổi"
-  },
-  {
-    "code": "CPP-NC",
-    "name": "C++ Nâng cao",
-    "category": "Lập trình",
-    "audience": "Học sinh lớp 9 trở lên, đã học C++ cơ bản",
-    "description": "Phát triển năng lực giải thuật, cấu trúc dữ liệu và tư duy lập trình nâng cao.",
-    "objectives": "Học sinh có khả năng giải các bài toán lập trình ở mức nâng cao hơn.",
-    "overview": "Thời lượng: 30 buổi"
-  },
-  {
-    "code": "ROB-BETA",
-    "name": "Robotics Beta Set Cơ bản",
-    "category": "Robotics & IoT",
-    "audience": "Học sinh lớp 4 trở lên",
-    "description": "Làm quen với robotics qua lắp ráp, quan sát cơ cấu và lập trình robot thực hiện nhiệm vụ đơn giản.",
-    "objectives": "Học sinh tự lắp ráp và điều khiển được robot cơ bản.",
-    "overview": "Thời lượng: 17 buổi"
-  },
-  {
-    "code": "ROB-BETA-NC",
-    "name": "Robotics Beta Set Nâng cao",
-    "category": "Robotics & IoT",
-    "audience": "Học sinh lớp 5 trở lên hoặc đã học Robotics cơ bản",
-    "description": "Phát triển kỹ năng thiết kế, lập trình và tối ưu robot qua các thử thách nâng cao.",
-    "objectives": "Học sinh hoàn thành robot có khả năng thực hiện nhiệm vụ theo yêu cầu.",
-    "overview": "Thời lượng: 17 buổi"
-  },
-  {
-    "code": "ROBOSIM-CB",
-    "name": "RoboSim Cơ bản",
-    "category": "Robotics & IoT",
-    "audience": "Học sinh lớp 6 trở lên",
-    "description": "Học robotics thông qua môi trường mô phỏng, hiểu logic điều khiển robot trước khi làm với phần cứng.",
-    "objectives": "Học sinh biết lập trình robot trong môi trường mô phỏng và giải quyết nhiệm vụ đơn giản.",
-    "overview": "Thời lượng: 15 buổi"
-  },
-  {
-    "code": "ROBOSIM-NC",
-    "name": "RoboSim Nâng cao",
-    "category": "Robotics & IoT",
-    "audience": "Học sinh lớp 6 trở lên",
-    "description": "Phát triển tư duy điều khiển robot, tối ưu thuật toán và xử lý nhiệm vụ phức tạp trong mô phỏng.",
-    "objectives": "Học sinh giải quyết được các thử thách robot mô phỏng có độ phức tạp cao hơn.",
-    "overview": "Thời lượng: 15 buổi"
-  },
-  {
-    "code": "ORC-K2",
-    "name": "Robotics ORC K2",
-    "category": "Robotics & IoT",
-    "audience": "Học sinh lớp 7 trở lên",
-    "description": "Học robotics theo hướng thi đấu, dự án và giải quyết nhiệm vụ thực tế.",
-    "objectives": "Học sinh có khả năng tham gia các thử thách robotics hoặc cuộc thi robot phù hợp.",
-    "overview": "Thời lượng: 32 buổi"
-  },
-  {
-    "code": "IOT-PJ1",
-    "name": "Robotics/IoT Project 1",
-    "category": "Robotics & IoT",
-    "audience": "Học sinh lớp 8 trở lên",
-    "description": "Thực hiện dự án tích hợp giữa robotics, IoT và lập trình.",
-    "objectives": "Học sinh hoàn thành một mô hình IoT hoặc robotics có tính ứng dụng thực tế.",
-    "overview": "Thời lượng: 12 buổi"
-  },
-  {
-    "code": "IOT-PJ2",
-    "name": "Robotics/IoT Project 2",
-    "category": "Robotics & IoT",
-    "audience": "Học sinh lớp 9",
-    "description": "Phát triển dự án robotics/IoT ở mức nâng cao, tập trung vào tính ứng dụng, cải tiến và trình bày sản phẩm.",
-    "objectives": "Học sinh hoàn thiện một sản phẩm công nghệ có khả năng trình bày trong showcase hoặc cuộc thi.",
-    "overview": "Thời lượng: 12 buổi"
-  },
-  {
-    "code": "AI-6",
-    "name": "AI for School Learning 6",
-    "category": "AI ứng dụng",
-    "audience": "Học sinh lớp 6",
-    "description": "Hiểu AI là gì và biết sử dụng AI hỗ trợ học tập một cách an toàn, đúng mục đích.",
-    "objectives": "Học sinh biết dùng AI như một công cụ học tập, không phụ thuộc hoặc sao chép máy móc.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "AI-7",
-    "name": "AI for School Learning 7",
-    "category": "AI ứng dụng",
-    "audience": "Học sinh lớp 7",
-    "description": "Sử dụng AI để học tập, sáng tạo nội dung và giải quyết vấn đề ở mức sâu hơn.",
-    "objectives": "Học sinh biết dùng AI để hỗ trợ tư duy, học tập và tạo sản phẩm số có kiểm soát.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "TECH4CHANGES",
-    "name": "TECH4CHANGES",
-    "category": "AI ứng dụng",
-    "audience": "Học sinh lớp 9",
-    "description": "Ứng dụng công nghệ và AI để nhận diện vấn đề, đề xuất giải pháp và tạo sản phẩm có tác động tích cực.",
-    "objectives": "Học sinh hoàn thành một dự án công nghệ hướng đến giải quyết vấn đề thực tế.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "CANVA-CB",
-    "name": "Canva Cơ bản",
-    "category": "Thiết kế số & 3D",
-    "audience": "Học sinh lớp 4",
-    "description": "Làm quen với thiết kế số, bố cục, màu sắc và tạo sản phẩm truyền thông đơn giản.",
-    "objectives": "Học sinh tạo được poster hoặc bài trình bày đẹp, rõ nội dung.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "CANVA-NC",
-    "name": "Canva Nâng cao",
-    "category": "Thiết kế số & 3D",
-    "audience": "Học sinh lớp 5",
-    "description": "Phát triển khả năng thiết kế, kể chuyện bằng hình ảnh và trình bày ý tưởng sáng tạo.",
-    "objectives": "Học sinh tạo được bộ sản phẩm thiết kế số có tính thẩm mỹ và thông điệp rõ ràng.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "3D-CB",
-    "name": "Thiết kế 3D Cơ bản",
-    "category": "Thiết kế số & 3D",
-    "audience": "Học sinh lớp 4, 5, 6",
-    "description": "Làm quen với tư duy không gian, mô hình 3D và thiết kế sản phẩm đơn giản.",
-    "objectives": "Học sinh tạo được mô hình 3D cơ bản theo chủ đề.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "3D-PROTO",
-    "name": "Thiết kế 3D & Prototype",
-    "category": "Thiết kế số & 3D",
-    "audience": "Học sinh lớp 6, 7",
-    "description": "Thiết kế mô hình sản phẩm, phát triển ý tưởng và trình bày nguyên mẫu.",
-    "objectives": "Học sinh hoàn thành một mô hình prototype 3D có ý tưởng ứng dụng.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "3D-PRINT",
-    "name": "Thiết kế 3D ứng dụng - 3D Printing",
-    "category": "Thiết kế số & 3D",
-    "audience": "Học sinh lớp 8",
-    "description": "Thiết kế sản phẩm 3D có khả năng ứng dụng và làm quen với quy trình in 3D.",
-    "objectives": "Học sinh thiết kế được mô hình 3D có thể phục vụ in 3D hoặc trình bày ý tưởng sản phẩm.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "3D-IOT",
-    "name": "Thiết kế 3D cho Robotics & IoT - 3D Printing",
-    "category": "Thiết kế số & 3D",
-    "audience": "Học sinh lớp 9",
-    "description": "Ứng dụng thiết kế 3D vào robotics, IoT và sản phẩm công nghệ tích hợp.",
-    "objectives": "Học sinh tạo được mô hình 3D phục vụ dự án robotics hoặc IoT.",
-    "overview": "Thời lượng: 20 buổi"
-  },
-  {
-    "code": "WEBAPP-CB",
-    "name": "Web App Cơ bản",
-    "category": "Ứng dụng số",
-    "audience": "Học sinh lớp 9",
-    "description": "Làm quen với tư duy xây dựng ứng dụng web đơn giản và hiểu cách một sản phẩm số hoạt động.",
-    "objectives": "Học sinh tạo được một sản phẩm web/app đơn giản để trình bày ý tưởng cá nhân hoặc học tập.",
-    "overview": "Thời lượng: Theo chương trình triển khai"
-  }
-]
+{
+  "programs": [
+    {
+      "name": "Digital Fluency",
+      "description": "Nền tảng kỹ năng số, học theo đúng cấp lớp từ lớp 4 đến lớp 9."
+    },
+    {
+      "name": "Lập trình",
+      "description": "Rèn tư duy logic từ kéo thả khối lệnh Scratch đến Python và C++."
+    },
+    {
+      "name": "Robotics & IoT",
+      "description": "Lắp ráp, lập trình và cải tiến robot, từ bộ Beta Set đến dự án IoT."
+    },
+    {
+      "name": "Thiết kế số & 3D",
+      "description": "Trình bày, thiết kế với Canva, rồi thiết kế và in 3D."
+    },
+    {
+      "name": "AI ứng dụng",
+      "description": "Hiểu và dùng AI đúng cách trong học tập và làm dự án."
+    },
+    {
+      "name": "Ứng dụng số",
+      "description": "Làm quen với tư duy xây dựng ứng dụng web."
+    }
+  ],
+  "courses": [
+    {
+      "code": "DF4",
+      "name": "Digital Fluency 4",
+      "program": "Digital Fluency",
+      "level": "basic",
+      "gradeFrom": 4,
+      "gradeTo": 4,
+      "audience": "Học sinh lớp 4",
+      "description": "Làm quen với máy tính, thao tác tệp/thư mục, tìm kiếm thông tin, an toàn số và tạo sản phẩm học tập đơn giản.",
+      "objectives": "Học sinh biết dùng máy tính cơ bản, quản lý tệp/thư mục, tìm kiếm và chọn thông tin phù hợp, bảo vệ thông tin cá nhân, tạo văn bản, poster/thiệp, slide ngắn và chia sẻ sản phẩm an toàn.",
+      "overview": "Thời lượng: 28 buổi"
+    },
+    {
+      "code": "DF5",
+      "name": "Digital Fluency 5",
+      "program": "Digital Fluency",
+      "level": "basic",
+      "gradeFrom": 5,
+      "gradeTo": 5,
+      "audience": "Học sinh lớp 5",
+      "description": "Giúp học sinh lớp 5 tìm kiếm, chọn lọc thông tin tốt hơn, quản lý tệp/thư mục, tạo sản phẩm số rõ ràng, hợp tác an toàn và làm quen lập trình trực quan.",
+      "objectives": "Học sinh biết tìm và ghi nguồn thông tin đơn giản, sắp xếp tệp/thư mục hợp lý, hiểu bản quyền cơ bản, soạn văn bản 1-2 trang, tạo sản phẩm đồ họa/đa phương tiện đơn giản, chia sẻ tệp an toàn và lập trình trực quan cơ bản.",
+      "overview": "Thời lượng: 28 buổi"
+    },
+    {
+      "code": "DF6",
+      "name": "Digital Fluency 6",
+      "program": "Digital Fluency",
+      "level": "basic",
+      "gradeFrom": 6,
+      "gradeTo": 6,
+      "audience": "Học sinh lớp 6",
+      "description": "Giúp học sinh lớp 6 hiểu thông tin, dữ liệu, Internet; biết tìm kiếm, dùng email, an toàn số, tạo sản phẩm học tập và làm quen thuật toán, lập trình, AI có trách nhiệm.",
+      "objectives": "Học sinh biết phân biệt thông tin - dữ liệu, hiểu cách máy tính xử lý/lưu trữ thông tin, sử dụng Internet và email an toàn, tìm kiếm và ghi nguồn đơn giản, tạo sơ đồ tư duy/văn bản học tập, mô tả thuật toán cơ bản và biết dùng AI có kiểm chứng.",
+      "overview": "Thời lượng: 30 buổi"
+    },
+    {
+      "code": "DF7",
+      "name": "Digital Fluency 7",
+      "program": "Digital Fluency",
+      "level": "intermediate",
+      "gradeFrom": 7,
+      "gradeTo": 7,
+      "audience": "Học sinh lớp 7",
+      "description": "Giúp học sinh lớp 7 sử dụng công nghệ có trách nhiệm, biết kiểm chứng thông tin, bảo vệ quyền riêng tư, làm việc với dữ liệu, thuyết trình rõ ràng và dùng AI an toàn trong học tập.",
+      "objectives": "Học sinh biết tìm kiếm và kiểm tra nguồn tin, ứng xử an toàn trên môi trường số, dùng AI để hỗ trợ học tập nhưng không lệ thuộc, nhập và xử lý dữ liệu bằng bảng tính, tạo biểu đồ, làm slide thuyết trình và trình bày dự án dựa trên dữ liệu.",
+      "overview": "Thời lượng: 30 buổi"
+    },
+    {
+      "code": "DF8",
+      "name": "Digital Fluency 8",
+      "program": "Digital Fluency",
+      "level": "intermediate",
+      "gradeFrom": 8,
+      "gradeTo": 8,
+      "audience": "Học sinh lớp 8",
+      "description": "Giúp học sinh lớp 8 ứng dụng công nghệ vào học tập và dự án thực tế; biết tìm tài liệu, xử lý dữ liệu, tạo báo cáo, làm quen tư duy Python và dùng AI đúng cách.",
+      "objectives": "Học sinh biết tìm kiếm, tổng hợp và ghi chú tài liệu; nhập, làm sạch, tính toán và trực quan hóa dữ liệu bằng bảng tính; tạo báo cáo/slide học thuật; hiểu biến, điều kiện, vòng lặp cơ bản; biết kiểm chứng nội dung AI và hoàn thiện một dự án công nghệ nhỏ.",
+      "overview": "Thời lượng: 30 buổi"
+    },
+    {
+      "code": "DF9",
+      "name": "Digital Fluency 9",
+      "program": "Digital Fluency",
+      "level": "advanced",
+      "gradeFrom": 9,
+      "gradeTo": 9,
+      "audience": "Học sinh lớp 9",
+      "description": "Giúp học sinh lớp 9 hoàn thiện nền tảng số trước khi lên THPT; biết quản lý dự án học tập, xử lý và kể chuyện bằng dữ liệu, dùng AI có trách nhiệm và tạo sản phẩm công nghệ tổng hợp.",
+      "objectives": "Học sinh biết lập kế hoạch dự án, thu thập và xử lý dữ liệu, tạo báo cáo/slide/video học tập, dùng thuật toán hoặc Python nền để hỗ trợ giải pháp, sử dụng AI minh bạch, có kiểm chứng và hoàn thành một capstone có sản phẩm, báo cáo ngắn, thuyết trình.",
+      "overview": "Thời lượng: 30 buổi"
+    },
+    {
+      "code": "SCRATCH-CB",
+      "name": "Scratch Cơ bản",
+      "program": "Lập trình",
+      "level": "basic",
+      "gradeFrom": 4,
+      "gradeTo": null,
+      "audience": "Học sinh lớp 4 trở lên",
+      "description": "Làm quen lập trình kéo thả, tư duy thuật toán và tạo sản phẩm game đơn giản.",
+      "objectives": "Học sinh tạo được game hoặc hoạt cảnh tương tác bằng Scratch.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "SCRATCH-AI",
+      "name": "Scratch AI",
+      "program": "Lập trình",
+      "level": "intermediate",
+      "gradeFrom": 4,
+      "gradeTo": null,
+      "audience": "Học sinh lớp 4, 5 trở lên",
+      "description": "Làm quen với AI qua các dự án Scratch trực quan, dễ hiểu.",
+      "objectives": "Học sinh tạo được sản phẩm Scratch có yếu tố AI ứng dụng.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "SCRATCH-NC",
+      "name": "Scratch Nâng cao",
+      "program": "Lập trình",
+      "level": "advanced",
+      "gradeFrom": 5,
+      "gradeTo": null,
+      "previous": "SCRATCH-CB",
+      "audience": "Học sinh lớp 5 trở lên hoặc đã học Scratch cơ bản",
+      "description": "Phát triển tư duy lập trình có cấu trúc và xây dựng sản phẩm Scratch phức tạp hơn.",
+      "objectives": "Học sinh tạo được game nhiều màn chơi hoặc sản phẩm tương tác hoàn chỉnh.",
+      "overview": "Thời lượng: 16 buổi"
+    },
+    {
+      "code": "SCRATCH-PJ",
+      "name": "Scratch Project",
+      "program": "Lập trình",
+      "level": "advanced",
+      "gradeFrom": null,
+      "gradeTo": null,
+      "previous": "SCRATCH-NC",
+      "audience": "Học sinh đã hoàn thành Scratch cơ bản/nâng cao",
+      "description": "Thực hiện dự án lập trình hoàn chỉnh từ ý tưởng đến sản phẩm.",
+      "objectives": "Học sinh hoàn thành một dự án Scratch có tính ứng dụng hoặc sáng tạo cá nhân.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "PY-KID",
+      "name": "Python Kid",
+      "program": "Lập trình",
+      "level": "basic",
+      "gradeFrom": 5,
+      "gradeTo": 6,
+      "audience": "Học sinh lớp 5, 6",
+      "description": "Chuyển từ lập trình kéo thả sang lập trình văn bản bằng Python một cách nhẹ nhàng.",
+      "objectives": "Học sinh viết được chương trình Python đơn giản và hiểu cách máy tính xử lý lệnh.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "PY-A",
+      "name": "Python A",
+      "program": "Lập trình",
+      "level": "basic",
+      "gradeFrom": 5,
+      "gradeTo": null,
+      "audience": "Học sinh lớp 5, 6 trở lên",
+      "description": "Xây dựng nền tảng lập trình Python, rèn tư duy logic và giải quyết bài toán.",
+      "objectives": "Học sinh viết được chương trình Python có cấu trúc và giải quyết các bài toán cơ bản.",
+      "overview": "Thời lượng: 32 buổi"
+    },
+    {
+      "code": "PY-B",
+      "name": "Python B",
+      "program": "Lập trình",
+      "level": "intermediate",
+      "gradeFrom": null,
+      "gradeTo": null,
+      "previous": "PY-A",
+      "audience": "Học sinh đã hoàn thành Python A",
+      "description": "Mở rộng năng lực lập trình Python qua dữ liệu, hàm nâng cao và dự án thực tế.",
+      "objectives": "Học sinh xây dựng được chương trình Python có tính ứng dụng rõ ràng.",
+      "overview": "Thời lượng: 32 buổi"
+    },
+    {
+      "code": "PY-C",
+      "name": "Python C",
+      "program": "Lập trình",
+      "level": "intermediate",
+      "gradeFrom": null,
+      "gradeTo": null,
+      "previous": "PY-B",
+      "audience": "Học sinh đã hoàn thành Python B",
+      "description": "Phát triển kỹ năng lập trình trung cấp, xử lý dữ liệu và xây dựng sản phẩm hoàn chỉnh hơn.",
+      "objectives": "Học sinh có thể tự xây dựng sản phẩm Python phục vụ học tập hoặc đời sống.",
+      "overview": "Thời lượng: 32 buổi"
+    },
+    {
+      "code": "PY-D",
+      "name": "Python D",
+      "program": "Lập trình",
+      "level": "advanced",
+      "gradeFrom": null,
+      "gradeTo": null,
+      "previous": "PY-C",
+      "audience": "Học sinh đã hoàn thành Python C",
+      "description": "Củng cố tư duy lập trình nâng cao, chuẩn bị cho thuật toán, AI, dữ liệu hoặc lập trình chuyên sâu.",
+      "objectives": "Học sinh có nền tảng tốt để học tiếp C++, AI, dữ liệu hoặc các khóa chuyên sâu.",
+      "overview": "Thời lượng: 32 buổi"
+    },
+    {
+      "code": "CPP-CB",
+      "name": "C++ Cơ bản",
+      "program": "Lập trình",
+      "level": "basic",
+      "gradeFrom": 8,
+      "gradeTo": null,
+      "audience": "Học sinh lớp 8 trở lên",
+      "description": "Làm quen với C++, tư duy thuật toán và cấu trúc chương trình chặt chẽ.",
+      "objectives": "Học sinh viết được chương trình C++ cơ bản và hình thành tư duy thuật toán rõ ràng.",
+      "overview": "Thời lượng: 30 buổi"
+    },
+    {
+      "code": "CPP-NC",
+      "name": "C++ Nâng cao",
+      "program": "Lập trình",
+      "level": "advanced",
+      "gradeFrom": 9,
+      "gradeTo": null,
+      "previous": "CPP-CB",
+      "audience": "Học sinh lớp 9 trở lên, đã học C++ cơ bản",
+      "description": "Phát triển năng lực giải thuật, cấu trúc dữ liệu và tư duy lập trình nâng cao.",
+      "objectives": "Học sinh có khả năng giải các bài toán lập trình ở mức nâng cao hơn.",
+      "overview": "Thời lượng: 30 buổi"
+    },
+    {
+      "code": "ROB-BETA",
+      "name": "Robotics Beta Set Cơ bản",
+      "program": "Robotics & IoT",
+      "level": "basic",
+      "gradeFrom": 4,
+      "gradeTo": null,
+      "audience": "Học sinh lớp 4 trở lên",
+      "description": "Làm quen với robotics qua lắp ráp, quan sát cơ cấu và lập trình robot thực hiện nhiệm vụ đơn giản.",
+      "objectives": "Học sinh tự lắp ráp và điều khiển được robot cơ bản.",
+      "overview": "Thời lượng: 17 buổi"
+    },
+    {
+      "code": "ROB-BETA-NC",
+      "name": "Robotics Beta Set Nâng cao",
+      "program": "Robotics & IoT",
+      "level": "intermediate",
+      "gradeFrom": 5,
+      "gradeTo": null,
+      "previous": "ROB-BETA",
+      "audience": "Học sinh lớp 5 trở lên hoặc đã học Robotics cơ bản",
+      "description": "Phát triển kỹ năng thiết kế, lập trình và tối ưu robot qua các thử thách nâng cao.",
+      "objectives": "Học sinh hoàn thành robot có khả năng thực hiện nhiệm vụ theo yêu cầu.",
+      "overview": "Thời lượng: 17 buổi"
+    },
+    {
+      "code": "ROBOSIM-CB",
+      "name": "RoboSim Cơ bản",
+      "program": "Robotics & IoT",
+      "level": "basic",
+      "gradeFrom": 6,
+      "gradeTo": null,
+      "audience": "Học sinh lớp 6 trở lên",
+      "description": "Học robotics thông qua môi trường mô phỏng, hiểu logic điều khiển robot trước khi làm với phần cứng.",
+      "objectives": "Học sinh biết lập trình robot trong môi trường mô phỏng và giải quyết nhiệm vụ đơn giản.",
+      "overview": "Thời lượng: 15 buổi"
+    },
+    {
+      "code": "ROBOSIM-NC",
+      "name": "RoboSim Nâng cao",
+      "program": "Robotics & IoT",
+      "level": "intermediate",
+      "gradeFrom": 6,
+      "gradeTo": null,
+      "previous": "ROBOSIM-CB",
+      "audience": "Học sinh lớp 6 trở lên",
+      "description": "Phát triển tư duy điều khiển robot, tối ưu thuật toán và xử lý nhiệm vụ phức tạp trong mô phỏng.",
+      "objectives": "Học sinh giải quyết được các thử thách robot mô phỏng có độ phức tạp cao hơn.",
+      "overview": "Thời lượng: 15 buổi"
+    },
+    {
+      "code": "ORC-K2",
+      "name": "Robotics ORC K2",
+      "program": "Robotics & IoT",
+      "level": "intermediate",
+      "gradeFrom": 7,
+      "gradeTo": null,
+      "audience": "Học sinh lớp 7 trở lên",
+      "description": "Học robotics theo hướng thi đấu, dự án và giải quyết nhiệm vụ thực tế.",
+      "objectives": "Học sinh có khả năng tham gia các thử thách robotics hoặc cuộc thi robot phù hợp.",
+      "overview": "Thời lượng: 32 buổi"
+    },
+    {
+      "code": "IOT-PJ1",
+      "name": "Robotics/IoT Project 1",
+      "program": "Robotics & IoT",
+      "level": "advanced",
+      "gradeFrom": 8,
+      "gradeTo": null,
+      "audience": "Học sinh lớp 8 trở lên",
+      "description": "Thực hiện dự án tích hợp giữa robotics, IoT và lập trình.",
+      "objectives": "Học sinh hoàn thành một mô hình IoT hoặc robotics có tính ứng dụng thực tế.",
+      "overview": "Thời lượng: 12 buổi"
+    },
+    {
+      "code": "IOT-PJ2",
+      "name": "Robotics/IoT Project 2",
+      "program": "Robotics & IoT",
+      "level": "advanced",
+      "gradeFrom": 9,
+      "gradeTo": 9,
+      "previous": "IOT-PJ1",
+      "audience": "Học sinh lớp 9",
+      "description": "Phát triển dự án robotics/IoT ở mức nâng cao, tập trung vào tính ứng dụng, cải tiến và trình bày sản phẩm.",
+      "objectives": "Học sinh hoàn thiện một sản phẩm công nghệ có khả năng trình bày trong showcase hoặc cuộc thi.",
+      "overview": "Thời lượng: 12 buổi"
+    },
+    {
+      "code": "CANVA-CB",
+      "name": "Canva Cơ bản",
+      "program": "Thiết kế số & 3D",
+      "level": "basic",
+      "gradeFrom": 4,
+      "gradeTo": 4,
+      "audience": "Học sinh lớp 4",
+      "description": "Làm quen với thiết kế số, bố cục, màu sắc và tạo sản phẩm truyền thông đơn giản.",
+      "objectives": "Học sinh tạo được poster hoặc bài trình bày đẹp, rõ nội dung.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "CANVA-NC",
+      "name": "Canva Nâng cao",
+      "program": "Thiết kế số & 3D",
+      "level": "advanced",
+      "gradeFrom": 5,
+      "gradeTo": 5,
+      "previous": "CANVA-CB",
+      "audience": "Học sinh lớp 5",
+      "description": "Phát triển khả năng thiết kế, kể chuyện bằng hình ảnh và trình bày ý tưởng sáng tạo.",
+      "objectives": "Học sinh tạo được bộ sản phẩm thiết kế số có tính thẩm mỹ và thông điệp rõ ràng.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "3D-CB",
+      "name": "Thiết kế 3D Cơ bản",
+      "program": "Thiết kế số & 3D",
+      "level": "basic",
+      "gradeFrom": 4,
+      "gradeTo": 6,
+      "audience": "Học sinh lớp 4, 5, 6",
+      "description": "Làm quen với tư duy không gian, mô hình 3D và thiết kế sản phẩm đơn giản.",
+      "objectives": "Học sinh tạo được mô hình 3D cơ bản theo chủ đề.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "3D-PROTO",
+      "name": "Thiết kế 3D & Prototype",
+      "program": "Thiết kế số & 3D",
+      "level": "intermediate",
+      "gradeFrom": 6,
+      "gradeTo": 7,
+      "audience": "Học sinh lớp 6, 7",
+      "description": "Thiết kế mô hình sản phẩm, phát triển ý tưởng và trình bày nguyên mẫu.",
+      "objectives": "Học sinh hoàn thành một mô hình prototype 3D có ý tưởng ứng dụng.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "3D-PRINT",
+      "name": "Thiết kế 3D ứng dụng - 3D Printing",
+      "program": "Thiết kế số & 3D",
+      "level": "advanced",
+      "gradeFrom": 8,
+      "gradeTo": 8,
+      "audience": "Học sinh lớp 8",
+      "description": "Thiết kế sản phẩm 3D có khả năng ứng dụng và làm quen với quy trình in 3D.",
+      "objectives": "Học sinh thiết kế được mô hình 3D có thể phục vụ in 3D hoặc trình bày ý tưởng sản phẩm.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "3D-IOT",
+      "name": "Thiết kế 3D cho Robotics & IoT - 3D Printing",
+      "program": "Thiết kế số & 3D",
+      "level": "advanced",
+      "gradeFrom": 9,
+      "gradeTo": 9,
+      "audience": "Học sinh lớp 9",
+      "description": "Ứng dụng thiết kế 3D vào robotics, IoT và sản phẩm công nghệ tích hợp.",
+      "objectives": "Học sinh tạo được mô hình 3D phục vụ dự án robotics hoặc IoT.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "AI-6",
+      "name": "AI for School Learning 6",
+      "program": "AI ứng dụng",
+      "level": "basic",
+      "gradeFrom": 6,
+      "gradeTo": 6,
+      "audience": "Học sinh lớp 6",
+      "description": "Hiểu AI là gì và biết sử dụng AI hỗ trợ học tập một cách an toàn, đúng mục đích.",
+      "objectives": "Học sinh biết dùng AI như một công cụ học tập, không phụ thuộc hoặc sao chép máy móc.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "AI-7",
+      "name": "AI for School Learning 7",
+      "program": "AI ứng dụng",
+      "level": "intermediate",
+      "gradeFrom": 7,
+      "gradeTo": 7,
+      "audience": "Học sinh lớp 7",
+      "description": "Sử dụng AI để học tập, sáng tạo nội dung và giải quyết vấn đề ở mức sâu hơn.",
+      "objectives": "Học sinh biết dùng AI để hỗ trợ tư duy, học tập và tạo sản phẩm số có kiểm soát.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "TECH4CHANGES",
+      "name": "TECH4CHANGES",
+      "program": "AI ứng dụng",
+      "level": "advanced",
+      "gradeFrom": 9,
+      "gradeTo": 9,
+      "audience": "Học sinh lớp 9",
+      "description": "Ứng dụng công nghệ và AI để nhận diện vấn đề, đề xuất giải pháp và tạo sản phẩm có tác động tích cực.",
+      "objectives": "Học sinh hoàn thành một dự án công nghệ hướng đến giải quyết vấn đề thực tế.",
+      "overview": "Thời lượng: 20 buổi"
+    },
+    {
+      "code": "WEBAPP-CB",
+      "name": "Web App Cơ bản",
+      "program": "Ứng dụng số",
+      "level": "basic",
+      "gradeFrom": 9,
+      "gradeTo": 9,
+      "audience": "Học sinh lớp 9",
+      "description": "Làm quen với tư duy xây dựng ứng dụng web đơn giản và hiểu cách một sản phẩm số hoạt động.",
+      "objectives": "Học sinh tạo được một sản phẩm web/app đơn giản để trình bày ý tưởng cá nhân hoặc học tập.",
+      "overview": "Thời lượng: Theo chương trình triển khai"
+    }
+  ]
+}

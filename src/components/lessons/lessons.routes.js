@@ -10,7 +10,15 @@ const createBody = z.object({
   isActive: z.boolean().optional(),
   completeOnView: z.boolean().optional(),
 });
-const updateBody = createBody.partial();
+const updateBody = createBody.partial().extend({
+  quizQuestionCount: z
+    .number()
+    .int('Số câu phải là số nguyên.')
+    .min(1, 'Số câu từ 1 đến 1000.')
+    .max(1000, 'Số câu từ 1 đến 1000.')
+    .nullable()
+    .optional(),
+});
 const orderBody = z.object({ lessonIds: z.array(fields.id).max(1000) });
 
 export const lessonsRoutes = createRouter();
@@ -19,7 +27,8 @@ const adminOnly = requireRole('admin');
 lessonsRoutes.get(
   '/courses/:id/lessons',
   handle(async (req, res) => {
-    res.json({ data: await lessons.listLessons(req.user, req.params.id) });
+    const { classId } = parse(z.object({ classId: fields.id.optional() }), req.query);
+    res.json({ data: await lessons.listLessons(req.user, req.params.id, classId) });
   }),
 );
 
@@ -55,10 +64,11 @@ lessonsRoutes.patch(
   }),
 );
 
-lessonsRoutes.post(
-  '/lessons/:id/open',
-  requireRole('teacher'),
+lessonsRoutes.delete(
+  '/lessons/:id',
+  adminOnly,
   handle(async (req, res) => {
-    res.json({ data: await lessons.openLesson(req.user, req.params.id) });
+    await lessons.deleteLesson(req.params.id);
+    res.status(204).end();
   }),
 );

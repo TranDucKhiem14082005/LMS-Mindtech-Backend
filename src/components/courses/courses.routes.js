@@ -3,17 +3,22 @@ import { getAccessibleCourse, requireRole } from '../../libraries/access-policy.
 import { createRouter, fields, handle, listQuery, parse, sendPage } from '../../libraries/http.js';
 import { sendObject } from '../files/downloads.js';
 import { receiveFile } from '../files/uploads.js';
-import { listCategories } from './courses.repository.js';
+import { COURSE_SORTS } from './course-order.js';
 import * as courses from './courses.service.js';
 
 const status = z.enum(['draft', 'active', 'inactive']);
+const grade = z.number().int('Lớp phải là số nguyên.').min(1, 'Lớp từ 1 đến 12.').max(12, 'Lớp từ 1 đến 12.').nullable();
 const createBody = z.object({
   code: z
     .string()
     .trim()
     .regex(/^[A-Za-z0-9._-]{1,50}$/, 'Mã khóa học dài 1-50 ký tự, chỉ gồm chữ không dấu, số, dấu chấm, _ và -.'),
   name: fields.name(200),
-  category: fields.optionalText(100).optional(),
+  programId: fields.id.nullable().optional(),
+  level: z.enum(['basic', 'intermediate', 'advanced']).nullable().optional(),
+  gradeFrom: grade.optional(),
+  gradeTo: grade.optional(),
+  previousId: fields.id.nullable().optional(),
   description: fields.text(20_000).optional(),
   objectives: fields.text(20_000).optional(),
   audience: fields.text(20_000).optional(),
@@ -23,7 +28,10 @@ const createBody = z.object({
   isPublic: z.boolean().optional(),
 });
 const updateBody = createBody.partial();
-const listParams = listQuery({ status: status.optional(), category: z.string().trim().max(100).optional() });
+const listParams = listQuery(
+  { status: status.optional(), programId: fields.id.optional(), grade: z.coerce.number().int().min(1).max(12).optional() },
+  COURSE_SORTS,
+);
 
 export const coursesRoutes = createRouter();
 const adminOnly = requireRole('admin');
@@ -33,14 +41,6 @@ coursesRoutes.get(
   handle(async (req, res) => {
     const query = parse(listParams, req.query);
     sendPage(res, query, await courses.listCourses(req.user, query));
-  }),
-);
-
-coursesRoutes.get(
-  '/courses/categories',
-  adminOnly,
-  handle(async (req, res) => {
-    res.json({ data: await listCategories() });
   }),
 );
 
@@ -64,6 +64,24 @@ coursesRoutes.patch(
   adminOnly,
   handle(async (req, res) => {
     res.json({ data: await courses.updateCourse(req.user, req.params.id, parse(updateBody, req.body)) });
+  }),
+);
+
+coursesRoutes.delete(
+  '/courses/:id',
+  adminOnly,
+  handle(async (req, res) => {
+    await courses.deleteCourse(req.params.id);
+    res.status(204).end();
+  }),
+);
+
+coursesRoutes.delete(
+  '/courses/:id/thumbnail',
+  adminOnly,
+  handle(async (req, res) => {
+    await courses.setThumbnail(req.user, req.params.id, null);
+    res.status(204).end();
   }),
 );
 

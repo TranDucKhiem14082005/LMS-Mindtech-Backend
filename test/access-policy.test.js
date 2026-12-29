@@ -9,6 +9,7 @@ import {
   enroll,
   guest,
   opened,
+  openPath,
   prisma,
   resetDatabaseHooks,
 } from './helpers/api.js';
@@ -118,7 +119,6 @@ describe('API quản trị', () => {
     ['patch', '/users/:id', {}],
     ['post', '/users/:id/reset-password', {}],
     ['put', '/users/:id/avatar', {}],
-    ['get', '/courses/categories'],
     ['post', '/courses', {}],
     ['patch', '/courses/:id', {}],
     ['put', '/courses/:id/thumbnail', {}],
@@ -133,11 +133,21 @@ describe('API quản trị', () => {
     ['get', '/enrollments'],
     ['post', '/enrollments', {}],
     ['patch', '/enrollments/:id', {}],
-    ['get', '/lessons/:id/questions'],
-    ['post', '/lessons/:id/questions', {}],
-    ['put', '/lessons/:id/questions/order', {}],
-    ['patch', '/questions/:id', {}],
-    ['delete', '/questions/:id'],
+    ['patch', `/courses/:id/teachers/${MISSING_ID}`, {}],
+    ['post', '/courses/:id/classes', {}],
+    ['patch', '/classes/:id', {}],
+    ['delete', '/classes/:id'],
+    ['post', `/classes/:id/lessons/${MISSING_ID}/close`],
+    ['post', '/enrollments/:id/transfer', {}],
+    ['get', '/programs'],
+    ['post', '/programs', {}],
+    ['patch', '/programs/:id', {}],
+    ['delete', '/programs/:id'],
+    ['put', '/programs/order', {}],
+    ['put', '/programs/:id/courses/order', {}],
+    ['get', '/courses/:id/students/export'],
+    ['get', '/courses/:id/lesson-stats/export'],
+    ['get', '/audit-logs'],
   ];
 
   it.each(ADMIN_ENDPOINTS)('%s %s chỉ dành cho admin', async (method, path, body) => {
@@ -148,11 +158,38 @@ describe('API quản trị', () => {
     expect((await guest[method](target, body)).status).toBe(401);
   });
 
+  it('API soạn câu hỏi: giáo viên chưa có quyền và học sinh bị từ chối', async () => {
+    const { lessons } = world.courses.active;
+    const { id } = await prisma.question.findFirst({ where: { lessonId: lessons.open.id } });
+    const endpoints = [
+      ['get', `/lessons/${lessons.open.id}/questions`],
+      ['post', `/lessons/${lessons.open.id}/questions`, { type: 'short_answer', prompt: 'x', points: 1, options: [{ content: 'a' }] }],
+      ['put', `/lessons/${lessons.open.id}/questions/order`, { questionIds: [id] }],
+      ['patch', `/questions/${id}`, { points: 5 }],
+      ['delete', `/questions/${id}`],
+      ['put', `/questions/${id}/image`, {}],
+      ['delete', `/questions/${id}/image`],
+    ];
+    for (const [method, path, body] of endpoints) {
+      for (const user of [world.assigned, world.unassigned, world.students.get('granted')]) {
+        expectCode(await user.api[method](path, body), 'FORBIDDEN');
+      }
+      expect((await guest[method](path, body)).status).toBe(401);
+    }
+    expect(await prisma.question.findUnique({ where: { id } })).toMatchObject({ points: 1 });
+  });
+
   it('các API theo vai trò khác từ chối đúng người', async () => {
     const { course, lessons } = world.courses.active;
     const student = world.students.get('granted');
-    expectCode(await world.admin.api.post(`/lessons/${lessons.closed.id}/open`), 'FORBIDDEN');
-    expectCode(await student.api.post(`/lessons/${lessons.closed.id}/open`), 'FORBIDDEN');
+    expectCode(await world.admin.api.post(openPath(lessons.closed)), 'FORBIDDEN');
+    expectCode(await student.api.post(openPath(lessons.closed)), 'FORBIDDEN');
+    expectCode(await world.unassigned.api.post(openPath(lessons.closed)), 'FORBIDDEN');
+    for (const path of [`/courses/${course.id}/classes`, `/classes/${course.id}`]) {
+      for (const user of [world.admin, world.assigned]) expectCode(await user.api.get(path));
+      for (const user of [world.unassigned, world.revoked, student]) expectCode(await user.api.get(path), 'FORBIDDEN');
+      expect((await guest.get(path)).status).toBe(401);
+    }
     expectCode(await world.assigned.api.post(`/lessons/${lessons.open.id}/attempts`, { answers: [] }), 'FORBIDDEN');
     expectCode(await student.api.get(`/courses/${course.id}/students`), 'FORBIDDEN');
     expectCode(await student.api.get(`/courses/${course.id}/lesson-stats`), 'FORBIDDEN');
@@ -165,7 +202,7 @@ describe('API quản trị', () => {
 
   it('id sai định dạng hoặc không tồn tại trả 404', async () => {
     for (const id of ['abc', '1', MISSING_ID, "'; DROP TABLE users;--"]) {
-      for (const path of ['courses', 'lessons', 'users', 'attempts']) {
+      for (const path of ['courses', 'lessons', 'classes', 'users', 'attempts']) {
         expect((await world.admin.api.get(`/${path}/${encodeURIComponent(id)}`)).status).toBe(404);
       }
     }

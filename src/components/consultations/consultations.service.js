@@ -37,7 +37,24 @@ export async function listRequests(query) {
   return { items: items.map(toRequest), total };
 }
 
+async function assertCourseExists(courseId) {
+  if (courseId && !(await prisma.course.count({ where: { id: courseId } }))) {
+    throw invalidField('courseId', 'Không tìm thấy khóa học.');
+  }
+}
+
+export async function createRequest(data) {
+  await assertCourseExists(data.courseId);
+  return toRequest(await prisma.consultationRequest.create({ data, include }));
+}
+
+export async function deleteRequest(id) {
+  const { count } = await prisma.consultationRequest.deleteMany({ where: { id } });
+  if (!count) throw notFound('Không tìm thấy đăng ký học thử.');
+}
+
 export async function updateRequest(id, data) {
+  await assertCourseExists(data.courseId);
   const { count } = await prisma.consultationRequest.updateMany({ where: { id }, data });
   if (!count) throw notFound('Không tìm thấy đăng ký học thử.');
   return toRequest(await prisma.consultationRequest.findUnique({ where: { id }, include }));

@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
-  answersFor, assign, createCourse, createLesson, createQuestion, createUser, enroll, opened, prisma, resetDatabaseHooks,
+  answersFor, assign, createClass, createCourse, createLesson, createQuestion, createUser, enroll, opened, prisma, resetDatabaseHooks,
 } from './helpers/api.js';
 
 resetDatabaseHooks();
@@ -110,8 +110,48 @@ describe('tiến trình', () => {
     const { data } = (await world.teacher.api.get(`/courses/${world.course.id}/lesson-stats`)).body;
     expect(data.studentCount).toBe(3);
     expect(
-      data.lessons.map((item) => [item.position, item.isOpen, item.hasQuiz, item.completedCount, item.attemptedCount, item.averageBestPercent]),
-    ).toEqual([[1, true, true, 2, 2, 75], [2, true, true, 1, 1, 0], [3, false, false, 0, 0, null]]);
+      data.lessons.map((item) => [item.position, item.openClassCount, item.hasQuiz, item.completedCount, item.attemptedCount, item.averageBestPercent]),
+    ).toEqual([[1, 1, true, 2, 2, 75], [2, 1, true, 1, 1, 0], [3, 0, false, 0, 0, null]]);
+  });
+});
+
+describe('xuất CSV', () => {
+  const lines = (res) => res.text.replace('\uFEFF', '').trimEnd().split('\r\n');
+
+  it('học sinh: đủ mọi trang, theo bộ lọc, mở được bằng Excel', async () => {
+    const get = (query = {}) => world.admin.api.get(`/courses/${world.course.id}/students/export`).query(query);
+    const res = await get({ pageSize: 1 });
+    expect(res.headers['content-type']).toBe('text/csv; charset=utf-8');
+    expect(res.headers['content-disposition']).toMatch(/^attachment; filename="?tien-trinh-MAIN\.csv"?$/);
+    expect(res.text.startsWith('\uFEFFHọ và tên,Email,')).toBe(true);
+    expect(lines(res).slice(1)).toEqual([
+      `An,,${world.An.username},Lớp mặc định,Đang có quyền,3,2,2,67,50`,
+      `Bình,,${world.Bình.username},Lớp mặc định,Đang có quyền,3,2,1,33,50`,
+      `Chi,,${world.Chi.username},Lớp mặc định,Đang có quyền,3,2,0,0,`,
+    ]);
+    expect(lines(await get({ q: 'bình' }))).toHaveLength(2);
+    expect(lines(await get({ progress: 'not_started' }))[1]).toMatch(/^Chi,/);
+    expect(lines(await get({ includeRevoked: 'true', sort: '-name' }))[1]).toMatch(/^Dũng,.*Đã thu hồi/);
+    expect((await get({ progress: 'sai' })).status).toBe(400);
+  });
+
+  it('bài học; giáo viên không xuất được', async () => {
+    const path = `/courses/${world.course.id}/lesson-stats/export`;
+    expect(lines(await world.admin.api.get(path)).slice(1)).toEqual([
+      '1,Bài 1,1,Có,3,2,2,75', '2,Bài 2,1,Có,3,1,1,0', '3,Bài 3,0,Không,3,0,0,',
+    ]);
+    for (const user of [world.teacher, world.An]) expect((await user.api.get(path)).status).toBe(403);
+  });
+
+  it('vô hiệu công thức và bọc ký tự đặc biệt', async () => {
+    const course = await createCourse({ status: 'draft' });
+    const titles = ['=1+1', '+1', '-1', '@SUM(A1)', '\tx', 'a "b", c', '=HYPERLINK("x")'];
+    for (const [index, title] of titles.entries()) await createLesson(course, index + 1, { title });
+    const res = await world.admin.api.get(`/courses/${course.id}/lesson-stats/export`);
+    await world.admin.api.delete(`/courses/${course.id}`);
+    expect(lines(res).slice(1).map((line) => /^\d+,(.*),0,Không,/.exec(line)[1])).toEqual([
+      "'=1+1", "'+1", "'-1", "'@SUM(A1)", "'\tx", '"a ""b"", c"', `"'=HYPERLINK(""x"")"`,
+    ]);
   });
 });
 
@@ -119,31 +159,39 @@ describe('dashboard', () => {
   it('admin', async () => {
     const { data } = (await world.admin.api.get('/dashboard')).body;
     expect(data).toEqual({
-      role: 'admin', studentCount: 4, teacherCount: 2, courseCount: 2, activeCourseCount: 2, grantedCount: 3,
-      averageCompletionPercent: 33,
+      role: 'admin', studentCount: 4, teacherCount: 2, courseCount: 2, activeCourseCount: 2, activeClassCount: 2,
+      grantedCount: 3, averageCompletionPercent: 33,
+      todo: { pendingEnrollments: 0, confirmedEnrollments: 0, unassignedStudents: 0, newConsultations: 0, classesWithoutTeacher: 0 },
       courses: [
-        { id: world.course.id, code: 'MAIN', name: 'Khóa chính', studentCount: 3, averageCompletionPercent: 33 },
-        { id: world.other.id, code: world.other.code, name: 'Khóa khác', studentCount: 0, averageCompletionPercent: 0 },
+        { id: world.course.id, code: 'MAIN', name: 'Khóa chính', studentCount: 3, activeClassCount: 1, averageCompletionPercent: 33 },
       ],
     });
   });
 
-  it('giáo viên chỉ thấy khóa của mình', async () => {
+  it('giáo viên chỉ thấy lớp mình dạy và khóa chưa được giao lớp', async () => {
+    const waiting = await createCourse({ name: 'Khóa chờ lớp', status: 'draft' });
+    await prisma.courseTeacher.create({ data: { courseId: waiting.id, teacherId: world.teacher.id } });
+    await createClass(waiting);
+    const { id, fullName, email, username } = world.teacher;
     const { data } = (await world.teacher.api.get('/dashboard')).body;
     expect(data).toEqual({
       role: 'teacher',
-      courses: [
+      classes: [
         {
-          id: world.course.id, code: 'MAIN', name: 'Khóa chính', studentCount: 3, totalLessons: 3, openedLessons: 2,
-          averageCompletionPercent: 33, averageBestPercent: 50,
+          id: world.course.id, name: 'Lớp mặc định', status: 'active', startDate: null, endDate: null, note: '',
+          course: { id: world.course.id, code: 'MAIN', name: 'Khóa chính', status: 'active' },
+          teachers: [{ id, fullName, email, username }], studentCount: 3, lessonCount: 3, openedLessonCount: 2,
+          averageCompletionPercent: 33, averageBestPercent: 50, createdAt: expect.any(String),
         },
       ],
+      coursesWithoutClass: [{ id: waiting.id, code: waiting.code, name: 'Khóa chờ lớp' }],
     });
   });
 
   it('học sinh', async () => {
     const an = (await world.An.api.get('/dashboard')).body.data;
     expect(an.courses).toHaveLength(1);
+    expect(an.courses[0].class).toEqual({ name: 'Lớp mặc định', status: 'active', teachers: [world.teacher.fullName] });
     expect(an.courses[0]).toMatchObject({ openLessons: [], lockedLessonCount: 1, progress: { completionPercent: 67 }, hasThumbnail: false });
     expect(an.recentAttempts.map((item) => [item.lessonTitle, item.score, item.maxScore])).toEqual([['Bài 2', 0, 1], ['Bài 1', 1, 2], ['Bài 1', 2, 2]]);
     const binh = (await world.Bình.api.get('/dashboard')).body.data;

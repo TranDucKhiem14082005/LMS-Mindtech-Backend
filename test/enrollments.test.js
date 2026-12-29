@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
-  MISSING_ID, answersFor, assign, createCourse, createLesson, createQuestion, createUser, enroll, opened, prisma, resetDatabaseHooks,
+  MISSING_ID, answersFor, assign, createCourse, createLesson, createQuestion, createUser, enroll, isOpened, opened, openPath, prisma, resetDatabaseHooks,
 } from './helpers/api.js';
 
 resetDatabaseHooks();
@@ -19,6 +19,7 @@ describe('phân công giáo viên', () => {
     expect(res.body.data).toEqual({
       teacher: { id: teacher.id, fullName: teacher.fullName, email: null, username: teacher.username },
       grantedAt: expect.any(String),
+      canManageQuestions: false,
     });
     expect((await admin.api.get(path)).body.data).toEqual([res.body.data]);
     expect((await teacher.api.get(`/courses/${course.id}`)).status).toBe(200);
@@ -93,7 +94,7 @@ describe('đăng ký', () => {
     expect((await post({ studentId: teacher.id, courseId: course.id })).status).toBe(400);
     expect((await post({ studentId: MISSING_ID, courseId: course.id })).status).toBe(404);
     expect((await post({ studentId: student.id, courseId: MISSING_ID })).status).toBe(404);
-    expect((await post({ studentId: 'abc' })).body.error.details.map((item) => item.field)).toEqual(['studentId', 'courseId']);
+    expect((await post({ studentId: 'abc' })).body.error.details.map((item) => item.field)).toEqual(['courseId', 'studentId']);
   });
 
   it('thu hồi rồi cấp lại vẫn còn tiến trình cũ', async () => {
@@ -146,13 +147,13 @@ describe('mở bài', () => {
     const path = `/lessons/${first.id}`;
 
     expect((await early.api.get(path)).body.error.code).toBe('LESSON_NOT_OPEN');
-    expect((await outsider.api.post(`${path}/open`)).status).toBe(403);
-    const res = await teacher.api.post(`${path}/open`);
+    expect((await outsider.api.post(openPath(first))).status).toBe(403);
+    const res = await teacher.api.post(openPath(first));
     expect([res.status, res.body.data.isOpen, res.body.data.openedBy.id]).toEqual([200, true, teacher.id]);
     expect(Date.now() - new Date(res.body.data.openedAt)).toBeLessThan(5000);
     expect((await early.api.get(path)).status).toBe(200);
 
-    const again = await colleague.api.post(`${path}/open`);
+    const again = await colleague.api.post(openPath(first));
     expect([again.status, again.body.data]).toEqual([200, res.body.data]);
     expect((await late.api.get(path)).status).toBe(403);
     await enroll(course, late);
@@ -165,7 +166,7 @@ describe('mở bài', () => {
     const lesson = await createLesson(course, 1);
     const teachers = [await createUser('teacher'), await createUser('teacher')];
     for (const teacher of teachers) await assign(course, teacher);
-    const results = await Promise.all([...teachers, ...teachers].map((teacher) => teacher.api.post(`/lessons/${lesson.id}/open`)));
+    const results = await Promise.all([...teachers, ...teachers].map((teacher) => teacher.api.post(openPath(lesson))));
     expect(new Set(results.map((res) => `${res.status}|${res.body.data.openedAt}|${res.body.data.openedBy.id}`)).size).toBe(1);
   });
 
@@ -174,7 +175,7 @@ describe('mở bài', () => {
     const lesson = await createLesson(course, 1, { isActive: false });
     const teacher = await createUser('teacher');
     await assign(course, teacher);
-    expect((await teacher.api.post(`/lessons/${lesson.id}/open`)).status).toBe(403);
-    expect((await prisma.lesson.findUnique({ where: { id: lesson.id } })).openedAt).toBeNull();
+    expect((await teacher.api.post(openPath(lesson))).status).toBe(403);
+    expect(await isOpened(lesson)).toBe(false);
   });
 });

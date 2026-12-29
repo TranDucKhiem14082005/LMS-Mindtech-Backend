@@ -16,7 +16,7 @@ describe('đăng nhập', () => {
       const res = await attempt(identifier);
       expect(res.status).toBe(200);
       expect(Object.keys(res.body.data).sort()).toEqual(
-        ['createdAt', 'email', 'fullName', 'hasAvatar', 'id', 'phone', 'role', 'status', 'updatedAt', 'username'].sort(),
+        ['createdAt', 'email', 'fullName', 'hasAvatar', 'id', 'phone', 'role', 'settings', 'status', 'updatedAt', 'username'].sort(),
       );
       const [cookie] = res.headers['set-cookie'];
       expect(cookie).toMatch(/^__Host-sid=[\w-]{43}; /);
