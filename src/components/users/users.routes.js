@@ -12,7 +12,7 @@ const role = z.enum(['admin', 'teacher', 'student']);
 const status = z.enum(['active', 'locked']);
 const emptyToNull = (value) => (typeof value === 'string' && value.trim() === '' ? null : value);
 
-const profile = {
+export const profileFields = {
   fullName: fields.name(120),
   email: z
     .preprocess(emptyToNull, z.string().trim().toLowerCase().max(254).pipe(z.email('Email không hợp lệ.')).nullable())
@@ -39,8 +39,8 @@ const profile = {
     )
     .optional(),
 };
-const createBody = z.object({ ...profile, password: passwordSchema, role });
-const updateBody = z.object({ ...profile, role, status }).partial();
+const createBody = z.object({ ...profileFields, password: passwordSchema, role });
+const updateBody = z.object({ ...profileFields, role, status }).partial();
 const listParams = listQuery({ role: role.optional(), status: status.optional() });
 
 export const usersRoutes = createRouter();
@@ -79,6 +79,15 @@ usersRoutes.patch(
   }),
 );
 
+usersRoutes.delete(
+  '/users/:id',
+  adminOnly,
+  handle(async (req, res) => {
+    await users.deleteUser(req.user, req.params.id);
+    res.status(204).end();
+  }),
+);
+
 usersRoutes.post(
   '/users/:id/reset-password',
   adminOnly,
@@ -97,6 +106,15 @@ usersRoutes.put(
       users.setAvatar(req.params.id, file.key),
     );
     res.json({ data: user });
+  }),
+);
+
+usersRoutes.delete(
+  '/users/:id/avatar',
+  adminOnly,
+  handle(async (req, res) => {
+    await users.removeAvatar(req.params.id);
+    res.status(204).end();
   }),
 );
 

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { requireRole } from '../../libraries/access-policy.js';
 import { createRouter, fields, handle, listQuery, parse, sendPage } from '../../libraries/http.js';
-import { changeStatus, createEnrollment, listEnrollments } from './enrollments.service.js';
+import { changeStatus, createEnrollment, deleteEnrollment, listEnrollments } from './enrollments.service.js';
 
 const status = z.enum(['pending', 'confirmed', 'granted', 'rejected', 'cancelled', 'revoked']);
 const listParams = listQuery(
@@ -27,6 +27,15 @@ enrollmentsRoutes.post(
   handle(async (req, res) => {
     const body = parse(z.object({ studentId: fields.id, courseId: fields.id }), req.body);
     res.status(201).json({ data: await createEnrollment(body) });
+  }),
+);
+
+enrollmentsRoutes.delete(
+  '/enrollments/:id',
+  adminOnly,
+  handle(async (req, res) => {
+    await deleteEnrollment(req.params.id);
+    res.status(204).end();
   }),
 );
 

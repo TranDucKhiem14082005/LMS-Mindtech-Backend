@@ -58,6 +58,15 @@ enum AssetType {
   @@map("asset_type")
 }
 
+enum NotificationType {
+  course_granted
+  lesson_opened
+  lesson_completed
+  content_added
+
+  @@map("notification_type")
+}
+
 enum QuestionType {
   single_choice
   true_false
@@ -75,17 +84,20 @@ model User {
   status       UserStatus @default(active)
   phone        String?
   avatarKey    String?    @map("avatar_key")
+  settings     Json       @default("{}")
   createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt    DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  sessions           Session[]
-  openedLessons      Lesson[]
-  courseAssignments  CourseTeacher[]  @relation("course_teacher")
-  grantedAssignments CourseTeacher[]  @relation("course_teacher_granter")
-  enrollments        Enrollment[]     @relation("enrollment_student")
-  grantedEnrollments Enrollment[]     @relation("enrollment_granter")
-  quizAttempts       QuizAttempt[]
-  lessonProgress     LessonProgress[]
+  sessions            Session[]
+  openedLessons       Lesson[]
+  courseAssignments   CourseTeacher[]  @relation("course_teacher")
+  grantedAssignments  CourseTeacher[]  @relation("course_teacher_granter")
+  enrollments         Enrollment[]     @relation("enrollment_student")
+  grantedEnrollments  Enrollment[]     @relation("enrollment_granter")
+  quizAttempts        QuizAttempt[]
+  lessonProgress      LessonProgress[]
+  notifications       Notification[]   @relation("notification_user")
+  causedNotifications Notification[]   @relation("notification_actor")
 
   @@index([role, status], map: "idx_users_role_status")
   @@map("users")
@@ -126,6 +138,7 @@ model Course {
   teachers      CourseTeacher[]
   enrollments   Enrollment[]
   consultations ConsultationRequest[]
+  notifications Notification[]
 
   @@index([status, isPublic], map: "idx_courses_status_is_public")
   @@map("courses")
@@ -145,12 +158,13 @@ model Lesson {
   createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt      DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  course    Course           @relation(fields: [courseId], references: [id], onDelete: Restrict, map: "fk_lessons_courses")
-  openedBy  User?            @relation(fields: [openedById], references: [id], onDelete: Restrict, map: "fk_lessons_users")
-  assets    LessonAsset[]
-  questions Question[]
-  attempts  QuizAttempt[]
-  progress  LessonProgress[]
+  course        Course           @relation(fields: [courseId], references: [id], onDelete: Restrict, map: "fk_lessons_courses")
+  openedBy      User?            @relation(fields: [openedById], references: [id], onDelete: Restrict, map: "fk_lessons_users")
+  assets        LessonAsset[]
+  questions     Question[]
+  attempts      QuizAttempt[]
+  progress      LessonProgress[]
+  notifications Notification[]
 
   @@unique([courseId, position], map: "uniq_lessons_course_id_position")
   @@index([openedById], map: "idx_lessons_opened_by")
@@ -166,6 +180,7 @@ model LessonAsset {
   name        String
   mime        String?
   size        Int?
+  position    Int
   createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
 
   lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade, map: "fk_lesson_assets_lessons")
@@ -293,6 +308,28 @@ model LessonProgress {
   @@unique([lessonId, userId], map: "uniq_lesson_progress_lesson_id_user_id")
   @@index([userId], map: "idx_lesson_progress_user_id")
   @@map("lesson_progress")
+}
+
+model Notification {
+  id        String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  courseId  String           @map("course_id") @db.Uuid
+  lessonId  String?          @map("lesson_id") @db.Uuid
+  actorId   String?          @map("actor_id") @db.Uuid
+  readAt    DateTime?        @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user   User    @relation("notification_user", fields: [userId], references: [id], onDelete: Cascade, map: "fk_notifications_users")
+  course Course  @relation(fields: [courseId], references: [id], onDelete: Cascade, map: "fk_notifications_courses")
+  lesson Lesson? @relation(fields: [lessonId], references: [id], onDelete: Cascade, map: "fk_notifications_lessons")
+  actor  User?   @relation("notification_actor", fields: [actorId], references: [id], onDelete: Cascade, map: "fk_notifications_users_actor")
+
+  @@index([userId, createdAt], map: "idx_notifications_user_id_created_at")
+  @@index([courseId], map: "idx_notifications_course_id")
+  @@index([lessonId], map: "idx_notifications_lesson_id")
+  @@index([actorId], map: "idx_notifications_actor_id")
+  @@map("notifications")
 }
 
 model ConsultationRequest {

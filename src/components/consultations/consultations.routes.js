@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { requireRole } from '../../libraries/access-policy.js';
 import { createRouter, fields, handle, listQuery, parse, sendPage } from '../../libraries/http.js';
-import { listRequests, submitRequest, updateRequest } from './consultations.service.js';
+import { createRequest, deleteRequest, listRequests, submitRequest, updateRequest } from './consultations.service.js';
 
 const blankToNull = (value) => (typeof value === 'string' && value.trim() === '' ? null : value);
 
@@ -15,7 +15,8 @@ const submitBody = z.object({
 });
 const status = z.enum(['new', 'contacted', 'closed']);
 const listParams = listQuery({ status: status.optional() }, { sorts: ['createdAt', '-createdAt'] });
-const updateBody = z.object({ status: status.optional(), note: fields.text(2000).optional() });
+const createBody = submitBody.extend({ status: status.optional(), note: fields.text(2000).optional() });
+const updateBody = createBody.partial();
 
 export const publicConsultationsRoutes = createRouter();
 export const consultationsRoutes = createRouter();
@@ -36,6 +37,23 @@ consultationsRoutes.get(
   handle(async (req, res) => {
     const query = parse(listParams, req.query);
     sendPage(res, query, await listRequests(query));
+  }),
+);
+
+consultationsRoutes.post(
+  '/consultation-requests',
+  adminOnly,
+  handle(async (req, res) => {
+    res.status(201).json({ data: await createRequest(parse(createBody, req.body)) });
+  }),
+);
+
+consultationsRoutes.delete(
+  '/consultation-requests/:id',
+  adminOnly,
+  handle(async (req, res) => {
+    await deleteRequest(req.params.id);
+    res.status(204).end();
   }),
 );
 

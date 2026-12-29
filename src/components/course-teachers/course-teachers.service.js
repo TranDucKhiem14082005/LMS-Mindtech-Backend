@@ -1,6 +1,7 @@
 import { getAccessibleCourse } from '../../libraries/access-policy.js';
 import { conflict, invalidField, notFound } from '../../libraries/errors.js';
 import { prisma } from '../../libraries/prisma.js';
+import { notifyTeacherAssigned } from '../notifications/notifications.repository.js';
 import { toPerson } from '../users/users.dto.js';
 
 const toAssignment = ({ teacher, grantedAt }) => ({ teacher: toPerson(teacher), grantedAt });
@@ -23,9 +24,13 @@ export async function assignTeacher(user, courseId, teacherId) {
     throw invalidField('teacherId', 'Người được phân công phải là giáo viên đang hoạt động.');
   }
   try {
-    const assignment = await prisma.courseTeacher.create({
-      data: { courseId, teacherId, grantedById: user.id },
-      include: { teacher: true },
+    const assignment = await prisma.$transaction(async (tx) => {
+      const created = await tx.courseTeacher.create({
+        data: { courseId, teacherId, grantedById: user.id },
+        include: { teacher: true },
+      });
+      await notifyTeacherAssigned(tx, { courseId, teacherId });
+      return created;
     });
     return toAssignment(assignment);
   } catch (error) {

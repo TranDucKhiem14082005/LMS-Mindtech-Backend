@@ -67,6 +67,24 @@ coursesRoutes.patch(
   }),
 );
 
+coursesRoutes.delete(
+  '/courses/:id',
+  adminOnly,
+  handle(async (req, res) => {
+    await courses.deleteCourse(req.params.id);
+    res.status(204).end();
+  }),
+);
+
+coursesRoutes.delete(
+  '/courses/:id/thumbnail',
+  adminOnly,
+  handle(async (req, res) => {
+    await courses.setThumbnail(req.user, req.params.id, null);
+    res.status(204).end();
+  }),
+);
+
 coursesRoutes.put(
   '/courses/:id/thumbnail',
   adminOnly,

@@ -20,7 +20,7 @@ export async function createSession(userId, db = prisma) {
   return token;
 }
 
-export async function findActiveUser(token) {
+export async function findActiveUser(token, { touch = true } = {}) {
   const session = await prisma.session.findUnique({
     where: { tokenHash: hashToken(token) },
     include: { user: true },
@@ -33,7 +33,7 @@ export async function findActiveUser(token) {
     await prisma.session.deleteMany({ where: { id: session.id } });
     return null;
   }
-  if (idleMs >= TOUCH_INTERVAL_MS) {
+  if (touch && idleMs >= TOUCH_INTERVAL_MS) {
     await prisma.session.updateMany({ where: { id: session.id }, data: { lastSeenAt: new Date(now) } });
   }
   return session.user;
@@ -42,6 +42,9 @@ export async function findActiveUser(token) {
 export const deleteSession = (token) => prisma.session.deleteMany({ where: { tokenHash: hashToken(token) } });
 
 export const deleteUserSessions = (userId, db = prisma) => db.session.deleteMany({ where: { userId } });
+
+export const deleteOtherSessions = (userId, token, db = prisma) =>
+  db.session.deleteMany({ where: { userId, tokenHash: { not: hashToken(token) } } });
 
 export const deleteExpiredSessions = () =>
   prisma.session.deleteMany({

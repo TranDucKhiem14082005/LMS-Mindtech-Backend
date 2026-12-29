@@ -19,9 +19,20 @@ export const forbidden = (message = 'Bạn không có quyền thực hiện thao
   new AppError(403, 'FORBIDDEN', message);
 export const notFound = (message = 'Không tìm thấy dữ liệu yêu cầu.') => new AppError(404, 'NOT_FOUND', message);
 export const conflict = (message, details) => new AppError(409, 'CONFLICT', message, { details });
+export const inUse = (message) => new AppError(409, 'IN_USE', message);
 export const fileTooLarge = (message = 'Tệp quá lớn.') => new AppError(413, 'FILE_TOO_LARGE', message);
 export const unsupportedFile = (message = 'Loại tệp không được hỗ trợ.') =>
   new AppError(415, 'UNSUPPORTED_FILE', message);
+
+// Khóa ngoại RESTRICT chặn xóa dữ liệu đã có lịch sử, kể cả khi lịch sử vừa phát sinh cùng lúc.
+export async function blockWhenInUse(message, remove) {
+  try {
+    return await remove();
+  } catch (error) {
+    if (error.code === 'P2003') throw inUse(message);
+    throw error;
+  }
+}
 
 const UNIQUE_MESSAGES = [
   ['email', 'Email đã được sử dụng.'],

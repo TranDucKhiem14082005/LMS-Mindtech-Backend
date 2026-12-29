@@ -1,5 +1,5 @@
 import { courseScope, getAccessibleCourse } from '../../libraries/access-policy.js';
-import { notFound } from '../../libraries/errors.js';
+import { blockWhenInUse, inUse, notFound } from '../../libraries/errors.js';
 import { contains, orderBy, pagination } from '../../libraries/http.js';
 import { prisma } from '../../libraries/prisma.js';
 import { removeObject } from '../../libraries/storage.js';
@@ -49,6 +49,23 @@ export const createCourse = async (user, data) => toCourse(user, await prisma.co
 export async function updateCourse(user, id, data) {
   await getAccessibleCourse(user, id);
   return toCourse(user, await prisma.course.update({ where: { id }, data }));
+}
+
+export async function deleteCourse(id) {
+  const message = 'Khóa học đã có đăng ký hoặc dữ liệu học tập nên không xóa được. Hãy chuyển sang ngừng hoạt động.';
+  const objectKeys = await blockWhenInUse(message, () =>
+    prisma.$transaction(async (tx) => {
+      const [row] = await tx.$queryRaw`SELECT thumbnail_key FROM courses WHERE id = ${id}::uuid FOR UPDATE`;
+      if (!row) throw notFound('Không tìm thấy khóa học.');
+      if (await tx.enrollment.count({ where: { courseId: id } })) throw inUse(message);
+      const assets = await tx.lessonAsset.findMany({ where: { lesson: { courseId: id } }, select: { objectKey: true } });
+      await tx.courseTeacher.deleteMany({ where: { courseId: id } });
+      await tx.lesson.deleteMany({ where: { courseId: id } });
+      await tx.course.delete({ where: { id } });
+      return [row.thumbnail_key, ...assets.map(({ objectKey }) => objectKey)];
+    }),
+  );
+  await Promise.all(objectKeys.map(removeObject));
 }
 
 export async function setThumbnail(user, id, objectKey) {

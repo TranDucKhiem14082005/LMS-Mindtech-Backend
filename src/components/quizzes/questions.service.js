@@ -1,8 +1,8 @@
 import { getAccessibleLesson } from '../../libraries/access-policy.js';
 import { invalidField, notFound } from '../../libraries/errors.js';
 import { prisma } from '../../libraries/prisma.js';
+import { assertSameIds } from '../../libraries/same-ids.js';
 import { completeViewedStudents, lockLessonForChange } from '../lessons/completion.repository.js';
-import { assertSameIds } from '../lessons/lessons.service.js';
 
 export const withOptions = { options: { orderBy: { position: 'asc' } } };
 

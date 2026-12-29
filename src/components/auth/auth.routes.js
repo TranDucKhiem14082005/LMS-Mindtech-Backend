@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { createRouter, handle, parse } from '../../libraries/http.js';
-import { toUser } from '../users/users.dto.js';
+import { toSelf } from '../users/users.dto.js';
 import { authenticate } from './auth.middleware.js';
 import { login } from './auth.service.js';
 import { clearCookie, parseCookie, setCookie } from './session-cookie.js';
@@ -20,7 +20,7 @@ authRoutes.post(
     const previousToken = parseCookie(req);
     if (previousToken) await deleteSession(previousToken);
     setCookie(res, token);
-    res.json({ data: toUser(user) });
+    res.json({ data: toSelf(user) });
   }),
 );
 
@@ -39,8 +39,6 @@ authRoutes.get(
   handle(async (req, res) => {
     const token = parseCookie(req);
     const user = token && (await findActiveUser(token));
-    res.json({ data: user ? toUser(user) : null });
+    res.json({ data: user ? toSelf(user) : null });
   }),
 );
-
-authRoutes.get('/me', authenticate, (req, res) => res.json({ data: toUser(req.user) }));

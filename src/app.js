@@ -11,6 +11,8 @@ import { enrollmentsRoutes } from './components/enrollments/enrollments.routes.j
 import { assetsRoutes } from './components/files/assets.routes.js';
 import { healthRoutes } from './components/health/health.routes.js';
 import { lessonsRoutes } from './components/lessons/lessons.routes.js';
+import { notificationsRoutes } from './components/notifications/notifications.routes.js';
+import { profileRoutes } from './components/profile/profile.routes.js';
 import { progressRoutes } from './components/progress/progress.routes.js';
 import { publicRoutes } from './components/public/public.routes.js';
 import { quizzesRoutes } from './components/quizzes/quizzes.routes.js';
@@ -44,6 +46,8 @@ export function createApp() {
     publicConsultationsRoutes,
     authRoutes,
     authenticate,
+    profileRoutes,
+    notificationsRoutes,
     usersRoutes,
     coursesRoutes,
     lessonsRoutes,

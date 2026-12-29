@@ -1,6 +1,7 @@
-import { AppError, conflict, invalidField, notFound } from '../../libraries/errors.js';
+import { AppError, conflict, inUse, invalidField, notFound } from '../../libraries/errors.js';
 import { contains, orderBy, pagination } from '../../libraries/http.js';
 import { prisma } from '../../libraries/prisma.js';
+import { notifyStudentGranted } from '../notifications/notifications.repository.js';
 import { toPerson } from '../users/users.dto.js';
 
 const TRANSITIONS = {
@@ -59,6 +60,13 @@ export async function createEnrollment({ studentId, courseId }) {
   }
 }
 
+export async function deleteEnrollment(id) {
+  const { count } = await prisma.enrollment.deleteMany({ where: { id, grantedAt: null } });
+  if (count) return;
+  if (!(await prisma.enrollment.count({ where: { id } }))) throw notFound('Không tìm thấy đăng ký.');
+  throw inUse('Đăng ký đã từng được cấp quyền nên phải giữ lại lịch sử. Hãy thu hồi quyền.');
+}
+
 export async function changeStatus(admin, id, status) {
   const enrollment = await prisma.$transaction(async (tx) => {
     const [current] = await tx.$queryRaw`
@@ -68,7 +76,7 @@ export async function changeStatus(admin, id, status) {
       throw new AppError(409, 'INVALID_TRANSITION', 'Không thể chuyển đăng ký sang trạng thái này.');
     }
     const now = new Date();
-    return tx.enrollment.update({
+    const updated = await tx.enrollment.update({
       where: { id },
       data: {
         status,
@@ -77,6 +85,8 @@ export async function changeStatus(admin, id, status) {
       },
       include,
     });
+    if (status === 'granted') await notifyStudentGranted(tx, updated);
+    return updated;
   });
   return toEnrollment(enrollment);
 }

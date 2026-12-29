@@ -51,9 +51,10 @@ describe('đăng ký học thử', () => {
       expect((await user.api.get(ADMIN)).status).toBe(403);
       expect((await user.api.patch(`${ADMIN}/${item.id}`, { status: 'closed' })).status).toBe(403);
     }
-    const res = await admin.api.patch(`${ADMIN}/${item.id}`, { status: 'contacted', note: 'Hẹn thứ 7', phone: '000' });
+    const res = await admin.api.patch(`${ADMIN}/${item.id}`, { status: 'contacted', note: 'Hẹn thứ 7' });
     expect(res.body.data).toMatchObject({ status: 'contacted', note: 'Hẹn thứ 7', phone: valid.phone });
     expect((await admin.api.patch(`${ADMIN}/${item.id}`, { status: 'sai' })).status).toBe(400);
+    expect((await admin.api.patch(`${ADMIN}/${item.id}`, { phone: '000' })).status).toBe(400);
     expect((await admin.api.patch(`${ADMIN}/${MISSING_ID}`, { status: 'closed' })).status).toBe(404);
   });
 

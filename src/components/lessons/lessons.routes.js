@@ -55,6 +55,15 @@ lessonsRoutes.patch(
   }),
 );
 
+lessonsRoutes.delete(
+  '/lessons/:id',
+  adminOnly,
+  handle(async (req, res) => {
+    await lessons.deleteLesson(req.params.id);
+    res.status(204).end();
+  }),
+);
+
 lessonsRoutes.post(
   '/lessons/:id/open',
   requireRole('teacher'),
