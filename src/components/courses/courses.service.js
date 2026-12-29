@@ -1,17 +1,19 @@
-import { courseScope, getAccessibleCourse } from '../../libraries/access-policy.js';
+import { courseScope, findManagedCourseIds, getAccessibleCourse } from '../../libraries/access-policy.js';
 import { blockWhenInUse, inUse, notFound } from '../../libraries/errors.js';
 import { contains, orderBy, pagination } from '../../libraries/http.js';
 import { prisma } from '../../libraries/prisma.js';
 import { removeObject } from '../../libraries/storage.js';
+import { lockLessonObjects } from '../files/lesson-objects.repository.js';
 import { countCompletedLessons } from '../progress/progress.repository.js';
 import { summarize } from '../progress/progress-summary.js';
 import { getCourseStats } from './courses.repository.js';
 
 async function toCourses(user, courses) {
   const ids = courses.map((course) => course.id);
-  const [statsOf, completedOf] = await Promise.all([
+  const [statsOf, completedOf, managedIds] = await Promise.all([
     getCourseStats(ids),
     user.role === 'student' ? countCompletedLessons(user.id, ids) : null,
+    user.role === 'teacher' ? findManagedCourseIds(user, ids) : null,
   ]);
   return courses.map((course) => {
     const { thumbnailKey, ...rest } = course;
@@ -23,6 +25,7 @@ async function toCourses(user, courses) {
       ...(user.role === 'student'
         ? { progress: summarize(lessonStats, completedOf(course.id)) }
         : { studentCount }),
+      ...(managedIds && { canManageQuestions: managedIds.has(course.id) }),
     };
   });
 }
@@ -58,11 +61,11 @@ export async function deleteCourse(id) {
       const [row] = await tx.$queryRaw`SELECT thumbnail_key FROM courses WHERE id = ${id}::uuid FOR UPDATE`;
       if (!row) throw notFound('Không tìm thấy khóa học.');
       if (await tx.enrollment.count({ where: { courseId: id } })) throw inUse(message);
-      const assets = await tx.lessonAsset.findMany({ where: { lesson: { courseId: id } }, select: { objectKey: true } });
+      const lessonKeys = await lockLessonObjects(tx, { courseId: id });
       await tx.courseTeacher.deleteMany({ where: { courseId: id } });
       await tx.lesson.deleteMany({ where: { courseId: id } });
       await tx.course.delete({ where: { id } });
-      return [row.thumbnail_key, ...assets.map(({ objectKey }) => objectKey)];
+      return [row.thumbnail_key, ...lessonKeys];
     }),
   );
   await Promise.all(objectKeys.map(removeObject));

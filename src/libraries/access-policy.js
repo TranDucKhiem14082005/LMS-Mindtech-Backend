@@ -38,6 +38,28 @@ export async function getAccessibleLesson(user, lessonId, db = prisma) {
   return { ...lesson, course };
 }
 
+// Admin bật quyền soạn câu hỏi cho từng giáo viên trong từng khóa học.
+export async function findManagedCourseIds(user, courseIds, db = prisma) {
+  if (user.role === 'admin') return new Set(courseIds);
+  if (user.role !== 'teacher') return new Set();
+  const assignments = await db.courseTeacher.findMany({
+    where: { teacherId: user.id, courseId: { in: courseIds }, revokedAt: null, canManageQuestions: true },
+    select: { courseId: true },
+  });
+  return new Set(assignments.map(({ courseId }) => courseId));
+}
+
+export const canManageQuestions = async (user, courseId, db = prisma) =>
+  (await findManagedCourseIds(user, [courseId], db)).has(courseId);
+
+export async function getManagedLesson(user, lessonId, db = prisma) {
+  const lesson = await getAccessibleLesson(user, lessonId, db);
+  if (!(await canManageQuestions(user, lesson.courseId, db))) {
+    throw forbidden('Bạn chưa được cấp quyền soạn câu hỏi trong khóa học này.');
+  }
+  return lesson;
+}
+
 // Admin tra cứu được cả học sinh đã bị thu hồi quyền; giáo viên chỉ xem học sinh đang có quyền.
 export async function getVisibleStudent(user, courseId, studentId, db = prisma) {
   const enrollment = await db.enrollment.findUnique({

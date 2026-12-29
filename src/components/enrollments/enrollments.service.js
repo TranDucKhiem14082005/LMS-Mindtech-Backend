@@ -1,6 +1,7 @@
 import { AppError, conflict, inUse, invalidField, notFound } from '../../libraries/errors.js';
 import { contains, orderBy, pagination } from '../../libraries/http.js';
 import { prisma } from '../../libraries/prisma.js';
+import { recordAudit } from '../audit-logs/audit-logs.repository.js';
 import { notifyStudentGranted } from '../notifications/notifications.repository.js';
 import { toPerson } from '../users/users.dto.js';
 
@@ -13,6 +14,7 @@ const TRANSITIONS = {
   cancelled: ['pending'],
 };
 
+const AUDITED = { granted: 'enrollment_granted', revoked: 'enrollment_revoked' };
 const include = { student: true, course: { select: { id: true, code: true, name: true } } };
 
 const toEnrollment = (enrollment) => ({
@@ -55,9 +57,31 @@ export async function createEnrollment({ studentId, courseId }) {
   try {
     return toEnrollment(await prisma.enrollment.create({ data: { studentId, courseId }, include }));
   } catch (error) {
-    if (error.code === 'P2002') throw conflict('Học sinh đã có đăng ký trong khóa học này.');
+    if (error.code === 'P2002') throw conflict('Khóa học này đã có đăng ký của học sinh.');
     throw error;
   }
+}
+
+const toOwnEnrollment = ({ id, status, course, createdAt, updatedAt }) => ({ id, status, course, createdAt, updatedAt });
+
+export async function listOwnEnrollments(student) {
+  const enrollments = await prisma.enrollment.findMany({
+    where: { studentId: student.id },
+    include,
+    orderBy: orderBy('-createdAt'),
+  });
+  return enrollments.map(toOwnEnrollment);
+}
+
+export async function requestEnrollment(student, courseId) {
+  const course = await prisma.course.findFirst({ where: { id: courseId, status: 'active', isPublic: true } });
+  if (!course) throw notFound('Không tìm thấy khóa học.');
+  const count = await prisma.$executeRaw`
+    UPDATE enrollments SET status = 'pending', updated_at = ${new Date()}
+    WHERE student_id = ${student.id}::uuid AND course_id = ${courseId}::uuid AND status IN ('rejected', 'cancelled')`;
+  if (!count) await createEnrollment({ studentId: student.id, courseId });
+  const where = { studentId_courseId: { studentId: student.id, courseId } };
+  return toOwnEnrollment(await prisma.enrollment.findUniqueOrThrow({ where, include }));
 }
 
 export async function deleteEnrollment(id) {
@@ -86,6 +110,10 @@ export async function changeStatus(admin, id, status) {
       include,
     });
     if (status === 'granted') await notifyStudentGranted(tx, updated);
+    if (AUDITED[status]) {
+      const { courseId, studentId } = updated;
+      await recordAudit(tx, { action: AUDITED[status], actorId: admin.id, courseId, targetUserId: studentId });
+    }
     return updated;
   });
   return toEnrollment(enrollment);

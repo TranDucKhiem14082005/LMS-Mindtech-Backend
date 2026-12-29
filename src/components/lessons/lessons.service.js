@@ -1,9 +1,11 @@
-import { getAccessibleCourse, getAccessibleLesson } from '../../libraries/access-policy.js';
+import { canManageQuestions, getAccessibleCourse, getAccessibleLesson } from '../../libraries/access-policy.js';
 import { blockWhenInUse, forbidden, notFound } from '../../libraries/errors.js';
 import { prisma } from '../../libraries/prisma.js';
 import { assertSameIds } from '../../libraries/same-ids.js';
 import { removeObject } from '../../libraries/storage.js';
+import { recordAudit } from '../audit-logs/audit-logs.repository.js';
 import { toAsset } from '../files/assets.service.js';
+import { lockLessonObjects } from '../files/lesson-objects.repository.js';
 import { notifyLessonOpened } from '../notifications/notifications.repository.js';
 import { completeViewedStudents, lockLessonForRead, recordView } from './completion.repository.js';
 
@@ -30,7 +32,12 @@ function toLessonItem(user, lesson) {
     hasQuiz: lesson.questions.length > 0,
     ...(user.role === 'student'
       ? { status: lessonStatus(lesson, progress), completedAt: progress?.completedAt ?? null }
-      : { isActive: lesson.isActive, completeOnView: lesson.completeOnView, openedBy: lesson.openedBy }),
+      : {
+          isActive: lesson.isActive,
+          completeOnView: lesson.completeOnView,
+          quizQuestionCount: lesson.quizQuestionCount,
+          openedBy: lesson.openedBy,
+        }),
   };
 }
 
@@ -49,6 +56,7 @@ async function loadLesson(user, id) {
     practiceGuide: lesson.practiceGuide,
     assets: lesson.assets.map(toAsset),
     courseName: lesson.course.name,
+    ...(user.role !== 'student' && { canManageQuestions: await canManageQuestions(user, lesson.courseId) }),
   };
 }
 
@@ -102,6 +110,7 @@ async function trackView(user, lessonId) {
   if (progress?.firstViewedAt) return;
   await prisma.$transaction(async (tx) => {
     await lockLessonForRead(tx, lessonId);
+    await getAccessibleLesson(user, lessonId, tx);
     await recordView(tx, lessonId, user.id);
   });
 }
@@ -116,22 +125,23 @@ export async function updateLesson(user, id, data) {
 }
 
 export async function deleteLesson(id) {
-  const assets = await blockWhenInUse(
+  const objectKeys = await blockWhenInUse(
     'Bài học đã có học sinh xem hoặc làm ôn tập nên không xóa được. Hãy ẩn bài học.',
     () =>
       prisma.$transaction(async (tx) => {
         const found = await tx.lesson.findUnique({ where: { id }, select: { courseId: true } });
         if (found) await lockCourse(tx, found.courseId);
-        const lesson = found && (await tx.lesson.findUnique({ where: { id }, include: { assets: true } }));
+        const lesson = found && (await tx.lesson.findUnique({ where: { id } }));
         if (!lesson) throw notFound('Không tìm thấy bài học.');
+        const keys = await lockLessonObjects(tx, { id });
         await tx.lesson.delete({ where: { id } });
         await tx.$executeRaw`
           UPDATE lessons SET position = position - 1
           WHERE course_id = ${lesson.courseId}::uuid AND position > ${lesson.position}`;
-        return lesson.assets;
+        return keys;
       }),
   );
-  await Promise.all(assets.map(({ objectKey }) => removeObject(objectKey)));
+  await Promise.all(objectKeys.map(removeObject));
 }
 
 export async function openLesson(user, id) {
@@ -143,10 +153,27 @@ export async function openLesson(user, id) {
     WHERE id = ${id}::uuid AND opened_at IS NULL AND is_active AND EXISTS (
       SELECT 1 FROM course_teachers t
       WHERE t.course_id = lessons.course_id AND t.teacher_id = ${user.id}::uuid AND t.revoked_at IS NULL)`;
-    if (count) await notifyLessonOpened(tx, { id, courseId });
+    if (count) {
+      await notifyLessonOpened(tx, { id, courseId });
+      await recordAudit(tx, { action: 'lesson_opened', actorId: user.id, courseId, lessonId: id });
+    }
     return count;
   });
   const lesson = await prisma.lesson.findUnique({ where: { id }, include: itemInclude(user) });
   if (!opened && !lesson.openedAt) throw forbidden();
+  return toLessonItem(user, lesson);
+}
+
+// UPDATE chờ các lượt nộp bài đang giữ khóa dòng lessons; lượt nộp đến sau sẽ thấy bài đã khóa.
+export async function closeLesson(user, id) {
+  const { courseId } = await getAccessibleLesson(user, id);
+  await prisma.$transaction(async (tx) => {
+    const count = await tx.$executeRaw`
+      UPDATE lessons SET opened_at = NULL, opened_by = NULL, updated_at = ${new Date()}
+      WHERE id = ${id}::uuid AND opened_at IS NOT NULL`;
+    if (count) await recordAudit(tx, { action: 'lesson_closed', actorId: user.id, courseId, lessonId: id });
+  });
+  const lesson = await prisma.lesson.findUnique({ where: { id }, include: itemInclude(user) });
+  if (!lesson) throw notFound('Không tìm thấy bài học.');
   return toLessonItem(user, lesson);
 }

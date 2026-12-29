@@ -16,6 +16,7 @@ enum Role {
 }
 
 enum UserStatus {
+  pending
   active
   locked
 
@@ -70,8 +71,24 @@ enum NotificationType {
 enum QuestionType {
   single_choice
   true_false
+  multiple_choice
+  short_answer
+  matching
 
   @@map("question_type")
+}
+
+enum AuditAction {
+  enrollment_granted
+  enrollment_revoked
+  teacher_assigned
+  teacher_revoked
+  question_permission_granted
+  question_permission_revoked
+  lesson_opened
+  lesson_closed
+
+  @@map("audit_action")
 }
 
 model User {
@@ -98,6 +115,9 @@ model User {
   lessonProgress      LessonProgress[]
   notifications       Notification[]   @relation("notification_user")
   causedNotifications Notification[]   @relation("notification_actor")
+  quizDrafts          QuizDraft[]
+  auditLogs           AuditLog[]       @relation("audit_log_actor")
+  targetedAuditLogs   AuditLog[]       @relation("audit_log_target")
 
   @@index([role, status], map: "idx_users_role_status")
   @@map("users")
@@ -139,24 +159,26 @@ model Course {
   enrollments   Enrollment[]
   consultations ConsultationRequest[]
   notifications Notification[]
+  auditLogs     AuditLog[]
 
   @@index([status, isPublic], map: "idx_courses_status_is_public")
   @@map("courses")
 }
 
 model Lesson {
-  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  courseId       String    @map("course_id") @db.Uuid
-  title          String
-  position       Int
-  content        String    @default("")
-  practiceGuide  String    @default("") @map("practice_guide")
-  isActive       Boolean   @default(true) @map("is_active")
-  completeOnView Boolean   @default(false) @map("complete_on_view")
-  openedAt       DateTime? @map("opened_at") @db.Timestamptz(3)
-  openedById     String?   @map("opened_by") @db.Uuid
-  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt      DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courseId          String    @map("course_id") @db.Uuid
+  title             String
+  position          Int
+  content           String    @default("")
+  practiceGuide     String    @default("") @map("practice_guide")
+  isActive          Boolean   @default(true) @map("is_active")
+  completeOnView    Boolean   @default(false) @map("complete_on_view")
+  quizQuestionCount Int?      @map("quiz_question_count")
+  openedAt          DateTime? @map("opened_at") @db.Timestamptz(3)
+  openedById        String?   @map("opened_by") @db.Uuid
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   course        Course           @relation(fields: [courseId], references: [id], onDelete: Restrict, map: "fk_lessons_courses")
   openedBy      User?            @relation(fields: [openedById], references: [id], onDelete: Restrict, map: "fk_lessons_users")
@@ -165,6 +187,8 @@ model Lesson {
   attempts      QuizAttempt[]
   progress      LessonProgress[]
   notifications Notification[]
+  quizDrafts    QuizDraft[]
+  auditLogs     AuditLog[]
 
   @@unique([courseId, position], map: "uniq_lessons_course_id_position")
   @@index([openedById], map: "idx_lessons_opened_by")
@@ -190,12 +214,13 @@ model LessonAsset {
 }
 
 model CourseTeacher {
-  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  courseId    String    @map("course_id") @db.Uuid
-  teacherId   String    @map("teacher_id") @db.Uuid
-  grantedById String?   @map("granted_by") @db.Uuid
-  grantedAt   DateTime  @default(now()) @map("granted_at") @db.Timestamptz(3)
-  revokedAt   DateTime? @map("revoked_at") @db.Timestamptz(3)
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  courseId           String    @map("course_id") @db.Uuid
+  teacherId          String    @map("teacher_id") @db.Uuid
+  grantedById        String?   @map("granted_by") @db.Uuid
+  canManageQuestions Boolean   @default(false) @map("can_manage_questions")
+  grantedAt          DateTime  @default(now()) @map("granted_at") @db.Timestamptz(3)
+  revokedAt          DateTime? @map("revoked_at") @db.Timestamptz(3)
 
   course    Course @relation(fields: [courseId], references: [id], onDelete: Restrict, map: "fk_course_teachers_courses")
   teacher   User   @relation("course_teacher", fields: [teacherId], references: [id], onDelete: Restrict, map: "fk_course_teachers_users")
@@ -228,15 +253,17 @@ model Enrollment {
 }
 
 model Question {
-  id        String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  lessonId  String       @map("lesson_id") @db.Uuid
-  type      QuestionType
-  prompt    String
-  points    Int          @default(1)
-  position  Int
-  isActive  Boolean      @default(true) @map("is_active")
-  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId    String       @map("lesson_id") @db.Uuid
+  type        QuestionType
+  prompt      String
+  explanation String       @default("")
+  imageKey    String?      @map("image_key")
+  points      Int          @default(1)
+  position    Int
+  isActive    Boolean      @default(true) @map("is_active")
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   lesson  Lesson           @relation(fields: [lessonId], references: [id], onDelete: Cascade, map: "fk_questions_lessons")
   options QuestionOption[]
@@ -247,11 +274,13 @@ model Question {
 }
 
 model QuestionOption {
-  id         String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  questionId String  @map("question_id") @db.Uuid
-  content    String
-  isCorrect  Boolean @default(false) @map("is_correct")
-  position   Int
+  id           String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  questionId   String  @map("question_id") @db.Uuid
+  content      String
+  isCorrect    Boolean @default(false) @map("is_correct")
+  matchId      String? @map("match_id") @db.Uuid
+  matchContent String? @map("match_content")
+  position     Int
 
   question Question @relation(fields: [questionId], references: [id], onDelete: Cascade, map: "fk_question_options_questions")
 
@@ -284,7 +313,8 @@ model AttemptAnswer {
   questionId       String? @map("question_id") @db.Uuid
   position         Int
   questionSnapshot Json    @map("question_snapshot")
-  selectedOptionId String  @map("selected_option_id") @db.Uuid
+  selectedOptionId String? @map("selected_option_id") @db.Uuid
+  response         Json?
   isCorrect        Boolean @map("is_correct")
 
   attempt  QuizAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade, map: "fk_attempt_answers_quiz_attempts")
@@ -350,4 +380,45 @@ model ConsultationRequest {
   @@index([status, createdAt], map: "idx_consultation_requests_status_created_at")
   @@index([courseId], map: "idx_consultation_requests_course_id")
   @@map("consultation_requests")
+}
+
+model QuizDraft {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  lessonId    String   @map("lesson_id") @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  questionIds String[] @map("question_ids") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade, map: "fk_quiz_drafts_lessons")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade, map: "fk_quiz_drafts_users")
+
+  @@unique([lessonId, userId], map: "uniq_quiz_drafts_lesson_id_user_id")
+  @@index([userId], map: "idx_quiz_drafts_user_id")
+  @@map("quiz_drafts")
+}
+
+model AuditLog {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  action       AuditAction
+  actorId      String?     @map("actor_id") @db.Uuid
+  courseId     String?     @map("course_id") @db.Uuid
+  lessonId     String?     @map("lesson_id") @db.Uuid
+  targetUserId String?     @map("target_user_id") @db.Uuid
+  actorName    String?     @map("actor_name")
+  courseName   String?     @map("course_name")
+  lessonTitle  String?     @map("lesson_title")
+  targetName   String?     @map("target_name")
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  actor      User?   @relation("audit_log_actor", fields: [actorId], references: [id], onDelete: SetNull, map: "fk_audit_logs_users_actor")
+  targetUser User?   @relation("audit_log_target", fields: [targetUserId], references: [id], onDelete: SetNull, map: "fk_audit_logs_users_target")
+  course     Course? @relation(fields: [courseId], references: [id], onDelete: SetNull, map: "fk_audit_logs_courses")
+  lesson     Lesson? @relation(fields: [lessonId], references: [id], onDelete: SetNull, map: "fk_audit_logs_lessons")
+
+  @@index([createdAt], map: "idx_audit_logs_created_at")
+  @@index([courseId, createdAt], map: "idx_audit_logs_course_id_created_at")
+  @@index([lessonId, createdAt], map: "idx_audit_logs_lesson_id_created_at")
+  @@index([actorId], map: "idx_audit_logs_actor_id")
+  @@index([targetUserId], map: "idx_audit_logs_target_user_id")
+  @@map("audit_logs")
 }

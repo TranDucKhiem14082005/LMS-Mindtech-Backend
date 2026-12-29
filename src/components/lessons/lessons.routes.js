@@ -10,7 +10,15 @@ const createBody = z.object({
   isActive: z.boolean().optional(),
   completeOnView: z.boolean().optional(),
 });
-const updateBody = createBody.partial();
+const updateBody = createBody.partial().extend({
+  quizQuestionCount: z
+    .number()
+    .int('Số câu phải là số nguyên.')
+    .min(1, 'Số câu từ 1 đến 1000.')
+    .max(1000, 'Số câu từ 1 đến 1000.')
+    .nullable()
+    .optional(),
+});
 const orderBody = z.object({ lessonIds: z.array(fields.id).max(1000) });
 
 export const lessonsRoutes = createRouter();
@@ -69,5 +77,13 @@ lessonsRoutes.post(
   requireRole('teacher'),
   handle(async (req, res) => {
     res.json({ data: await lessons.openLesson(req.user, req.params.id) });
+  }),
+);
+
+lessonsRoutes.post(
+  '/lessons/:id/close',
+  adminOnly,
+  handle(async (req, res) => {
+    res.json({ data: await lessons.closeLesson(req.user, req.params.id) });
   }),
 );

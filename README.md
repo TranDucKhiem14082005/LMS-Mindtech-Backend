@@ -34,7 +34,9 @@ Test tự tạo database `lms_test*`, Redis db 12-15 và bucket `lms-test-*`; kh
 ## Cấu trúc
 
 - `src/components/<miền>/`: route, service, repository theo từng miền nghiệp vụ.
-- `src/libraries/access-policy.js`: nơi duy nhất quyết định vai trò, quyền khóa học và trạng thái bài.
+- `src/libraries/access-policy.js`: nơi duy nhất quyết định vai trò, quyền khóa học, quyền soạn câu hỏi và trạng thái bài.
+- `src/components/quizzes/question-types.js`: quy tắc soạn, chấm và lưu bản chụp của từng loại câu hỏi. Ảnh câu hỏi đã có trong lượt làm bài thì không bị xóa khỏi MinIO.
+- `src/components/audit-logs/`: nhật ký thao tác, ghi trong cùng transaction với thao tác.
 - `src/config/`: đọc và kiểm tra biến môi trường. Thiếu biến thì app dừng và nêu tên biến.
 - `prisma/`: schema, migration, seed.
 

@@ -133,11 +133,11 @@ describe('API quản trị', () => {
     ['get', '/enrollments'],
     ['post', '/enrollments', {}],
     ['patch', '/enrollments/:id', {}],
-    ['get', '/lessons/:id/questions'],
-    ['post', '/lessons/:id/questions', {}],
-    ['put', '/lessons/:id/questions/order', {}],
-    ['patch', '/questions/:id', {}],
-    ['delete', '/questions/:id'],
+    ['patch', `/courses/:id/teachers/${MISSING_ID}`, {}],
+    ['post', '/lessons/:id/close'],
+    ['get', '/courses/:id/students/export'],
+    ['get', '/courses/:id/lesson-stats/export'],
+    ['get', '/audit-logs'],
   ];
 
   it.each(ADMIN_ENDPOINTS)('%s %s chỉ dành cho admin', async (method, path, body) => {
@@ -146,6 +146,27 @@ describe('API quản trị', () => {
       expectCode(await user.api[method](target, body), 'FORBIDDEN');
     }
     expect((await guest[method](target, body)).status).toBe(401);
+  });
+
+  it('API soạn câu hỏi: giáo viên chưa có quyền và học sinh bị từ chối', async () => {
+    const { lessons } = world.courses.active;
+    const { id } = await prisma.question.findFirst({ where: { lessonId: lessons.open.id } });
+    const endpoints = [
+      ['get', `/lessons/${lessons.open.id}/questions`],
+      ['post', `/lessons/${lessons.open.id}/questions`, { type: 'short_answer', prompt: 'x', points: 1, options: [{ content: 'a' }] }],
+      ['put', `/lessons/${lessons.open.id}/questions/order`, { questionIds: [id] }],
+      ['patch', `/questions/${id}`, { points: 5 }],
+      ['delete', `/questions/${id}`],
+      ['put', `/questions/${id}/image`, {}],
+      ['delete', `/questions/${id}/image`],
+    ];
+    for (const [method, path, body] of endpoints) {
+      for (const user of [world.assigned, world.unassigned, world.students.get('granted')]) {
+        expectCode(await user.api[method](path, body), 'FORBIDDEN');
+      }
+      expect((await guest[method](path, body)).status).toBe(401);
+    }
+    expect(await prisma.question.findUnique({ where: { id } })).toMatchObject({ points: 1 });
   });
 
   it('các API theo vai trò khác từ chối đúng người', async () => {
