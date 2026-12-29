@@ -21,6 +21,7 @@ import { programsRoutes } from './components/programs/programs.routes.js';
 import { progressRoutes } from './components/progress/progress.routes.js';
 import { publicRoutes } from './components/public/public.routes.js';
 import { quizzesRoutes } from './components/quizzes/quizzes.routes.js';
+import { publicSiteContentRoutes, siteContentRoutes } from './components/site-content/site-content.routes.js';
 import { usersRoutes } from './components/users/users.routes.js';
 import { errorHandler, notFoundHandler } from './libraries/errors.js';
 import { jsonReviver } from './libraries/http.js';
@@ -48,6 +49,7 @@ export function createApp() {
     '/api/v1',
     publicRoutes,
     publicConsultationsRoutes,
+    publicSiteContentRoutes,
     authRoutes,
     authenticate,
     profileRoutes,
@@ -65,6 +67,7 @@ export function createApp() {
     progressRoutes,
     auditLogsRoutes,
     dashboardsRoutes,
+    siteContentRoutes,
   );
 
   app.use(notFoundHandler);

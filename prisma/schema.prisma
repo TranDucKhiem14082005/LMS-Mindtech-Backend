@@ -137,6 +137,7 @@ model User {
   quizDrafts          QuizDraft[]
   auditLogs           AuditLog[]       @relation("audit_log_actor")
   targetedAuditLogs   AuditLog[]       @relation("audit_log_target")
+  siteSections        SiteSection[]
 
   @@index([role, status], map: "idx_users_role_status")
   @@map("users")
@@ -527,4 +528,24 @@ model AuditLog {
   @@index([actorId], map: "idx_audit_logs_actor_id")
   @@index([targetUserId], map: "idx_audit_logs_target_user_id")
   @@map("audit_logs")
+}
+
+/// Nội dung Admin đã sửa của trang giới thiệu; phần chưa sửa dùng nội dung gốc trong Landing.
+model SiteSection {
+  key         String   @id
+  content     Json
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz(3)
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull, map: "fk_site_sections_users")
+
+  @@map("site_sections")
+}
+
+model SiteImage {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  objectKey String   @map("object_key")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("site_images")
 }
