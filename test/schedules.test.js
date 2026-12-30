@@ -64,6 +64,8 @@ describe('API lịch', () => {
 
     const saved = await put([slot(weekdayOf(day))]);
     expect([saved.status, saved.body.data]).toEqual([200, { slots: [slot(weekdayOf(day))] }]);
+    expect((await teacher.api.get(base)).body.data.weeklySlots).toEqual([slot(weekdayOf(day))]);
+    expect((await teacher.api.get('/dashboard')).body.data.classes[0].weeklySlots).toEqual([slot(weekdayOf(day))]);
     for (const user of [teacher, student]) {
       const sessions = await calendar(user);
       expect(sessions.map(({ date }) => date)).toEqual([0, 7, 14, 21].map((count) => addDays(today, count)));

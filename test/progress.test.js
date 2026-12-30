@@ -180,7 +180,7 @@ describe('dashboard', () => {
         {
           id: world.course.id, name: 'Lớp mặc định', status: 'active', startDate: null, endDate: null, note: '',
           course: { id: world.course.id, code: 'MAIN', name: 'Khóa chính', status: 'active' },
-          teachers: [{ id, fullName, email, username }], studentCount: 3, lessonCount: 3, openedLessonCount: 2,
+          teachers: [{ id, fullName, email, username }], weeklySlots: [], studentCount: 3, lessonCount: 3, openedLessonCount: 2,
           averageCompletionPercent: 33, averageBestPercent: 50, createdAt: expect.any(String),
         },
       ],

@@ -7,6 +7,7 @@ import { lockLessonForChange } from '../lessons/completion.repository.js';
 import { getLessonItem } from '../lessons/lessons.service.js';
 import { notifyLessonOpened } from '../notifications/notifications.repository.js';
 import { roundOrNull, toPercent } from '../progress/progress-summary.js';
+import { openSlots, toSlot } from '../schedules/weekly-slots.js';
 import { toPerson } from '../users/users.dto.js';
 import { getClassStats } from './classes.repository.js';
 import { byStatus } from './class-order.js';
@@ -18,6 +19,7 @@ const include = {
     include: { teacher: true },
     orderBy: [{ teacher: { fullName: 'asc' } }, { id: 'asc' }],
   },
+  scheduleSlots: openSlots,
 };
 
 const toDate = (value) => value?.toISOString().slice(0, 10) ?? null;
@@ -35,6 +37,7 @@ async function toClasses(classes) {
       note: item.note,
       course: item.course,
       teachers: item.teachers.map(({ teacher }) => toPerson(teacher)),
+      weeklySlots: item.scheduleSlots.map(toSlot),
       ...stats,
       averageCompletionPercent: toPercent(completedCount, stats.studentCount * stats.lessonCount),
       averageBestPercent: roundOrNull(averageBest),

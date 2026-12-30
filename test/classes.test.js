@@ -26,7 +26,7 @@ describe('quản lý lớp', () => {
     expect(created.status).toBe(201);
     expect(created.body.data).toEqual({
       id: expect.any(String), name: 'Lớp A', status: 'upcoming', startDate: '2026-01-05', endDate: '2026-01-05', note: '',
-      course: { id: course.id, code: course.code, name: course.name, status: 'active' }, teachers: [], lessonCount: 0,
+      course: { id: course.id, code: course.code, name: course.name, status: 'active' }, teachers: [], weeklySlots: [], lessonCount: 0,
       openedLessonCount: 0, studentCount: 0, averageCompletionPercent: 0, averageBestPercent: null, createdAt: expect.any(String),
     });
     const { id } = created.body.data;

@@ -1,13 +1,10 @@
 import { classScope, getAccessibleClass } from '../../libraries/access-policy.js';
 import { AppError, invalidField, notFound } from '../../libraries/errors.js';
 import { prisma } from '../../libraries/prisma.js';
+import { openSlots, toSlot } from './weekly-slots.js';
 import { addDays, dayInVietnam, listSessions, overlaps, toDate, toDay, weekdayOf } from './session-dates.js';
 
-const SLOT_ORDER = [{ weekday: 'asc' }, { startTime: 'asc' }];
-
 const withSchedule = { scheduleSlots: true, sessionChanges: true };
-
-const toSlot = ({ weekday, startTime, endTime }) => ({ weekday, startTime, endTime });
 
 const slotKey = ({ weekday, startTime, endTime }) => `${weekday} ${startTime} ${endTime}`;
 
@@ -55,7 +52,7 @@ export async function listCalendar(user, { from, to, classId }) {
 
 export async function getSchedule(admin, classId) {
   await getAccessibleClass(admin, classId);
-  const slots = await prisma.classScheduleSlot.findMany({ where: { classId, toDate: null }, orderBy: SLOT_ORDER });
+  const slots = await prisma.classScheduleSlot.findMany({ ...openSlots, where: { ...openSlots.where, classId } });
   return { slots: slots.map(toSlot) };
 }
 
