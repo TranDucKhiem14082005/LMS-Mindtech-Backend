@@ -239,6 +239,77 @@ describe('mở bài riêng từng lớp', () => {
     expect([csv.length, csv[1]]).toEqual([2, expect.stringContaining(',Chưa xếp lớp,Đang có quyền,')]);
   });
 
+  it('Admin mở một bài cho lớp không cần dạy lớp đó', async () => {
+    const res = await open(admin, first);
+    expect(res.body.data).toMatchObject({ isOpen: true, openedBy: { id: admin.id } });
+    expect([(await view(an)).status, (await view(binh)).status]).toEqual([200, 403]);
+    await prisma.lesson.update({ where: { id: lessons[1].id }, data: { isActive: false } });
+    expect(result(await open(admin, first, lessons[1]))).toEqual([409, 'LESSON_HIDDEN']);
+  });
+
+  it('Admin mở nhiều bài cho nhiều lớp, bỏ qua bài đã mở, có thông báo và nhật ký', async () => {
+    await open(lan, first);
+    const openAll = (body, user = admin) => user.api.post(`/courses/${course.id}/lessons/open`, body);
+    const all = { lessonIds: lessons.map(({ id }) => id), classIds: [first.id, second.id] };
+    expect(result(await openAll(all, lan))).toEqual([403, 'FORBIDDEN']);
+    const res = await openAll(all);
+    expect([res.status, res.body.data]).toEqual([200, { openedCount: 3 }]);
+    expect((await openAll(all)).body.data).toEqual({ openedCount: 0 });
+    await prisma.courseClass.update({ where: { id: second.id }, data: { status: 'finished' } });
+    expect((await admin.api.get(`/courses/${course.id}/lessons`)).body.data[0]).toMatchObject({ openClassCount: 2, openActiveClassCount: 1 });
+    expect((await admin.api.get(`/lessons/${lessons[0].id}`)).body.data.classes.map(({ openedBy }) => openedBy.id)).toEqual([lan.id, admin.id]);
+    for (const user of [an, binh]) {
+      expect((await view(user, lessons[1])).status).toBe(200);
+      expect(await prisma.notification.count({ where: { userId: user.id, type: 'lesson_opened' } })).toBe(2);
+    }
+    expect((await view(chi)).status).toBe(403);
+    expect(await prisma.auditLog.count({ where: { courseId: course.id, action: 'lesson_opened' } })).toBe(4);
+  });
+
+  it('mở nhiều bài: chặn lớp chưa học, bài ẩn, bài hoặc lớp của khóa khác, danh sách rỗng', async () => {
+    const openAll = (body) => admin.api.post(`/courses/${course.id}/lessons/open`, { lessonIds: [lessons[0].id], classIds: [first.id], ...body });
+    const other = await createCourse();
+    const upcoming = await createClass(course, { status: 'upcoming' });
+    const hidden = await createLesson(course, 3, { isActive: false });
+    expect(result(await openAll({ classIds: [first.id, upcoming.id] }))).toEqual([409, 'CLASS_NOT_ACTIVE']);
+    expect(result(await openAll({ lessonIds: [lessons[0].id, hidden.id] }))).toEqual([409, 'LESSON_HIDDEN']);
+    for (const body of [{ lessonIds: [(await createLesson(other)).id] }, { classIds: [(await createClass(other)).id] }, { lessonIds: [] }, { classIds: [] }]) {
+      expect((await openAll(body)).status).toBe(400);
+    }
+    expect(await prisma.classLesson.count({ where: { lesson: { courseId: course.id } } })).toBe(0);
+  });
+
+  it('tiến trình học sinh theo bài: đúng lớp, lọc trạng thái, kèm bài đang học tới', async () => {
+    await open(lan, first);
+    await view(an);
+    const list = async (user, query = {}) => (await user.api.get(`/lessons/${lessons[0].id}/students`).query(query)).body;
+    expect((await list(lan)).data).toEqual([
+      expect.objectContaining({ student: expect.objectContaining({ id: an.id }), class: { id: first.id, name: 'Lớp 1' }, isOpen: true, firstViewedAt: expect.any(String), completedAt: null, attemptCount: 0, best: null }),
+    ]);
+    await an.api.post(attemptsPath(), answersFor([question]));
+    const done = await list(admin, { state: 'completed' });
+    expect([done.meta.total, done.data[0].best, done.data[0].attemptCount]).toEqual([1, { score: 1, maxScore: 1 }, 1]);
+    expect((await list(admin, { state: 'not_started' })).data.map(({ student }) => student.id).sort()).toEqual([binh.id, chi.id].sort());
+    expect((await list(admin, { classId: second.id })).data.map(({ student, isOpen }) => [student.id, isOpen])).toEqual([[binh.id, false]]);
+    expect((await an.api.get(`/lessons/${lessons[0].id}/students`)).status).toBe(403);
+    expect((await lan.api.get(`/lessons/${lessons[0].id}/students`).query({ classId: second.id })).status).toBe(403);
+    const rows = (await lan.api.get(`/courses/${course.id}/students`)).body.data;
+    expect(rows[0].latestLesson).toEqual({ id: lessons[0].id, title: 'Bài 1', position: 1 });
+  });
+
+  it('Admin tìm lớp toàn hệ thống theo tên, trạng thái, khóa và việc còn thiếu', async () => {
+    const bare = await createClass(course, { name: 'Lớp chờ', status: 'upcoming' });
+    const find = async (query) => (await admin.api.get('/classes').query({ courseId: course.id, ...query })).body;
+    expect((await find({})).data.map(({ name }) => name)).toEqual(['Lớp 1', 'Lớp 2', 'Lớp chờ']);
+    const paged = await find({ page: 2, pageSize: 2 });
+    expect([paged.meta, paged.data.map(({ id }) => id)]).toEqual([{ page: 2, pageSize: 2, total: 3 }, [bare.id]]);
+    expect((await find({ status: 'active' })).meta.total).toBe(2);
+    expect((await find({ q: 'chờ' })).data.map(({ id }) => id)).toEqual([bare.id]);
+    expect((await find({ needs: 'teacher' })).data.map(({ id }) => id)).toEqual([bare.id]);
+    expect((await find({ needs: 'schedule' })).meta.total).toBe(3);
+    expect((await lan.api.get('/classes')).status).toBe(403);
+  });
+
   it('chỉ lớp đang học mới mở được bài; lớp đã kết thúc vẫn xem lại bài đã mở', async () => {
     await open(lan, first);
     for (const status of ['upcoming', 'finished']) {

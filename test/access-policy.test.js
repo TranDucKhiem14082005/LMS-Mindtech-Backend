@@ -182,7 +182,6 @@ describe('API quản trị', () => {
   it('các API theo vai trò khác từ chối đúng người', async () => {
     const { course, lessons } = world.courses.active;
     const student = world.students.get('granted');
-    expectCode(await world.admin.api.post(openPath(lessons.closed)), 'FORBIDDEN');
     expectCode(await student.api.post(openPath(lessons.closed)), 'FORBIDDEN');
     expectCode(await world.unassigned.api.post(openPath(lessons.closed)), 'FORBIDDEN');
     for (const path of [`/courses/${course.id}/classes`, `/classes/${course.id}`]) {

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { requireRole } from '../../libraries/access-policy.js';
 import { sendCsv } from '../../libraries/csv.js';
 import { createRouter, fields, handle, listQuery, parse, sendPage } from '../../libraries/http.js';
-import { exportLessonStats, exportStudents, getLessonStats, getStudentProgress, listStudents } from './progress.service.js';
+import { exportLessonStats, exportStudents, getLessonStats, getStudentProgress, listLessonStudents, listStudents } from './progress.service.js';
 
 const classParams = z.object({ classId: fields.id.optional() });
 const studentsParams = listQuery(
@@ -17,6 +17,11 @@ const studentsParams = listQuery(
   },
   { defaultSort: 'name' },
 );
+
+const lessonStudentsParams = listQuery({
+  classId: fields.id.optional(),
+  state: z.enum(['not_started', 'in_progress', 'completed']).optional(),
+}).omit({ sort: true });
 
 const exportParams = studentsParams.omit({ page: true, pageSize: true });
 
@@ -48,6 +53,15 @@ progressRoutes.get(
   handle(async (req, res) => {
     const query = parse(studentsParams, req.query);
     sendPage(res, query, await listStudents(req.user, req.params.id, query));
+  }),
+);
+
+progressRoutes.get(
+  '/lessons/:id/students',
+  staffOnly,
+  handle(async (req, res) => {
+    const query = parse(lessonStudentsParams, req.query);
+    sendPage(res, query, await listLessonStudents(req.user, req.params.id, query));
   }),
 );
 

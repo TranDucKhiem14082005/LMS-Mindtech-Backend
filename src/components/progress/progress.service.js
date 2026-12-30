@@ -1,9 +1,9 @@
-import { classScope, getAccessibleCourse, getVisibleClassIds } from '../../libraries/access-policy.js';
+import { classScope, getAccessibleCourse, getAccessibleLesson, getVisibleClassIds } from '../../libraries/access-policy.js';
 import { prisma } from '../../libraries/prisma.js';
 import { lessonStatus } from '../lessons/lessons.service.js';
 import { resolveStudentId, toAttempt } from '../quizzes/attempts.service.js';
 import { roundOrNull, summarize } from './progress-summary.js';
-import { countGrantedStudents, findBestAttempts, findCourseStudents, findLessonStats } from './progress.repository.js';
+import { countGrantedStudents, findBestAttempts, findCourseStudents, findLessonStats, findLessonStudents } from './progress.repository.js';
 
 export async function listStudents(user, courseId, query) {
   const classIds = await getVisibleClassIds(user, courseId, query.classId);
@@ -21,6 +21,20 @@ export async function listStudents(user, courseId, query) {
     class: row.class_id && { id: row.class_id, name: row.class_name, status: row.class_status },
     progress: summarize({ lessonCount: row.total, openedLessonCount: row.opened }, row.completed),
     averageBestPercent: roundOrNull(row.average_best),
+    latestLesson: row.latest_lesson,
+  }));
+  return { items, total };
+}
+
+export async function listLessonStudents(user, lessonId, query) {
+  const lesson = await getAccessibleLesson(user, lessonId);
+  const classIds = await getVisibleClassIds(user, lesson.courseId, query.classId);
+  const { rows, total } = await findLessonStudents(lesson, { ...query, classIds });
+  const items = rows.map(({ id, fullName, email, username, classId, className, score, maxScore, ...row }) => ({
+    student: { id, fullName, email, username },
+    class: classId && { id: classId, name: className },
+    best: row.attemptCount > 0 ? { score, maxScore } : null,
+    ...row,
   }));
   return { items, total };
 }

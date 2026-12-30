@@ -46,7 +46,10 @@ export async function findCourseStudents(courseId, { q, classIds, unassigned, pr
         (SELECT count(*)::int FROM lessons l WHERE l.course_id = e.course_id AND l.is_active) AS total,
         (SELECT count(*)::int FROM lesson_progress p JOIN lessons l ON l.id = p.lesson_id
           WHERE p.user_id = u.id AND p.completed_at IS NOT NULL
-            AND l.course_id = e.course_id AND l.is_active) AS completed
+            AND l.course_id = e.course_id AND l.is_active) AS completed,
+        (SELECT json_build_object('id', l.id, 'title', l.title, 'position', l.position)
+          FROM lesson_progress p JOIN lessons l ON l.id = p.lesson_id AND l.is_active
+          WHERE p.user_id = u.id AND l.course_id = e.course_id ORDER BY l.position DESC LIMIT 1) AS latest_lesson
       FROM enrollments e JOIN users u ON u.id = e.student_id AND u.role = 'student'
       LEFT JOIN classes k ON k.id = e.class_id
       WHERE e.course_id = ${courseId}::uuid AND e.status::text IN (${join(statuses)}) ${classFilter} ${search}
@@ -66,6 +69,40 @@ export async function findCourseStudents(courseId, { q, classIds, unassigned, pr
       )::float AS average_best
       FROM students s ${filter}
       ORDER BY ${SORTS[sort]}, id ${range}`,
+    prisma.$queryRaw`${students} SELECT count(*)::int AS total FROM students ${filter}`,
+  ]);
+  return { rows, total };
+}
+
+const LESSON_STATES = {
+  not_started: sql`"firstViewedAt" IS NULL AND "completedAt" IS NULL`,
+  in_progress: sql`"firstViewedAt" IS NOT NULL AND "completedAt" IS NULL`,
+  completed: sql`"completedAt" IS NOT NULL`,
+};
+
+export async function findLessonStudents({ id, courseId }, { q, classIds, state, page, pageSize }) {
+  const pattern = q && `%${escapeLike(q)}%`;
+  const search = q ? sql`AND (u.full_name ILIKE ${pattern} OR u.email ILIKE ${pattern} OR u.username ILIKE ${pattern})` : empty;
+  const students = sql`
+    WITH students AS (
+      SELECT u.id, u.full_name AS "fullName", u.email, u.username, k.id AS "classId", k.name AS "className",
+        EXISTS (SELECT 1 FROM class_lessons cl WHERE cl.class_id = e.class_id AND cl.lesson_id = ${id}::uuid) AS "isOpen",
+        p.first_viewed_at AS "firstViewedAt", p.completed_at AS "completedAt"
+      FROM enrollments e JOIN users u ON u.id = e.student_id AND u.role = 'student'
+      LEFT JOIN classes k ON k.id = e.class_id
+      LEFT JOIN lesson_progress p ON p.lesson_id = ${id}::uuid AND p.user_id = u.id
+      WHERE e.course_id = ${courseId}::uuid AND e.status = 'granted' ${inClasses(classIds)} ${search}
+    )`;
+  const filter = state ? sql`WHERE ${LESSON_STATES[state]}` : empty;
+  const [rows, [{ total }]] = await Promise.all([
+    prisma.$queryRaw`${students}
+      SELECT s.*, a.score, a.max_score AS "maxScore", COALESCE(a.attempts, 0)::int AS "attemptCount"
+      FROM students s LEFT JOIN LATERAL (
+        SELECT score, max_score, count(*) OVER () AS attempts FROM quiz_attempts
+        WHERE lesson_id = ${id}::uuid AND user_id = s.id
+        ORDER BY score::numeric / max_score DESC, submitted_at DESC, id DESC LIMIT 1
+      ) a ON TRUE ${filter}
+      ORDER BY s."fullName", s.id LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
     prisma.$queryRaw`${students} SELECT count(*)::int AS total FROM students ${filter}`,
   ]);
   return { rows, total };

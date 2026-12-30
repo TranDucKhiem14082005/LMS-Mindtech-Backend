@@ -13,7 +13,7 @@ import { completeViewedStudents, lockLessonForRead, recordView } from './complet
 const openedBy = { select: { id: true, fullName: true } };
 
 const itemInclude = (user, classId) => ({
-  classLessons: { where: { classId, class: classScope(user) }, include: { openedBy } },
+  classLessons: { where: { classId, class: classScope(user) }, include: { openedBy, class: { select: { status: true } } } },
   questions: { where: { isActive: true }, select: { id: true }, take: 1 },
   progress: { where: { userId: user.id } },
 });
@@ -44,6 +44,7 @@ function toLessonItem(user, lesson, classId) {
           quizQuestionCount: lesson.quizQuestionCount,
           openedBy: opening?.openedBy ?? null,
           openClassCount: classLessons.length,
+          openActiveClassCount: classLessons.filter((item) => item.class.status === 'active').length,
         }),
   };
 }
