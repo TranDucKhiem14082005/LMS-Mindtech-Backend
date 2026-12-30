@@ -269,13 +269,53 @@ model CourseClass {
   updatedAt DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   course      Course         @relation(fields: [courseId], references: [id], onDelete: Restrict, map: "fk_classes_courses")
-  teachers    ClassTeacher[]
-  lessons     ClassLesson[]
-  enrollments Enrollment[]
-  auditLogs   AuditLog[]
+  teachers       ClassTeacher[]
+  lessons        ClassLesson[]
+  enrollments    Enrollment[]
+  auditLogs      AuditLog[]
+  scheduleSlots  ClassScheduleSlot[]
+  sessionChanges ClassSessionChange[]
 
   @@index([courseId, status], map: "idx_classes_course_id_status")
   @@map("classes")
+}
+
+/// Giờ học cố định hằng tuần (1 là Thứ 2, 7 là Chủ nhật). Đổi lịch thì khép giờ cũ lại để các buổi đã qua giữ nguyên.
+model ClassScheduleSlot {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  classId   String    @map("class_id") @db.Uuid
+  weekday   Int       @db.SmallInt
+  startTime String    @map("start_time") @db.VarChar(5)
+  endTime   String    @map("end_time") @db.VarChar(5)
+  fromDate  DateTime? @map("from_date") @db.Date
+  toDate    DateTime? @map("to_date") @db.Date
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  class CourseClass @relation(fields: [classId], references: [id], onDelete: Cascade, map: "fk_class_schedule_slots_classes")
+
+  @@index([classId], map: "idx_class_schedule_slots_class_id")
+  @@map("class_schedule_slots")
+}
+
+/// Buổi dời hoặc nghỉ (có original_date) và buổi bù (không có original_date).
+model ClassSessionChange {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  classId           String    @map("class_id") @db.Uuid
+  originalDate      DateTime? @map("original_date") @db.Date
+  originalStartTime String?   @map("original_start_time") @db.VarChar(5)
+  isCancelled       Boolean   @default(false) @map("is_cancelled")
+  date              DateTime  @db.Date
+  startTime         String    @map("start_time") @db.VarChar(5)
+  endTime           String    @map("end_time") @db.VarChar(5)
+  note              String    @default("")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  class CourseClass @relation(fields: [classId], references: [id], onDelete: Cascade, map: "fk_class_session_changes_classes")
+
+  @@unique([classId, originalDate, originalStartTime], map: "uniq_class_session_changes_original")
+  @@index([classId, date], map: "idx_class_session_changes_class_id_date")
+  @@map("class_session_changes")
 }
 
 model ClassTeacher {

@@ -21,6 +21,7 @@ import { programsRoutes } from './components/programs/programs.routes.js';
 import { progressRoutes } from './components/progress/progress.routes.js';
 import { publicRoutes } from './components/public/public.routes.js';
 import { quizzesRoutes } from './components/quizzes/quizzes.routes.js';
+import { schedulesRoutes } from './components/schedules/schedules.routes.js';
 import { publicSiteContentRoutes, siteContentRoutes } from './components/site-content/site-content.routes.js';
 import { usersRoutes } from './components/users/users.routes.js';
 import { errorHandler, notFoundHandler } from './libraries/errors.js';
@@ -58,6 +59,7 @@ export function createApp() {
     programsRoutes,
     coursesRoutes,
     classesRoutes,
+    schedulesRoutes,
     lessonsRoutes,
     assetsRoutes,
     courseTeachersRoutes,

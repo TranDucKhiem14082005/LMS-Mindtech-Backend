@@ -11,7 +11,7 @@ export const handle = (fn) => (req, res, next) => Promise.resolve(fn(req, res, n
 export function createRouter() {
   const router = express.Router();
   const checkId = (req, res, next, value) => next(UUID.test(value) ? undefined : notFound());
-  for (const name of ['id', 'teacherId', 'lessonId']) router.param(name, checkId);
+  for (const name of ['id', 'teacherId', 'lessonId', 'changeId']) router.param(name, checkId);
   return router;
 }
 

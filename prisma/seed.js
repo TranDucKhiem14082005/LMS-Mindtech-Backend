@@ -48,6 +48,8 @@ async function seedCourse({ lessons, program, ...course }) {
   return { course: created, isNew: true };
 }
 
+const daysFromNow = (offset) => new Date(new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10));
+
 async function seedClass(course, openedLessons, { admin, giaovien, ...others }) {
   await prisma.courseTeacher.create({
     data: { courseId: course.id, teacherId: giaovien.id, grantedById: admin.id },
@@ -58,6 +60,14 @@ async function seedClass(course, openedLessons, { admin, giaovien, ...others }) 
       courseId: course.id,
       name: 'Lớp 1',
       status: 'active',
+      startDate: daysFromNow(-28),
+      endDate: daysFromNow(90),
+      scheduleSlots: {
+        create: [
+          { weekday: 3, startTime: '18:00', endTime: '19:30' },
+          { weekday: 6, startTime: '08:30', endTime: '10:00' },
+        ],
+      },
       teachers: { create: { teacherId: giaovien.id } },
       lessons: { create: lessons.map((lesson) => ({ lessonId: lesson.id, openedById: giaovien.id })) },
     },

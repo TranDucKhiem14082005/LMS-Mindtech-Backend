@@ -272,6 +272,17 @@ const SHAPES = [
   { status: 'active', start: -7, end: null, opened: 0, noTeacher: true },
 ];
 
+// "T7 sáng" thành thứ 7, 8:30-10:00.
+const DAY_PARTS = {
+  sáng: { startTime: '08:30', endTime: '10:00' },
+  chiều: { startTime: '14:30', endTime: '16:00' },
+  tối: { startTime: '18:00', endTime: '19:30' },
+};
+const toSlot = (text) => {
+  const [weekday, part] = text.split(' ');
+  return { weekday: weekday === 'CN' ? 7 : Number(weekday.slice(1)) - 1, ...DAY_PARTS[part] };
+};
+
 async function createClasses(admin, courses, teachers, sampleTeachers) {
   let turn = 0;
   const assign = (course, index) => (sampleTeachers.length && index === 0 && SAMPLE_COURSES.has(course.item.key) ? sampleTeachers : null);
@@ -285,14 +296,16 @@ async function createClasses(admin, courses, teachers, sampleTeachers) {
     }),
   );
   const classes = await each(plans, async ({ course, shape, index, teachers: assigned }) => {
+    const schedule = source.schedules[(index + course.position) % source.schedules.length];
     const created = await admin.post(`/courses/${course.id}/classes`, {
-      name: `${course.code.replace('DEMO-', '')} K${index + 1} - ${source.schedules[(index + course.position) % source.schedules.length]}`,
+      name: `${course.code.replace('DEMO-', '')} K${index + 1} - ${schedule}`,
       status: shape.status === 'upcoming' ? 'upcoming' : 'active',
       startDate: day(shape.start),
       endDate: shape.end === null ? null : day(shape.end),
       note: NOTE,
       teacherIds: assigned.map(({ id }) => id),
     });
+    if (created) await admin.put(`/classes/${created.data.id}/schedule`, { slots: [toSlot(schedule)] });
     return created && { ...created.data, course, shape, teachers: assigned, students: [] };
   });
   add('lớp học', classes.filter(Boolean).length);
