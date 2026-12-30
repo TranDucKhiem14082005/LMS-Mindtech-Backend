@@ -56,6 +56,23 @@ it('từ chối phần lạ, trường sai và liên kết không phải https',
   expect(fieldsOf(await admin.api.put('/site-content/courses', { ...courses, image: '../x' }))).toEqual([400, ['image']]);
 });
 
+it('nút, menu, ẩn hiện khối: nhận trang trong website và trang ngoài, từ chối liên kết nguy hiểm và khối lạ', async () => {
+  const save = (key, body) => admin.api.put(`/site-content/${key}`, body);
+  const layout = { menu: [{ label: 'Khóa học', link: '/khoa-hoc' }], buttons: [{ label: 'Gọi', link: 'tel:0384172272' }], footerTitle: '', footerLinks: [{ label: 'Web', link: 'https://a.vn' }], contactTitle: '', socialTitle: '', copyright: '' };
+  expect((await save('layout', layout)).body.data.content).toEqual(layout);
+  for (const link of ['javascript:alert(1)', '//a.vn', '/\\a.vn', 'khoa-hoc', '']) {
+    expect(fieldsOf(await save('layout', { ...layout, menu: [{ label: 'A', link }] }))).toEqual([400, ['menu.0.link']]);
+  }
+  const sections = [{ key: 'blocks', isVisible: true }, { key: 'contact', isVisible: false }];
+  expect((await save('contact', { ...contact, sections, hasEmail: false })).body.data.content).toEqual({ ...contact, sections, hasEmail: false, blocks: [] });
+  expect(fieldsOf(await save('contact', { ...contact, sections: [{ key: 'story', isVisible: true }] }))).toEqual([400, ['sections.0.key']]);
+  expect(fieldsOf(await save('contact', { ...contact, sections: [sections[0], sections[0]] }))).toEqual([400, ['sections']]);
+  const empty = { ...general, phone: '', email: '', address: '', mapUrl: '', facebook: '' };
+  expect((await save('general', empty)).status).toBe(200);
+  expect(fieldsOf(await save('general', { ...general, email: 'abc' }))).toEqual([400, ['email']]);
+  expect((await save('courses', { ...courses, image: '' })).status).toBe(200);
+});
+
 it('ảnh: khách xem được, ảnh không tồn tại bị từ chối, ảnh bỏ không được dọn sau một ngày', async () => {
   const [used, stale, fresh] = [await upload(), await upload(), await upload()];
   const image = await guest.get(`/public/site-images/${used}`);
