@@ -3,6 +3,7 @@ import { getAccessibleCourse, requireRole } from '../../libraries/access-policy.
 import { createRouter, fields, handle, listQuery, parse, sendPage } from '../../libraries/http.js';
 import { sendObject } from '../files/downloads.js';
 import { receiveFile } from '../files/uploads.js';
+import { curriculumFields } from './course-curriculum.js';
 import { COURSE_SORTS } from './course-order.js';
 import * as courses from './courses.service.js';
 
@@ -24,6 +25,7 @@ const createBody = z.object({
   audience: fields.text(20_000).optional(),
   prerequisites: fields.text(20_000).optional(),
   overview: fields.text(50_000).optional(),
+  ...curriculumFields,
   status: status.optional(),
   isPublic: z.boolean().optional(),
 });

@@ -22,6 +22,7 @@ beforeAll(async () => {
 const COURSE_KEYS = [
   'id', 'code', 'name', 'programId', 'program', 'category', 'position', 'level', 'gradeFrom', 'gradeTo', 'previousId', 'previous',
   'description', 'objectives', 'audience', 'prerequisites', 'overview', 'status', 'isPublic', 'hasThumbnail', 'lessonCount',
+  'sessionCount', 'sessionMinutes', 'curriculum',
   'createdAt', 'updatedAt',
 ];
 const ADMIN_KEYS = ['studentCount', 'classCount', 'activeClassCount', 'classesWithoutTeacher', 'unassignedCount'];
@@ -45,6 +46,32 @@ describe('khóa học', () => {
     expect(updated.body.data).toMatchObject({ status: 'active', level: 'basic', name: 'Robotics Alpha A' });
     expect((await admin.api.post('/courses', { code: 'có dấu', name: '' })).body.error.details).toHaveLength(2);
     expect((await admin.api.patch(`/courses/${other.id}`, { status: 'xoa' })).status).toBe(400);
+  });
+
+  it('khung chương trình: lưu, đọc ở trang chi tiết, không kèm trong danh sách, chặn dữ liệu sai', async () => {
+    const course = await createCourse({ isPublic: true });
+    const nhom = { fromSession: 1, toSession: 2, title: 'Làm quen', content: 'Giao diện', output: 'Hoạt cảnh' };
+    const curriculum = { outcomes: ['Biết kéo thả lệnh'], modules: [nhom], foundation: 'Tư duy', nextSteps: 'Nâng cao' };
+    const save = (body) => admin.api.patch(`/courses/${course.id}`, body);
+    expect((await save({ sessionCount: 20, sessionMinutes: 90, curriculum })).body.data).toMatchObject({ sessionCount: 20, sessionMinutes: 90, curriculum });
+    expect((await save({ name: 'Tên mới' })).body.data.curriculum).toEqual(curriculum);
+    expect((await guest.get(`/public/courses/${course.id}`)).body.data).toMatchObject({ sessionCount: 20, curriculum });
+
+    for (const [api, path] of [[admin.api, '/courses'], [guest, '/public/courses']]) {
+      const [item] = (await api.get(path).query({ q: course.code })).body.data;
+      expect(item).toMatchObject({ id: course.id, sessionCount: 20 });
+      expect(item).not.toHaveProperty('curriculum');
+    }
+    const fieldOf = async (body) => {
+      const res = await save(body);
+      return [res.status, res.body.error?.details[0].field];
+    };
+    expect(await fieldOf({ sessionCount: 0 })).toEqual([400, 'sessionCount']);
+    expect(await fieldOf({ curriculum: { modules: [{ ...nhom, toSession: 0 }] } })).toEqual([400, 'curriculum.modules.0.toSession']);
+    expect(await fieldOf({ curriculum: { modules: [{ ...nhom, fromSession: 3 }] } })).toEqual([400, 'curriculum.modules.0.toSession']);
+    expect(await fieldOf({ curriculum: { outcomes: [' '] } })).toEqual([400, 'curriculum.outcomes.0']);
+    const student = await createUser('student');
+    expect((await student.api.patch(`/courses/${course.id}`, { curriculum })).status).toBe(403);
   });
 
   it('mỗi vai trò chỉ thấy khóa được cấp quyền, kèm số liệu đúng', async () => {
@@ -93,7 +120,7 @@ describe('khóa học', () => {
     const list = await guest.get('/public/courses').query({ q: tag.toUpperCase() });
     expect(list.body.data.map((item) => item.id)).toEqual([visible.id]);
     const detail = await guest.get(`/public/courses/${visible.id}`);
-    expect(detail.body.data).toEqual(list.body.data[0]);
+    expect(detail.body.data).toEqual({ ...list.body.data[0], curriculum: null });
     expect(Object.keys(detail.body.data).sort()).toEqual(
       COURSE_KEYS.filter((key) => !INTERNAL_KEYS.includes(key)).sort(),
     );
