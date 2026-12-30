@@ -36,10 +36,10 @@ it('chỉ Admin được sửa; khách chỉ đọc nội dung công khai', asyn
 it('lưu, đọc công khai và khôi phục nội dung gốc', async () => {
   const saved = await admin.api.put('/site-content/contact', { ...contact, title: ' Liên hệ ', extra: 'x' });
   expect([saved.status, saved.body.data]).toEqual([
-    200, { key: 'contact', content: contact, updatedAt: expect.any(String), updatedBy: { id: admin.id, fullName: admin.fullName } },
+    200, { key: 'contact', content: { ...contact, blocks: [] }, updatedAt: expect.any(String), updatedBy: { id: admin.id, fullName: admin.fullName } },
   ]);
   expect((await admin.api.get('/site-content')).body.data).toEqual([saved.body.data]);
-  expect(await publicContent()).toEqual({ contact });
+  expect(await publicContent()).toEqual({ contact: { ...contact, blocks: [] } });
   expect((await admin.api.delete('/site-content/contact')).status).toBe(204);
   expect((await admin.api.delete('/site-content/contact')).status).toBe(204);
   expect(await publicContent()).toEqual({});
@@ -70,4 +70,27 @@ it('ảnh: khách xem được, ảnh không tồn tại bị từ chối, ảnh
   expect([await statusOf(used), await statusOf(stale), await statusOf(fresh)]).toEqual([200, 404, 200]);
   await admin.api.delete('/site-content/courses');
   expect(await statusOf(used)).toBe(404);
+});
+
+it('cơ sở, thông tin bổ sung, khối nội dung và khóa nổi bật: trường tùy chọn để trống được, sai thì báo đúng chỗ', async () => {
+  const branch = { name: 'Cơ sở 2', address: '1 Trần Phú', phone: '', mapUrl: '' };
+  const extra = { icon: 'phone', title: 'Zalo', text: '', link: '' };
+  const block = { title: 'Gửi xe', text: '', image: '', link: '' };
+  const save = (key, body) => admin.api.put(`/site-content/${key}`, body);
+  const saved = await save('general', { ...general, branches: [branch], extras: [extra] });
+  expect([saved.status, saved.body.data.content.branches, saved.body.data.content.extras]).toEqual([200, [branch], [extra]]);
+  expect(fieldsOf(await save('general', { ...general, branches: [{ ...branch, address: '', phone: 'abc' }], extras: [{ ...extra, link: 'javascript:alert(1)' }] }))).toEqual([
+    400, ['branches.0.address', 'branches.0.phone', 'extras.0.link'],
+  ]);
+  const image = await upload();
+  await prisma.siteImage.updateMany({ data: { createdAt: new Date(Date.now() - 2 * 864e5) } });
+  expect((await save('contact', { ...contact, blocks: [block, { ...block, image, link: 'https://a.vn/x' }] })).status).toBe(200);
+  expect((await guest.get(`/public/site-images/${image}`)).status).toBe(200);
+  expect(fieldsOf(await save('contact', { ...contact, blocks: [{ ...block, image: MISSING_ID }] }))).toEqual([400, ['blocks.0.image']]);
+  const home = {
+    title: 'A', highlight: '', lead: '', image: 'hero', strengths: [], concernsTitle: 'A', concernsLead: '', concerns: [], programsTitle: 'A', programsLead: '', programs: [],
+    coursesTitle: 'A', learningTitle: 'A', learningLead: '', learning: [],
+  };
+  expect((await save('home', { ...home, featured: [MISSING_ID] })).body.data.content.featured).toEqual([MISSING_ID]);
+  expect(fieldsOf(await save('home', { ...home, featured: ['x'] }))).toEqual([400, ['featured.0']]);
 });

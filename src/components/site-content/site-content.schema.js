@@ -6,6 +6,7 @@ const BUILT_IN_IMAGES = ['about', '3d', 'ai', 'app', 'coding', 'design', 'digita
 const ICONS = [
   'users', 'heart', 'route', 'hammer', 'game', 'compass', 'idea', 'book', 'play', 'checklist', 'brain', 'code', 'graduation',
   'chat', 'rocket', 'search', 'shield', 'sparkles', 'presentation', 'target', 'robot', 'star', 'trophy', 'computer', 'palette',
+  'phone', 'mail', 'map', 'clock', 'globe', 'link',
 ];
 
 const title = fields.name(200);
@@ -17,10 +18,17 @@ const link = z
   .trim()
   .max(1000, 'Tối đa 1000 ký tự.')
   .regex(/^https:\/\/[^\s/]+\.[^\s]+$/, 'Liên kết phải bắt đầu bằng https://');
+const optionalLink = z
+  .string()
+  .trim()
+  .max(1000, 'Tối đa 1000 ký tự.')
+  .regex(/^(https:\/\/[^\s/]+\.[^\s]+)?$/, 'Liên kết phải bắt đầu bằng https://');
 const list = (item, max) => z.array(item).max(max, `Tối đa ${max} mục.`);
 const lines = (max) => list(fields.name(200), max);
 const iconCards = (max) => list(z.object({ icon, title, text }), max);
 const hero = { title, lead: text, image };
+// Phần thêm sau nên có giá trị mặc định, bản lưu cũ vẫn hợp lệ.
+const blocks = list(z.object({ title, text: z.string().trim().max(5000, 'Tối đa 5000 ký tự.'), image: z.union([z.literal(''), image], 'Ảnh không hợp lệ.'), link: optionalLink }), 20).default([]);
 const cta = { ctaTitle: title, ctaText: text };
 
 export const SECTIONS = {
@@ -34,6 +42,8 @@ export const SECTIONS = {
     mapUrl: link,
     facebook: link,
     hours: lines(7),
+    branches: list(z.object({ name: title, address: title, phone: z.string().trim().regex(/^(\+?[\d .-]{8,20})?$/, 'Số điện thoại không hợp lệ.'), mapUrl: optionalLink }), 20).default([]),
+    extras: list(z.object({ icon, title, text, link: optionalLink }), 20).default([]),
     ...cta,
   }),
   home: z.object({
@@ -49,9 +59,11 @@ export const SECTIONS = {
     programsLead: text,
     programs: list(z.object({ name: title, tagline: z.string().trim().max(200, 'Tối đa 200 ký tự.'), image, text }), 12),
     coursesTitle: title,
+    featured: list(fields.id, 12).default([]),
     learningTitle: title,
     learningLead: text,
     learning: iconCards(12),
+    blocks,
   }),
   about: z.object({
     ...hero,
@@ -61,8 +73,9 @@ export const SECTIONS = {
     quote: text,
     valuesTitle: title,
     values: list(z.object({ icon, title }), 12),
+    blocks,
   }),
-  courses: z.object(hero),
+  courses: z.object({ ...hero, blocks }),
   path: z.object({
     ...hero,
     eyebrow: z.string().trim().max(200, 'Tối đa 200 ký tự.'),
@@ -78,6 +91,7 @@ export const SECTIONS = {
     suggestions: list(z.object({ title, base: title, options: lines(20), text }), 12),
     reasonsTitle: title,
     reasons: iconCards(12),
+    blocks,
     ...cta,
   }),
   activities: z.object({
@@ -85,7 +99,8 @@ export const SECTIONS = {
     eventsTitle: title,
     eventsLead: text,
     events: list(z.object({ date: title, title, image, text }), 50),
+    blocks,
     ...cta,
   }),
-  contact: z.object({ title, lead: text }),
+  contact: z.object({ title, lead: text, blocks }),
 };
