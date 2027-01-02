@@ -22,7 +22,7 @@ const settingsBody = z
     textSize: z.enum(['normal', 'large', 'extra_large']),
     reduceMotion: z.boolean(),
     mutedNotifications: z
-      .array(z.enum(['course_granted', 'lesson_opened', 'lesson_completed', 'content_added']))
+      .array(z.enum(['course_granted', 'lesson_opened', 'lesson_completed', 'content_added', 'essay_graded']))
       .max(4),
   })
   .partial();

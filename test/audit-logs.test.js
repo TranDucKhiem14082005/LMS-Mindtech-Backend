@@ -40,10 +40,10 @@ describe('nhật ký thao tác', () => {
 
     const { data, meta } = await logs();
     expect(data.map(({ action }) => action).reverse()).toEqual([
-      'teacher_assigned', 'question_permission_granted', 'question_permission_revoked', 'class_teacher_assigned',
+      'teacher_assigned', 'question_permission_revoked', 'question_permission_granted', 'question_permission_revoked', 'class_teacher_assigned',
       'enrollment_granted', 'student_class_changed', 'enrollment_revoked', 'lesson_opened', 'lesson_closed', 'teacher_revoked',
     ]);
-    expect(meta.total).toBe(10);
+    expect(meta.total).toBe(11);
     expect(data.at(-1)).toEqual({
       id: expect.any(String), action: 'teacher_assigned', actor: { id: admin.id, fullName: 'Quản trị' },
       course: { id: course.id, name: 'Khóa nhật ký' }, lesson: null, class: null, target: { id: teacher.id, fullName: 'Cô Lan' },
@@ -55,18 +55,18 @@ describe('nhật ký thao tác', () => {
 
     expect(await actions({ action: 'enrollment_granted' })).toEqual(['enrollment_granted']);
     expect(await actions({ q: 'bé an' })).toEqual(['enrollment_revoked', 'student_class_changed', 'enrollment_granted']);
-    expect((await logs({ q: 'Cô Lan', pageSize: 2, page: 2 })).meta).toEqual({ page: 2, pageSize: 2, total: 6 });
+    expect((await logs({ q: 'Cô Lan', pageSize: 2, page: 2 })).meta).toEqual({ page: 2, pageSize: 2, total: 7 });
     expect((await admin.api.get('/audit-logs?action=xoa')).status).toBe(400);
   });
 
   it('thao tác song song chỉ ghi một dòng', async () => {
     await assign(course, teacher);
     const repeat = (call) => Promise.all(Array.from({ length: 5 }, call));
-    await repeat(() => admin.api.patch(`/courses/${course.id}/teachers/${teacher.id}`, { canManageQuestions: true }));
+    await repeat(() => admin.api.patch(`/courses/${course.id}/teachers/${teacher.id}`, { canManageQuestions: false }));
     await repeat(() => teacher.api.post(openPath(lesson)));
     await repeat(() => admin.api.post(closePath(lesson)));
     await repeat(() => admin.api.delete(`/courses/${course.id}/teachers/${teacher.id}`));
-    expect((await actions()).reverse()).toEqual(['question_permission_granted', 'lesson_opened', 'lesson_closed', 'teacher_revoked']);
+    expect((await actions()).reverse()).toEqual(['question_permission_revoked', 'lesson_opened', 'lesson_closed', 'teacher_revoked']);
   });
 
   it('giữ tên lúc thao tác, id là null khi đối tượng đã bị xóa', async () => {

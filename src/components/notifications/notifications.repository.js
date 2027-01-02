@@ -21,6 +21,16 @@ export const notifyTeacherAssigned = (tx, { courseId, teacherId }) =>
 export const notifyLessonOpened = (tx, { courseId, lessonId, classId }) =>
   insert(tx, { type: 'lesson_opened', courseId, lessonId }, activeStudents(courseId, sql`e.class_id = ${classId}::uuid`));
 
+export const notifyEssayGraded = (tx, { lessonId, userId }) => tx.$executeRaw`
+  INSERT INTO notifications (user_id, type, course_id, lesson_id, created_at)
+  SELECT u.id, 'essay_graded', l.course_id, l.id, ${new Date()}
+  FROM users u
+  JOIN lessons l ON l.id = ${lessonId}::uuid
+  JOIN courses c ON c.id = l.course_id AND c.status = 'active'
+  JOIN enrollments e ON e.course_id = c.id AND e.student_id = u.id AND e.status = 'granted'
+  WHERE u.id = ${userId}::uuid AND u.role = 'student'
+    AND NOT COALESCE(u.settings->'mutedNotifications', '[]'::jsonb) @> to_jsonb('essay_graded'::text)`;
+
 // Tải nhiều tệp liên tiếp chỉ báo một lần, cho tới khi học sinh đọc thông báo trước đó.
 export const notifyContentAdded = (tx, { id, courseId }) =>
   insert(

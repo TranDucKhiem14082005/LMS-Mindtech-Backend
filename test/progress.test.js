@@ -161,7 +161,7 @@ describe('dashboard', () => {
     expect(data).toEqual({
       role: 'admin', studentCount: 4, teacherCount: 2, courseCount: 2, activeCourseCount: 2, activeClassCount: 2,
       grantedCount: 3, averageCompletionPercent: 33,
-      todo: { pendingEnrollments: 0, confirmedEnrollments: 0, unassignedStudents: 0, newConsultations: 0, classesWithoutTeacher: 0 },
+      todo: { pendingEnrollments: 0, confirmedEnrollments: 0, unassignedStudents: 0, newConsultations: 0, classesWithoutTeacher: 0, pendingEssays: 0 },
       courses: [
         { id: world.course.id, code: 'MAIN', name: 'Khóa chính', studentCount: 3, activeClassCount: 1, averageCompletionPercent: 33 },
       ],
@@ -185,6 +185,7 @@ describe('dashboard', () => {
         },
       ],
       coursesWithoutClass: [{ id: waiting.id, code: waiting.code, name: 'Khóa chờ lớp' }],
+      pendingEssays: 0,
     });
   });
 

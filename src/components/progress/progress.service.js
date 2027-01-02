@@ -30,10 +30,10 @@ export async function listLessonStudents(user, lessonId, query) {
   const lesson = await getAccessibleLesson(user, lessonId);
   const classIds = await getVisibleClassIds(user, lesson.courseId, query.classId);
   const { rows, total } = await findLessonStudents(lesson, { ...query, classIds });
-  const items = rows.map(({ id, fullName, email, username, classId, className, score, maxScore, ...row }) => ({
+  const items = rows.map(({ id, fullName, email, username, classId, className, score, maxScore, pendingCount, ...row }) => ({
     student: { id, fullName, email, username },
     class: classId && { id: classId, name: className },
-    best: row.attemptCount > 0 ? { score, maxScore } : null,
+    best: row.attemptCount > 0 ? { score, maxScore, pendingCount } : null,
     ...row,
   }));
   return { items, total };

@@ -35,7 +35,7 @@ export async function listQuestions(user, lessonId) {
 
 export async function createQuestion(user, lessonId, { options, ...data }) {
   await getManagedLesson(user, lessonId);
-  assertValidOptions(data.type, options);
+  assertValidOptions({ ...data, options });
   const question = await prisma.$transaction(async (tx) => {
     await lockLessonForChange(tx, lessonId);
     const { _max } = await tx.question.aggregate({ where: { lessonId }, _max: { position: true } });
@@ -97,7 +97,7 @@ export async function updateQuestion(user, id, { options, ...data }) {
   const question = await prisma.$transaction(async (tx) => {
     const current = await lockQuestion(tx, user, id);
     const type = data.type ?? current.type;
-    assertValidOptions(type, options ?? current.options);
+    assertValidOptions({ type, prompt: data.prompt ?? current.prompt, options: options ?? current.options });
     if (options) await tx.questionOption.deleteMany({ where: { questionId: id } });
     const updated = await tx.question.update({
       where: { id },

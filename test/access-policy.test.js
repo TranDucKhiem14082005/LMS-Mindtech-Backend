@@ -158,9 +158,10 @@ describe('API quản trị', () => {
     expect((await guest[method](target, body)).status).toBe(401);
   });
 
-  it('API soạn câu hỏi: giáo viên chưa có quyền và học sinh bị từ chối', async () => {
+  it('API soạn câu hỏi: giáo viên bị tắt quyền và học sinh bị từ chối', async () => {
     const { lessons } = world.courses.active;
     const { id } = await prisma.question.findFirst({ where: { lessonId: lessons.open.id } });
+    await prisma.courseTeacher.updateMany({ where: { teacherId: world.assigned.id }, data: { canManageQuestions: false } });
     const endpoints = [
       ['get', `/lessons/${lessons.open.id}/questions`],
       ['post', `/lessons/${lessons.open.id}/questions`, { type: 'short_answer', prompt: 'x', points: 1, options: [{ content: 'a' }] }],

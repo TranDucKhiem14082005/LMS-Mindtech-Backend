@@ -19,7 +19,7 @@ export async function getClassStats(classIds) {
         JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = g.student_id
         WHERE g.class_id = k.id AND p.completed_at IS NOT NULL) AS "completedCount",
       (SELECT avg(percent)::float FROM (
-        SELECT max(a.score * 100.0 / a.max_score) AS percent FROM granted g
+        SELECT max(a.score * 100.0 / a.max_score) FILTER (WHERE a.pending_count = 0) AS percent FROM granted g
         JOIN lessons l ON l.course_id = g.course_id AND l.is_active
         JOIN quiz_attempts a ON a.lesson_id = l.id AND a.user_id = g.student_id
         WHERE g.class_id = k.id GROUP BY a.lesson_id, a.user_id) best) AS "averageBest"

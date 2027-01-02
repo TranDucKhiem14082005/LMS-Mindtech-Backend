@@ -1,13 +1,14 @@
 import { z } from 'zod';
 import { requireRole } from '../../libraries/access-policy.js';
-import { createRouter, fields, handle, parse } from '../../libraries/http.js';
+import { createRouter, fields, handle, listQuery, parse, sendPage } from '../../libraries/http.js';
 import { sendObject } from '../files/downloads.js';
 import { receiveFile } from '../files/uploads.js';
 import * as attempts from './attempts.service.js';
+import * as essays from './essays.service.js';
 import * as questions from './questions.service.js';
 
 const createBody = z.object({
-  type: z.enum(['single_choice', 'true_false', 'multiple_choice', 'short_answer', 'matching']),
+  type: z.enum(['single_choice', 'true_false', 'multiple_choice', 'short_answer', 'matching', 'fill_blank', 'ordering', 'true_false_group', 'essay']),
   prompt: fields.name(5000),
   explanation: fields.text(5000).optional(),
   points: z.number().int('Điểm phải là số nguyên.').min(1, 'Điểm từ 1 đến 100.').max(100, 'Điểm từ 1 đến 100.'),
@@ -24,6 +25,15 @@ const updateBody = createBody.partial();
 const orderBody = z.object({ questionIds: z.array(fields.id).max(1000) });
 // Dạng của từng câu trả lời phụ thuộc loại câu hỏi, kiểm tra lúc chấm.
 const answersBody = z.object({ answers: z.array(z.unknown()).max(1000) });
+const essaysQuery = listQuery({
+  status: z.enum(['pending', 'graded']).default('pending'),
+  courseId: fields.id.optional(),
+  classId: fields.id.optional(),
+});
+const gradeBody = z.object({
+  points: z.number().int('Điểm phải là số nguyên.').min(0, 'Điểm không được âm.'),
+  feedback: fields.text(2000).optional(),
+});
 const attemptsParams = z.object({ studentId: fields.id.optional() });
 
 export const quizzesRoutes = createRouter();
@@ -139,5 +149,23 @@ quizzesRoutes.get(
   handle(async (req, res) => {
     const { id, position } = req.params;
     await sendObject(req, res, { key: await attempts.getAttemptImage(req.user, id, position) });
+  }),
+);
+
+quizzesRoutes.get(
+  '/essays',
+  staffOnly,
+  handle(async (req, res) => {
+    const query = parse(essaysQuery, req.query);
+    sendPage(res, query, await essays.listEssays(req.user, query));
+  }),
+);
+
+quizzesRoutes.put(
+  '/attempts/:id/answers/:position/grade',
+  staffOnly,
+  handle(async (req, res) => {
+    const { id, position } = req.params;
+    res.json({ data: await essays.gradeEssay(req.user, id, position, parse(gradeBody, req.body)) });
   }),
 );

@@ -38,6 +38,7 @@ const BODIES = {
     options: ['1', '2', '3', '4', '5'].map((n) => ({ content: `Trái ${n}`, matchContent: `Phải ${n}` })),
   },
 };
+const auto = { earnedPoints: 0, feedback: '', gradedAt: null };
 const create = (body, user = admin) => user.api.post(`/lessons/${lesson.id}/questions`, body);
 const quiz = async (user = student) => (await user.api.get(`/lessons/${lesson.id}/quiz`)).body.data.questions;
 const submit = (answers, user = student) => user.api.post(`/lessons/${lesson.id}/attempts`, { answers });
@@ -108,7 +109,7 @@ describe('làm bài với các loại câu hỏi', () => {
     const res = await submit([{ questionId, optionIds: [a, b, c] }]);
     expect(res.body.data).toMatchObject({ score: 0, maxScore: 3 });
     expect(res.body.data.answers[0]).toEqual({
-      position: 1, type: 'multiple_choice', prompt: 'Nhiều', explanation: 'BÍ MẬT', hasImage: false, points: 3, isCorrect: false,
+      position: 1, type: 'multiple_choice', prompt: 'Nhiều', explanation: 'BÍ MẬT', hasImage: false, points: 3, isCorrect: false, ...auto,
       options: [{ id: a, content: 'a' }, { id: b, content: 'b' }, { id: c, content: 'c' }],
       selectedOptionIds: [a, b, c], correctOptionIds: [a, b], text: null, acceptedAnswers: [], pairs: [],
     });
@@ -175,7 +176,7 @@ describe('làm bài với các loại câu hỏi', () => {
       },
     });
     expect((await student.api.get(`/attempts/${attempt.id}`)).body.data.answers).toEqual([{
-      position: 1, type: 'single_choice', prompt: 'Cũ', explanation: '', hasImage: false, points: 2, isCorrect: false, options,
+      position: 1, type: 'single_choice', prompt: 'Cũ', explanation: '', hasImage: false, points: 2, isCorrect: false, ...auto, options,
       selectedOptionIds: [options[1].id], correctOptionIds: [options[0].id], text: null, acceptedAnswers: [], pairs: [],
     }]);
     expect((await student.api.get(`/attempts/${attempt.id}/answers/1/image`)).status).toBe(404);
@@ -194,7 +195,7 @@ describe('ảnh câu hỏi', () => {
     const status = async (user, id) => (await user.api.get(`/questions/${id}/image`)).status;
     expect((await quiz())[0].hasImage).toBe(true);
     expect([await status(admin, active.id), await status(student, active.id), await status(student, inactive.id)]).toEqual([200, 200, 403]);
-    expect([await status(teacher, active.id), await status(await createUser('student'), active.id)]).toEqual([403, 403]);
+    expect([await status(teacher, active.id), await status(await createUser('student'), active.id)]).toEqual([200, 403]);
     expect((await put(active.id, student)).status).toBe(403);
     await admin.api.post(closePath(lesson));
     expect(await status(student, active.id)).toBe(403);
@@ -239,11 +240,13 @@ describe('ảnh câu hỏi', () => {
 });
 
 describe('quyền soạn câu hỏi của giáo viên', () => {
-  it('Admin bật thì soạn được trong đúng khóa đó, tắt hoặc phân công lại thì mất', async () => {
+  it('được phân công là soạn được trong đúng khóa đó, Admin tắt được từng người', async () => {
     const flags = async () => [
       (await teacher.api.get(`/courses/${course.id}`)).body.data.canManageQuestions,
       (await teacher.api.get(`/lessons/${lesson.id}`)).body.data.canManageQuestions,
     ];
+    expect(await flags()).toEqual([true, true]);
+    expect((await allow(false)).body.data.canManageQuestions).toBe(false);
     expect(await flags()).toEqual([false, false]);
     expect((await allow(true, teacher)).status).toBe(403);
     expect((await create(BODIES.short, teacher)).status).toBe(403);
@@ -262,6 +265,7 @@ describe('quyền soạn câu hỏi của giáo viên', () => {
 
     const foreign = await createCourse();
     await assign(foreign, teacher);
+    await admin.api.patch(`/courses/${foreign.id}/teachers/${teacher.id}`, { canManageQuestions: false });
     const foreignQuestion = await createQuestion(await createLesson(foreign));
     expect((await teacher.api.patch(`/questions/${foreignQuestion.id}`, { points: 7 })).status).toBe(403);
     expect((await teacher.api.delete(`/questions/${foreignQuestion.id}`)).status).toBe(403);
@@ -277,7 +281,7 @@ describe('quyền soạn câu hỏi của giáo viên', () => {
     await admin.api.delete(`/courses/${course.id}/teachers/${teacher.id}`);
     expect((await allow(true)).status).toBe(404);
     await admin.api.post(`/courses/${course.id}/teachers`, { teacherId: teacher.id });
-    expect(await flags()).toEqual([false, false]);
+    expect(await flags()).toEqual([true, true]);
   });
 
   it('Admin luôn soạn được; học sinh không thấy cờ quyền', async () => {

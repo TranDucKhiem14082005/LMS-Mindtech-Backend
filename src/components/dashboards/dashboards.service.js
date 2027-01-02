@@ -5,6 +5,7 @@ import { BY_PROGRAM } from '../courses/course-order.js';
 import { countOpenedLessons, findStudentClasses, getCourseStats } from '../courses/courses.repository.js';
 import { summarize, toPercent } from '../progress/progress-summary.js';
 import { countCompletedLessons, getCourseAverages } from '../progress/progress.repository.js';
+import { countPendingEssays } from '../quizzes/essays.service.js';
 
 const ADMIN_COURSE_LIMIT = 10;
 const RECENT_ATTEMPT_LIMIT = 5;
@@ -20,8 +21,8 @@ const averageCompletion = ({ completedCount, studentCount, lessonCount }) =>
   toPercent(completedCount, studentCount * lessonCount);
 
 // Những việc Admin cần xử lý, hiện ở đầu trang Tổng quan.
-async function countPendingWork() {
-  const [pendingEnrollments, confirmedEnrollments, unassignedStudents, newConsultations, classesWithoutTeacher] =
+async function countPendingWork(user) {
+  const [pendingEnrollments, confirmedEnrollments, unassignedStudents, newConsultations, classesWithoutTeacher, pendingEssays] =
     await Promise.all([
       prisma.enrollment.count({ where: { status: 'pending' } }),
       prisma.enrollment.count({ where: { status: 'confirmed' } }),
@@ -30,11 +31,12 @@ async function countPendingWork() {
       prisma.courseClass.count({
         where: { status: { not: 'finished' }, teachers: { none: { teacher: { role: 'teacher' } } } },
       }),
+      countPendingEssays(user),
     ]);
-  return { pendingEnrollments, confirmedEnrollments, unassignedStudents, newConsultations, classesWithoutTeacher };
+  return { pendingEnrollments, confirmedEnrollments, unassignedStudents, newConsultations, classesWithoutTeacher, pendingEssays };
 }
 
-async function adminDashboard() {
+async function adminDashboard(user) {
   const [studentCount, teacherCount, courseCount, grantedCount, activeCourses, activeClassCount, todo] = await Promise.all([
     prisma.user.count({ where: { role: 'student' } }),
     prisma.user.count({ where: { role: 'teacher' } }),
@@ -42,7 +44,7 @@ async function adminDashboard() {
     prisma.enrollment.count({ where: { status: 'granted', student: { role: 'student' } } }),
     loadCoursesWithStats({ status: 'active' }),
     prisma.courseClass.count({ where: { status: 'active' } }),
-    countPendingWork(),
+    countPendingWork(user),
   ]);
   const activeEnrollments = activeCourses.reduce((sum, course) => sum + course.studentCount, 0);
   const completedCourses = activeCourses.reduce(
@@ -75,15 +77,16 @@ async function adminDashboard() {
 }
 
 async function teacherDashboard(user) {
-  const [classes, coursesWithoutClass] = await Promise.all([
+  const [classes, coursesWithoutClass, pendingEssays] = await Promise.all([
     findClasses(user, {}),
     prisma.course.findMany({
       where: { AND: [courseScope(user), { classes: { none: classScope(user) } }] },
       select: { id: true, code: true, name: true },
       orderBy: BY_PROGRAM,
     }),
+    countPendingEssays(user),
   ]);
-  return { role: 'teacher', classes, coursesWithoutClass };
+  return { role: 'teacher', classes, coursesWithoutClass, pendingEssays };
 }
 
 async function studentDashboard(user) {
@@ -150,6 +153,7 @@ async function studentDashboard(user) {
       courseName: attempt.lesson.course.name,
       score: attempt.score,
       maxScore: attempt.maxScore,
+      pendingCount: attempt.pendingCount,
       submittedAt: attempt.submittedAt,
       isOpen: attempt.lesson.isActive && attempt.lesson.classLessons.length > 0,
     })),

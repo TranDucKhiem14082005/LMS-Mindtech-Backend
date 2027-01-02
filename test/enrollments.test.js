@@ -19,7 +19,7 @@ describe('phân công giáo viên', () => {
     expect(res.body.data).toEqual({
       teacher: { id: teacher.id, fullName: teacher.fullName, email: null, username: teacher.username },
       grantedAt: expect.any(String),
-      canManageQuestions: false,
+      canManageQuestions: true,
     });
     expect((await admin.api.get(path)).body.data).toEqual([res.body.data]);
     expect((await teacher.api.get(`/courses/${course.id}`)).status).toBe(200);

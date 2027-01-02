@@ -288,7 +288,7 @@ describe('mở bài riêng từng lớp', () => {
     ]);
     await an.api.post(attemptsPath(), answersFor([question]));
     const done = await list(admin, { state: 'completed' });
-    expect([done.meta.total, done.data[0].best, done.data[0].attemptCount]).toEqual([1, { score: 1, maxScore: 1 }, 1]);
+    expect([done.meta.total, done.data[0].best, done.data[0].attemptCount]).toEqual([1, { score: 1, maxScore: 1, pendingCount: 0 }, 1]);
     expect((await list(admin, { state: 'not_started' })).data.map(({ student }) => student.id).sort()).toEqual([binh.id, chi.id].sort());
     expect((await list(admin, { classId: second.id })).data.map(({ student, isOpen }) => [student.id, isOpen])).toEqual([[binh.id, false]]);
     expect((await an.api.get(`/lessons/${lessons[0].id}/students`)).status).toBe(403);

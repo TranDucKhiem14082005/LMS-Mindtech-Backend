@@ -61,7 +61,7 @@ export async function findCourseStudents(courseId, { q, classIds, unassigned, pr
     prisma.$queryRaw`${students}
       SELECT s.*, (
         SELECT avg(best) FROM (
-          SELECT max(a.score * 100.0 / a.max_score) AS best
+          SELECT max(a.score * 100.0 / a.max_score) FILTER (WHERE a.pending_count = 0) AS best
           FROM quiz_attempts a JOIN lessons l ON l.id = a.lesson_id
           WHERE a.user_id = s.id AND l.course_id = ${courseId}::uuid AND l.is_active
           GROUP BY a.lesson_id
@@ -96,11 +96,11 @@ export async function findLessonStudents({ id, courseId }, { q, classIds, state,
   const filter = state ? sql`WHERE ${LESSON_STATES[state]}` : empty;
   const [rows, [{ total }]] = await Promise.all([
     prisma.$queryRaw`${students}
-      SELECT s.*, a.score, a.max_score AS "maxScore", COALESCE(a.attempts, 0)::int AS "attemptCount"
+      SELECT s.*, a.score, a.max_score AS "maxScore", a.pending_count AS "pendingCount", COALESCE(a.attempts, 0)::int AS "attemptCount"
       FROM students s LEFT JOIN LATERAL (
-        SELECT score, max_score, count(*) OVER () AS attempts FROM quiz_attempts
+        SELECT score, max_score, pending_count, count(*) OVER () AS attempts FROM quiz_attempts
         WHERE lesson_id = ${id}::uuid AND user_id = s.id
-        ORDER BY score::numeric / max_score DESC, submitted_at DESC, id DESC LIMIT 1
+        ORDER BY pending_count = 0 DESC, score::numeric / max_score DESC, submitted_at DESC, id DESC LIMIT 1
       ) a ON TRUE ${filter}
       ORDER BY s."fullName", s.id LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
     prisma.$queryRaw`${students} SELECT count(*)::int AS total FROM students ${filter}`,
@@ -110,11 +110,11 @@ export async function findLessonStudents({ id, courseId }, { q, classIds, state,
 
 export const findBestAttempts = (studentId, courseId) => prisma.$queryRaw`
   SELECT DISTINCT ON (a.lesson_id) a.lesson_id AS "lessonId", a.id, a.score, a.max_score AS "maxScore",
-    a.correct_count AS "correctCount", a.total_count AS "totalCount", a.submitted_at AS "submittedAt",
+    a.correct_count AS "correctCount", a.total_count AS "totalCount", a.pending_count AS "pendingCount", a.submitted_at AS "submittedAt",
     count(*) OVER (PARTITION BY a.lesson_id)::int AS "attemptCount"
   FROM quiz_attempts a JOIN lessons l ON l.id = a.lesson_id
   WHERE a.user_id = ${studentId}::uuid AND l.course_id = ${courseId}::uuid
-  ORDER BY a.lesson_id, a.score::numeric / a.max_score DESC, a.submitted_at DESC, a.id DESC`;
+  ORDER BY a.lesson_id, a.pending_count = 0 DESC, a.score::numeric / a.max_score DESC, a.submitted_at DESC, a.id DESC`;
 
 const grantedStudents = sql`
   SELECT e.course_id, e.student_id FROM enrollments e
@@ -130,7 +130,7 @@ export const countGrantedStudents = async (courseId, classIds) => {
 export const findLessonStats = (courseId, classIds) => prisma.$queryRaw`
   WITH granted AS (${grantedStudents} AND e.course_id = ${courseId}::uuid ${inClasses(classIds)}),
   best AS (
-    SELECT a.lesson_id, a.user_id, max(a.score * 100.0 / a.max_score) AS percent
+    SELECT a.lesson_id, a.user_id, max(a.score * 100.0 / a.max_score) FILTER (WHERE a.pending_count = 0) AS percent
     FROM quiz_attempts a JOIN lessons l ON l.id = a.lesson_id AND l.course_id = ${courseId}::uuid
     JOIN granted g ON g.student_id = a.user_id
     GROUP BY a.lesson_id, a.user_id
@@ -153,7 +153,7 @@ export async function getCourseAverages(courseIds) {
         JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = g.student_id
         WHERE g.course_id = c.id AND p.completed_at IS NOT NULL) AS "completedCount",
       (SELECT avg(percent)::float FROM (
-        SELECT max(a.score * 100.0 / a.max_score) AS percent FROM granted g
+        SELECT max(a.score * 100.0 / a.max_score) FILTER (WHERE a.pending_count = 0) AS percent FROM granted g
         JOIN lessons l ON l.course_id = g.course_id AND l.is_active
         JOIN quiz_attempts a ON a.lesson_id = l.id AND a.user_id = g.student_id
         WHERE g.course_id = c.id GROUP BY a.lesson_id, a.user_id) best) AS "averageBest"

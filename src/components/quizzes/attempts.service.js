@@ -14,12 +14,13 @@ const activeQuestions = (db, lessonId) =>
 
 const incomplete = (message) => new AppError(422, 'QUIZ_INCOMPLETE', message);
 
-export const toAttempt = ({ id, score, maxScore, correctCount, totalCount, submittedAt }) => ({
+export const toAttempt = ({ id, score, maxScore, correctCount, totalCount, pendingCount, submittedAt }) => ({
   id,
   score,
   maxScore,
   correctCount,
   totalCount,
+  pendingCount,
   submittedAt,
 });
 
@@ -37,14 +38,26 @@ async function toAttemptDetail(attempt, db = prisma) {
 
 const toOption = ({ id, content }) => ({ id, content });
 
-// Chỉ trả những gì học sinh được biết trước khi nộp: không có đáp án của câu trả lời ngắn, không lộ cặp ghép nối.
+// Thứ tự đưa ra luôn khác thứ tự đúng, vì học sinh phải xếp lại thì mới tính là đã trả lời.
+function disorder(options) {
+  const shuffled = shuffle(options);
+  return shuffled.every((option, index) => option === options[index]) ? [...options.slice(1), options[0]] : shuffled;
+}
+
+const QUIZ_OPTIONS = {
+  short_answer: () => [],
+  fill_blank: (options) => options.map(({ id }) => ({ id, content: '' })),
+  ordering: (options) => disorder(options).map(toOption),
+};
+
+// Chỉ trả những gì học sinh được biết trước khi nộp: không có đáp án của câu điền chữ, không lộ cặp ghép nối và thứ tự đúng.
 const toQuizQuestion = ({ id, type, prompt, points, imageKey, options }) => ({
   id,
   type,
   prompt,
   points,
   hasImage: Boolean(imageKey),
-  options: type === 'short_answer' ? [] : options.map(toOption),
+  options: QUIZ_OPTIONS[type]?.(options) ?? options.map(toOption),
   matches:
     type === 'matching' ? shuffle(options.map(({ matchId, matchContent }) => ({ id: matchId, content: matchContent }))) : [],
 });
@@ -110,6 +123,7 @@ export function submitAttempt(user, lessonId, answers) {
         maxScore: sumPoints(graded),
         correctCount: correct.length,
         totalCount: graded.length,
+        pendingCount: graded.filter((answer) => answer.isCorrect === null).length,
         submittedAt,
         answers: { create: graded },
       },
@@ -136,8 +150,8 @@ export async function resolveStudentId(user, courseId, studentId) {
   return (await getVisibleStudent(user, courseId, studentId)).id;
 }
 
-async function findAttempt(user, id) {
-  const attempt = await prisma.quizAttempt.findUnique({
+export async function findAttempt(user, id, db = prisma) {
+  const attempt = await db.quizAttempt.findUnique({
     where: { id },
     include: { answers: { orderBy: { position: 'asc' } } },
   });
